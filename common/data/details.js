@@ -195491,68 +195491,6 @@ window.details = {
                     "Reduces No Healing duration by 10 turns"
                 ]
             }
-        ],
-        festStats: {
-            def: 160,
-            spd: 149,
-            style: "DBF"
-        },
-        festAttackPattern: [
-            "Normal Attack",
-            "Heal Self Lv.2",
-            "Power Attack",
-            "Power Attack"
-        ],
-        festAttackTarget: "Targets closest enemies",
-        festResistance: "Completely evades Special Bind/Confusion, reduce damage taken from [QCK] by 30%",
-        festAbility: [
-            "[DEX]/Slasher class and [Giant] teammates HP Up Lv.2, SPD Up Lv.2; all enemies SPD Down Lv.3; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 30% reduction; all enemies Special CT Speed Down Lv.1",
-            "[DEX]/Slasher class and [Giant] teammates HP Up Lv.3, SPD Up Lv.3; all enemies SPD Down Lv.4; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 40% reduction; all enemies Special CT Speed Down Lv.2",
-            "[DEX]/Slasher class and [Giant] teammates HP Up Lv.4, SPD Up Lv.4; all enemies SPD Down Lv.5; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 50% reduction; all enemies Special CT Speed Down Lv.3",
-            "[DEX]/Slasher class and [Giant] teammates HP Up Lv.5, SPD Up Lv.5; all enemies SPD Down Lv.6; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 60% reduction; all enemies Special CT Speed Down Lv.4",
-            "[DEX]/Slasher class and [Giant] teammates HP Up Lv.6, SPD Up Lv.6; all enemies SPD Down Lv.7; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 70% reduction; all enemies Special CT Speed Down Lv.5"
-        ],
-        festSpecial: [
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 23% delay; targets all enemies for Special CT 5% delay; targets enemies within large range for ATK Down Lv.2 (6 s), DEF Down Lv.1 (6 s), Special CT Speed Down Lv.1 (6 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 55% chance of Confusion (6 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (6 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 26% delay; targets all enemies for Special CT 5% delay; targets enemies within large range for ATK Down Lv.2 (7 s), DEF Down Lv.1 (7 s), Special CT Speed Down Lv.1 (7 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 60% chance of Confusion (7 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (7 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 29% delay; targets all enemies for Special CT 6% delay; targets enemies within large range for ATK Down Lv.3 (8 s), DEF Down Lv.1 (8 s), Special CT Speed Down Lv.1 (8 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 65% chance of Confusion (8 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (8 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 32% delay; targets all enemies for Special CT 6% delay; targets enemies within large range for ATK Down Lv.3 (9 s), DEF Down Lv.1 (9 s), Special CT Speed Down Lv.2 (9 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 70% chance of Confusion (9 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (9 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 35% delay; targets all enemies for Special CT 7% delay; targets enemies within large range for ATK Down Lv.4 (10 s), DEF Down Lv.2 (10 s), Special CT Speed Down Lv.2 (10 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 75% chance of Confusion (10 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 38% delay; targets all enemies for Special CT 7% delay; targets enemies within large range for ATK Down Lv.4 (11 s), DEF Down Lv.2 (11 s), Special CT Speed Down Lv.3 (11 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 80% chance of Confusion (11 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (11 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 41% delay; targets all enemies for Special CT 8% delay; targets enemies within large range for ATK Down Lv.5 (12 s), DEF Down Lv.2 (12 s), Special CT Speed Down Lv.3 (12 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 85% chance of Confusion (12 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (12 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 44% delay; targets all enemies for Special CT 8% delay; targets enemies within large range for ATK Down Lv.5 (13 s), DEF Down Lv.3 (13 s), Special CT Speed Down Lv.3 (13 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 90% chance of Confusion (13 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (13 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 47% delay; targets all enemies for Special CT 9% delay; targets enemies within large range for ATK Down Lv.6 (14 s), DEF Down Lv.3 (14 s), Special CT Speed Down Lv.4 (14 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 95% chance of Confusion (14 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (14 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets 1 enemy with high current Special CT for Special CT 50% delay; targets all enemies for Special CT 10% delay; targets enemies within large range for ATK Down Lv.7 (15 s), DEF Down Lv.4 (15 s), Special CT Speed Down Lv.5 (15 s); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets 2 enemies with high current Special CT for 100% chance of Confusion (15 s); targets [DEX]/Slasher class and [Giant] teammates for Confusion reduction (15 s)"
-            }
         ]
     },
     5013: {//Kung Fu Luffy
