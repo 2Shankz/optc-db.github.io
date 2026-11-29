@@ -195399,22 +195399,22 @@ window.details = {
         ]
     },
     4687: {//Rodo
-        captain: "Reduces [DEX], Slasher, and Powerhouse characters' Special charge time by 2 turns at start of quest, boosts their ATK by approximately 5.5x when slots match (5.25x otherwise), HP by 1.35x, makes crew's [DEX] slots have matching slot effects, and boosts [New Giant Pirate Crew] [Elbaph Arc] [Giant] characters' ATK by 1.15x [If 5 or more [New Giant Pirate Crew] [Elbaph Arc] [Giant] characters are on the crew] Reduces crew's Special Bind duration by 10 turns",
-        special: "Reduces all enemies' DEF Up duration by 8 turns, and removes all Poison effects on the crew [If crew has type effect boost when Special is launched] Further increases crew's type effect boost by +0.5 [Otherwise] Boosts the type effects of normal attacks for [DEX], Slasher, and Powerhouse characters by 3.5x for 1 turn [If 5 or more [New Giant Pirate Crew] [Elbaph Arc] [Giant] characters are on the crew] Boosts the chain multiplier by 1.75x for 1 turn",
+        captain: "Reduces Special Cooldown of [DEX], Slasher and Powerhouse characters by 2 turns at the start of the fight, boosts ATK of [New Giant Pirate Crew], [Elbaph Arc] and [Giant] characters by 1.15x, boosts ATK of [DEX], Slasher and Powerhouse characters by 5.25x, by 5.5x instead if they have a beneficial orb, boosts HP of [DEX], Slasher and Powerhouse characters by 1.35x, and makes [DEX] orbs beneficial for all characters. If your crew has 5+ [New Giant Pirate Crew], [Elbaph Arc] or [Giant] characters, reduces Special Bind duration by 10 turns.",
+        special: "Reduces enemies' Increased Defense duration by 8 turns, and removes Poison duration completely. If your crew has Color Affinity when the special is activated, increases boost effects of Color Affinity buffs by +0.5x; boosts Color Affinity of [DEX], Slasher and Powerhouse characters by 3.5x for 1 turn otherwise. If your crew has 5+ [New Giant Pirate Crew], [Elbaph Arc] or [Giant] characters, boosts Chain Multiplier Growth Rate by 1.75x for 1 turn.",
         specialName: "Humans in His Hands",
         sailor: {
-            base: "Boosts Slasher and Powerhouse characters' base HP and RCV by 150",
-            level1: "Character cannot be blown away by attack"
+            base: "Boosts base HP and RCV of Slasher and Powerhouse characters by 150.",
+            level1: "This character cannot be Blown Away."
         },
         support: [
             {
                 Characters: "Striker characters",
                 description: [
-                    "Adds 6% of character's base HP to supported character's base HP",
-                    "Adds 8% of character's base HP to supported character's base HP",
-                    "Adds 10% of character's base HP to supported character's base HP",
-                    "Adds 12% of character's base HP to supported character's base HP",
-                    "Adds 15% of character's base HP to supported character's base HP"
+                    "Adds 6% of this character's base HP to the supported character's base HP.",
+                    "Adds 8% of this character's base HP to the supported character's base HP.",
+                    "Adds 10% of this character's base HP to the supported character's base HP.",
+                    "Adds 12% of this character's base HP to the supported character's base HP.",
+                    "Adds 15% of this character's base HP to the supported character's base HP."
                 ]
             }
         ],
