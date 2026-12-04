@@ -7877,6 +7877,16 @@ window.drops = {
             'Calm Sea': [ "4670-skull" ],
         },
 
+        {
+            name: 'Saintess Gunko',
+            dropID: 'treasuremap111',
+            thumb: 4686,
+            global: true,
+            nakama: null,
+            gamewith: null,
+            'Calm Sea': [ "4686-skull" ],
+        },
+
     ],
 
     
