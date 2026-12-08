@@ -121138,6 +121138,45 @@ window.rumble = {
             }
         }
     },
+    4686: {
+        festCost: 20,
+        festStats: {
+            def: 156,
+            spd: 162,
+            style: "RCV"
+        },
+        festAttackPattern: ['Normal Attack', '<i>Level 2 Medium Range Heal</i>', 'Normal Attack', '<i>Level 2 Small Range Heal</i>'],
+        festAttackTarget: "Nearby Enemies.",
+        festResistance: {
+            base: ['80% chance to resist Special Bind.', '20% damage reduction from [QCK] enemies.']
+        },
+        festAbility: {
+            base: [
+                ['Applies Lv. 1 HP and SPD up buff to [DEX] and [Holy Knights] crew members.', 'Applies Lv. 1 HP up buff to [Holy Knights] crew members.', 'The first 10 times this character receives healing, reduces 1% of Special CT to [Holy Knights] crew members.', 'The first 10 times this character receives healing, 1% Special CT Delay to [QCK] enemies.', 'During Assault Rumble, applies Lv. 2 HP up buff to self.', 'During Assault Rumble, applies Lv. 1 Special CT up buff to self.'],
+                ['Applies Lv. 2 HP and SPD up buff to [DEX] and [Holy Knights] crew members.', 'Applies Lv. 2 HP up buff to [Holy Knights] crew members.', 'The first 10 times this character receives healing, reduces 2% of Special CT to [Holy Knights] crew members.', 'The first 10 times this character receives healing, 2% Special CT Delay to [QCK] enemies.', 'During Assault Rumble, applies Lv. 3 HP up buff to self.', 'During Assault Rumble, applies Lv. 1 Special CT up buff to self.'],
+                ['Applies Lv. 3 HP and SPD up buff to [DEX] and [Holy Knights] crew members.', 'Applies Lv. 3 HP up buff to [Holy Knights] crew members.', 'The first 10 times this character receives healing, reduces 3% of Special CT to [Holy Knights] crew members.', 'The first 10 times this character receives healing, 3% Special CT Delay to [QCK] enemies.', 'During Assault Rumble, applies Lv. 4 HP up buff to self.', 'During Assault Rumble, applies Lv. 2 Special CT up buff to self.'],
+                ['Applies Lv. 4 HP and SPD up buff to [DEX] and [Holy Knights] crew members.', 'Applies Lv. 4 HP up buff to [Holy Knights] crew members.', 'The first 10 times this character receives healing, reduces 4% of Special CT to [Holy Knights] crew members.', 'The first 10 times this character receives healing, 4% Special CT Delay to [QCK] enemies.', 'During Assault Rumble, applies Lv. 5 HP up buff to self.', 'During Assault Rumble, applies Lv. 2 Special CT up buff to self.'],
+                ['Applies Lv. 5 HP and SPD up buff to [DEX] and [Holy Knights] crew members.', 'Applies Lv. 5 HP up buff to [Holy Knights] crew members.', 'The first 10 times this character receives healing, reduces 5% of Special CT to [Holy Knights] crew members.', 'The first 10 times this character receives healing, 5% Special CT Delay to [QCK] enemies.', 'During Assault Rumble, applies Lv. 6 HP up buff to self.', 'During Assault Rumble, applies Lv. 3 Special CT up buff to self.']
+            ]
+        },
+        festSpecial: {
+            base: {
+                cooldown: 28,
+                descriptions: [
+                    ['Heals 1.1x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 230 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 10 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 3% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 10 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.14x of the damage reduced, to self for 10 seconds.', 'During Assault Rumble, deals 7.5x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 6% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.2x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 260 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 11 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 6% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 11 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.18x of the damage reduced, to self for 11 seconds.', 'During Assault Rumble, deals 8x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 7% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.3x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 290 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 11 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 9% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 11 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.22x of the damage reduced, to self for 11 seconds.', 'During Assault Rumble, deals 8.5x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 8% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.4x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 320 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 12 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 12% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 12 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.26x of the damage reduced, to self for 12 seconds.', 'During Assault Rumble, deals 9x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 9% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.5x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 350 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 12 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 15% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 12 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.3x of the damage reduced, to self for 12 seconds.', 'During Assault Rumble, deals 9.5x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 10% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.6x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 380 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 13 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 18% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 13 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.34x of the damage reduced, to self for 13 seconds.', 'During Assault Rumble, deals 10x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 11% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.7x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 410 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 13 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 21% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 13 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.38x of the damage reduced, to self for 13 seconds.', 'During Assault Rumble, deals 10.5x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 12% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.8x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 440 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 14 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 24% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 14 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.42x of the damage reduced, to self for 14 seconds.', 'During Assault Rumble, deals 11x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 13% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 1.9x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 470 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 14 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 27% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 14 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.46x of the damage reduced, to self for 14 seconds.', 'During Assault Rumble, deals 11.5x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 14% Special CT Delay to [QCK] enemies.'],
+                    ['Heals 2x RCV of HP to [DEX] and [Holy Knights] crew members.', 'Heals 500 fixed HP every 3 seconds to [DEX] and [Holy Knights] crew members for 15 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 30% and reflects 1x of the damage reduced, to [DEX] and [Holy Knights] crew members, excluding self, for 15 seconds.', 'When there is 5 or more [QCK] enemies, grants Damage Reflect, reduces damage taken by 50% and reflects 0.5x of the damage reduced, to self for 15 seconds.', 'During Assault Rumble, deals 12x ATK in spread damage to [QCK] enemies.', 'During Assault Rumble, 15% Special CT Delay to [QCK] enemies.']
+                ]
+            }
+        }
+    },
     4687: {
         festCost: 20,
         festStats: {
@@ -121176,6 +121215,65 @@ window.rumble = {
                 ]
             }
         }
+    },
+    4688: {
+        festCost: 55,
+        festStats: {
+            def: 184,
+            spd: 181,
+            style: "ATK"
+        },
+        festAttackPattern: ['Normal Attack', 'Normal Attack', '<b><i>Power Attack</b></i>', '<b>Full Attack</b>'],
+        festAttackTarget: "Nearby Enemies.",
+        festResistance: {
+            base: ['100% chance to resist Confusion.', '30% damage reduction from Slasher enemies.', '30% damage reduction from Cerebral enemies.']
+        },
+        festAbility: {
+            base: [
+                ['Applies Lv. 2 HP and ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 DEF and Special CT up buff to self.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, reduces 30% of Special CT to self upon appearance.'],
+                ['Applies Lv. 3 HP and ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 DEF and Special CT up buff to self.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, reduces 35% of Special CT to self upon appearance.'],
+                ['Applies Lv. 4 HP and ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 DEF and Special CT up buff to self.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, reduces 40% of Special CT to self upon appearance.'],
+                ['Applies Lv. 5 HP and ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 DEF and Special CT up buff to self.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, reduces 45% of Special CT to self upon appearance.'],
+                ['Applies Lv. 6 HP and ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 2 ATK up buff to Striker, Powerhouse and [Giant] crew members.', 'The first 4 times this character takes damage, applies Lv. 1 DEF and Special CT up buff to self.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, reduces 50% of Special CT to self upon appearance.']
+            ]
+        },
+        festSpecial: {
+            base: {
+                cooldown: 25,
+                descriptions: [
+                    ['When HP is below 80%, 55% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 5.5x ATK in damage to 1 enemy with the highest HP.', 'Deals 5.5x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 2 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 5 seconds.'],
+                    ['When HP is below 80%, 60% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 6x ATK in damage to 1 enemy with the highest HP.', 'Deals 6x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 2 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 6 seconds.'],
+                    ['When HP is below 80%, 65% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 6.5x ATK in damage to 1 enemy with the highest HP.', 'Deals 6.5x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 2 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 6 seconds.'],
+                    ['When HP is below 80%, 70% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 7x ATK in damage to 1 enemy with the highest HP.', 'Deals 7x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 3 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 7 seconds.'],
+                    ['When HP is below 80%, 75% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 7.5x ATK in damage to 1 enemy with the highest HP.', 'Deals 7.5x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 3 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 7 seconds.'],
+                    ['When HP is below 80%, 80% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 8x ATK in damage to 1 enemy with the highest HP.', 'Deals 8x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 3 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 8 seconds.'],
+                    ['When HP is below 80%, 85% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 8.5x ATK in damage to 1 enemy with the highest HP.', 'Deals 8.5x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 4 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 8 seconds.'],
+                    ['When HP is below 80%, 90% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 9x ATK in damage to 1 enemy with the highest HP.', 'Deals 9x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 4 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 9 seconds.'],
+                    ['When HP is below 80%, 95% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 9.5x ATK in damage to 1 enemy with the highest HP.', 'Deals 9.5x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 4 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 9 seconds.'],
+                    ['When HP is below 80%, 100% chance to inflict Half Stats to all enemies for 5 seconds.', '30% HP cut to self.', 'Inflicts Lv. 1 Damage Over Time to self for 20 seconds.', 'Deals 10x ATK in damage to 1 enemy with the highest HP.', 'Deals 10x ATK in spread damage to all enemies in a large, sideways range.', 'When there is 4 or more [Straw Hat Pirates] and [New Giant Pirate Crew] crew members, applies Lv. 5 Shield up buff to [Straw Hat Pirates] and [Giant] crew members for 10 seconds.']
+                ]
+            }
+        }
+    },
+    4689: {
+        festCost: 30,
+        festStats: {
+            def: 50,
+            spd: 100,
+            style: "DEF"
+        },
+        festAttackPattern: ['Normal Attack'],
+        festAttackTarget: "Nearby Enemies."
+    },
+    4690: {
+        festCost: 30,
+        festStats: {
+            def: 50,
+            spd: 100,
+            style: "RCV"
+        },
+        festAttackPattern: ['Normal Attack'],
+        festAttackTarget: "Nearby Enemies."
     },
     5013: {
         festCost: 55,

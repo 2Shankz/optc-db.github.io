@@ -195475,68 +195475,6 @@ window.details = {
                     "Once per adventure, reduces Special Cooldown of this character completely after the first time this special is used"
                 ]
             }
-        ],
-        festStats: {
-            def: 156,
-            spd: 162,
-            style: "RCV"
-        },
-        festAttackPattern: [
-            "Normal Attack",
-            "Heal Lv.2 (Medium Range)",
-            "Normal Attack",
-            "Heal Lv.2 (Small Range)"
-        ],
-        festAttackTarget: "Targets closest enemies",
-        festResistance: "80% chance to evade Special Bind, reduce damage taken from [QCK] by 20％",
-        festAbility: [
-            "[DEX] and [Holy Knights] teammates HP Up Lv.1, SPD Up Lv.1; [Holy Knights] teammates HP Up Lv.1; after receiving healing, up to 10 times [Holy Knights] teammates Special CT 1% reduction; [QCK] enemies Special CT 1% delay; during Assault Rumble, self HP Up Lv.2, Special CT Speed Up Lv.1",
-            "[DEX] and [Holy Knights] teammates HP Up Lv.2, SPD Up Lv.2; [Holy Knights] teammates HP Up Lv.2; after receiving healing, up to 10 times [Holy Knights] teammates Special CT 2% reduction; [QCK] enemies Special CT 2% delay; during Assault Rumble, self HP Up Lv.3, Special CT Speed Up Lv.1",
-            "[DEX] and [Holy Knights] teammates HP Up Lv.3, SPD Up Lv.3; [Holy Knights] teammates HP Up Lv.3; after receiving healing, up to 10 times [Holy Knights] teammates Special CT 3% reduction; [QCK] enemies Special CT 3% delay; during Assault Rumble, self HP Up Lv.4, Special CT Speed Up Lv.2",
-            "[DEX] and [Holy Knights] teammates HP Up Lv.4, SPD Up Lv.4; [Holy Knights] teammates HP Up Lv.4; after receiving healing, up to 10 times [Holy Knights] teammates Special CT 4% reduction; [QCK] enemies Special CT 4% delay; during Assault Rumble, self HP Up Lv.5, Special CT Speed Up Lv.2",
-            "[DEX] and [Holy Knights] teammates HP Up Lv.5, SPD Up Lv.5; [Holy Knights] teammates HP Up Lv.5; after receiving healing, up to 10 times [Holy Knights] teammates Special CT 5% reduction; [QCK] enemies Special CT 5% delay; during Assault Rumble, self HP Up Lv.6, Special CT Speed Up Lv.3"
-        ],
-        festSpecial: [
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.1 healing, 230 HP per interval healing (10 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 3% and reflect x 1 the damage reduced (10 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.14 the damage reduced (10 s); during Assault Rumble, targets [QCK] enemies for ATK x 7.5 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 6% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.2 healing, 260 HP per interval healing (11 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 6% and reflect x 1 the damage reduced (11 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.18 the damage reduced (11 s); during Assault Rumble, targets [QCK] enemies for ATK x 8 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 7% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.3 healing, 290 HP per interval healing (11 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 9% and reflect x 1 the damage reduced (11 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.22 the damage reduced (11 s); during Assault Rumble, targets [QCK] enemies for ATK x 8.5 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 8% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.4 healing, 320 HP per interval healing (12 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 12% and reflect x 1 the damage reduced (12 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.26 the damage reduced (12 s); during Assault Rumble, targets [QCK] enemies for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 9% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.5 healing, 350 HP per interval healing (12 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 15% and reflect x 1 the damage reduced (12 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.3 the damage reduced (12 s); during Assault Rumble, targets [QCK] enemies for ATK x 9.5 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 10% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.6 healing, 380 HP per interval healing (13 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 18% and reflect x 1 the damage reduced (13 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.34 the damage reduced (13 s); during Assault Rumble, targets [QCK] enemies for ATK x 10 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 11% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.7 healing, 410 HP per interval healing (13 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 21% and reflect x 1 the damage reduced (13 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.38 the damage reduced (13 s); during Assault Rumble, targets [QCK] enemies for ATK x 10.5 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 12% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.8 healing, 440 HP per interval healing (14 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 24% and reflect x 1 the damage reduced (14 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.42 the damage reduced (14 s); during Assault Rumble, targets [QCK] enemies for ATK x 11 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 13% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 1.9 healing, 470 HP per interval healing (14 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 27% and reflect x 1 the damage reduced (14 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.46 the damage reduced (14 s); during Assault Rumble, targets [QCK] enemies for ATK x 11.5 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 14% delay"
-            },
-            {
-                cooldown: 28,
-                description: "Targets [DEX] and [Holy Knights] teammates for RCV x 2 healing, 500 HP per interval healing (15 s); if there are 5 or more [QCK] enemies, targets (not including self) [DEX] and [Holy Knights] teammates for Damage Reflect status to reduce damage by 30% and reflect x 1 the damage reduced (15 s); targets self for Damage Reflect status to reduce damage by 50% and reflect x 0.5 the damage reduced (15 s); during Assault Rumble, targets [QCK] enemies for ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies), Special CT 15% delay"
-            }
         ]
     },
     4687: {//Rodo
@@ -195744,69 +195682,7 @@ window.details = {
                 "Raises Boost Level of [Elbaph Arc], [Giant] and [Straw Hat Pirates] characters by 4 for 1 turn, and raises Boost Level of [New Giant Pirate Crew] and [Royalty] characters by 5 for 1 turn.",
                 "Raises Boost Level of [Elbaph Arc], [Giant] and [Straw Hat Pirates] characters by 5 for 1 turn, and raises Boost Level of [New Giant Pirate Crew] and [Royalty] characters by 6 for 1 turn."
             ]
-        },
-        festStats: {
-            def: 184,
-            spd: 181,
-            style: "ATK"
-        },
-        festAttackPattern: [
-            "Normal Attack",
-            "Normal Attack",
-            "Power Attack",
-            "Full Attack"
-        ],
-        festAttackTarget: "Targets closest enemies",
-        festResistance: "Completely evades Confusion, reduce damage taken from Slasher and Cerebral by 30%",
-        festAbility: [
-            "Striker/Powerhouse class and [Giant] teammates HP Up Lv.2, ATK Up Lv.2; when taking damage, up to 4 times Striker/Powerhouse class and [Giant] teammates ATK Up Lv.1, self DEF Up Lv.1, Special CT Speed Up Lv.1; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 30% reduction",
-            "Striker/Powerhouse class and [Giant] teammates HP Up Lv.3, ATK Up Lv.3; when taking damage, up to 4 times Striker/Powerhouse class and [Giant] teammates ATK Up Lv.1, self DEF Up Lv.1, Special CT Speed Up Lv.1; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 35% reduction",
-            "Striker/Powerhouse class and [Giant] teammates HP Up Lv.4, ATK Up Lv.4; when taking damage, up to 4 times Striker/Powerhouse class and [Giant] teammates ATK Up Lv.1, self DEF Up Lv.1, Special CT Speed Up Lv.1; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 40% reduction",
-            "Striker/Powerhouse class and [Giant] teammates HP Up Lv.5, ATK Up Lv.5; when taking damage, up to 4 times Striker/Powerhouse class and [Giant] teammates ATK Up Lv.1, self DEF Up Lv.1, Special CT Speed Up Lv.1; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 45% reduction",
-            "Striker/Powerhouse class and [Giant] teammates HP Up Lv.6, ATK Up Lv.6; when taking damage, up to 4 times Striker/Powerhouse class and [Giant] teammates ATK Up Lv.2, self DEF Up Lv.1, Special CT Speed Up Lv.1; if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, when appearing on the field, self Special CT 50% reduction"
-        ],
-        festSpecial: [
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 55% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 5.5 damage; targets enemies within large range (horizontal) for ATK x 5.5 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.2 (5 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 60% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 6 damage; targets enemies within large range (horizontal) for ATK x 6 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.2 (6 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 65% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 6.5 damage; targets enemies within large range (horizontal) for ATK x 6.5 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.2 (6 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 70% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 7 damage; targets enemies within large range (horizontal) for ATK x 7 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.3 (7 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 75% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 7.5 damage; targets enemies within large range (horizontal) for ATK x 7.5 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.3 (7 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 80% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 8 damage; targets enemies within large range (horizontal) for ATK x 8 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.3 (8 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 85% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 8.5 damage; targets enemies within large range (horizontal) for ATK x 8.5 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.4 (8 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 90% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 9 damage; targets enemies within large range (horizontal) for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.4 (9 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 95% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 9.5 damage; targets enemies within large range (horizontal) for ATK x 9.5 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.4 (9 s)"
-            },
-            {
-                cooldown: 25,
-                description: "When remaining HP is 80% or below, targets all enemies for 100% chance of Halve Stats (5 s); targets self for HP 30% reduction, Damage Over Time Lv.1 (20 s); targets 1 enemy with high current HP for ATK x 10 damage; targets enemies within large range (horizontal) for ATK x 10 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [Straw Hat Pirates] [New Giant Pirate Crew] characters are on the team, targets [Straw Hat Pirates] [Giant] teammates for Shield Lv.5 (10 s)"
-            }
-        ]
+        }
     },
     4689: {//Goldberg
         special: "Reduces enemies' Damage Nullification duration by 2 turns, and reduces Special Bind duration by 6 turns. If your crew has 4+ [New Giant Pirate Crew], [Elbaph Arc], [Giant] or [Homies] characters, sets Chain Boundaries to 2.75x and 30.0x for 3 turns. During Treasure Map, when facing a [Holy Knights] Mid Boss enemy, 4+ [New Giant Pirate Crew] or [Giant] characters are on the crew, and enemies Percent Damage Reduction status has been completely removed since last enemy action, launches the following effect: deals 15,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions.",
@@ -195865,16 +195741,7 @@ window.details = {
                     "If HP is below 50% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
                 ]
             }
-        ],
-        festStats: {
-            def: 50,
-            spd: 100,
-            style: "DEF"
-        },
-        festAttackPattern: [
-            "Normal Attack"
-        ],
-        festAttackTarget: "Targets closest enemies"
+        ]
     },
     4690: {//Gerd
         special: "Reduces enemies' Resilience duration by 6 turns, and reduces Burn duration by 6 turns. If your crew has 4+ [New Giant Pirate Crew], [Elbaph Arc] or [Giant] characters, boosts Color Affinity of [STR] and Striker characters by 2.75x for 3 turns. During Treasure Map, when facing an [Ancient Giant] Mid Boss enemy, 4+ [New Giant Pirate Crew] or [Giant] characters are on the crew, and enemies Percent Damage Reduction status has been completely removed since last enemy action, launches the following effect: deals 15,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions.",
@@ -195933,16 +195800,7 @@ window.details = {
                     "If HP is below 50% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
                 ]
             }
-        ],
-        festStats: {
-            def: 50,
-            spd: 100,
-            style: "RCV"
-        },
-        festAttackPattern: [
-            "Normal Attack"
-        ],
-        festAttackTarget: "Targets closest enemies"
+        ]
     },
     5013: {//Kung Fu Luffy
         captain: "Boosts ATK of all characters by 3.5x after the 2nd PERFECTs in a row, by 4x after the 5th PERFECTs in a row and boosts HP of all characters by 1.5x",
