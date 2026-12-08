@@ -195399,21 +195399,21 @@ window.details = {
         ]
     },
     4686: {//5+ PKA Gunko
-        special: "Reduces crew's Paralysis duration by 3 turns, and reduces all enemies' Resilience duration by 3 turns [If crew has damage dealt to enemies with a specific status effect boost when Special is launched] Allows crew's damage dealt to enemies with a specific status effect boost to be further increased up to 2 times, further increases crew's damage dealt to enemies with a specific status effect boost by +0.25, and delays all enemies by 1 turn [Otherwise] Boosts damage dealt to delayed enemies by 2.75x for 1 turn [If 5 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Applies -10% Free Spirit and Striker Resistance to all enemies for 1 turn",
+        special: "Reduces Paralysis duration by 3 turns, and reduces enemies' Resilience duration by 3 turns. If your crew has Status ATK Boost when the special is activated, enables Status ATK Boost buffs to be enhanced up to 2 times, increases boost effects of Status ATK Boost buffs by +0.25x, and delays all enemies by 1 turn; boosts ATK against delayed enemies by 2.75x for 1 turn otherwise. If your crew has 5+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] or [Paramythia-type] characters, reduces enemies' Free Spirit and Striker Resistance by -10% for 1 turn.",
         specialName: "Aloe Aimed at the Children",
         sailor: {
-            base: "Boosts Striker characters' base stats by 100",
-            level1: "Makes crew's [DEX] slots have matching slot effects"
+            base: "Boosts base ATK, HP and RCV of Striker characters by 100.",
+            level1: "Makes [DEX] orbs beneficial for all characters."
         },
         support: [
             {
-                Characters: "Striker characters with the following Character Tag: [Elbaph Arc]",
+                Characters: "Striker [Elbaph Arc] characters",
                 description: [
-                    "Adds 3% of character's base ATK to supported character's base ATK",
-                    "Adds 4% of character's base ATK to supported character's base ATK",
-                    "Adds 5% of character's base ATK to supported character's base ATK",
-                    "Adds 6% of character's base ATK to supported character's base ATK",
-                    "Adds 8% of character's base ATK to supported character's base ATK [AUTO+] At battle 5, activates supported character's Super Effect. At final battle, activates supported character's Special"
+                    "Adds 3% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 4% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 5% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 6% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 8% of this character's base ATK to the supported character's base ATK. <b>[AUTO+]</b> When you reach the 5th stage, activates supported character's Super Effect. When you reach the final stage, activates supported character's Special."
                 ]
             }
         ],
@@ -195636,23 +195636,23 @@ window.details = {
     },
     4688: {//Hajrudin & Stansen
         captain: {
-            character1: "Reduces crew's Special charge time by 2 turns and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by 4.5x, HP by 1.35x, and makes crew's [TND] slots have matching slot effects [If 4 or more [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] characters are on the crew] Crew cannot be blown away by attack, and boosts Striker characters' ATK by a further 1.1x",
-            character2: "Reduces crew's Special charge time by 2 turns and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by 4.5x, HP by 1.35x, and makes crew's [STR] slots have matching slot effects [If 4 or more [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] characters are on the crew] Crew cannot be blown away by attack, and boosts Striker characters' ATK by a further 1.1x",
-            combined: "Reduces crew's Special charge time by 2 turns and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by 5.25x, HP by 1.35x, and makes crew's [STR][TND] slots have matching slot effects [If field has \"Territory: Striker class\"] Boosts [STR] and [PSY] characters' ATK by a further 1.1x [If 4 or more [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] characters are on the crew] Crew cannot be blown away by attack, and boosts Striker characters' ATK by a further 1.1x"
+            character1: "Launches the following effects at start of fight: reduces Special Cooldown of all characters by 2 turns, and reduces Switch Effect of all characters by 2. Boosts ATK of [STR], [PSY] and Striker characters by 4.5x, boosts HP of [STR], [PSY] and Striker characters by 1.35x, and makes [TND] orbs beneficial for all characters. If your crew has 4+ [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] characters, further boosts ATK of Striker characters by 1.1x, and makes crew immune to Blow Away.",
+            character2: "Launches the following effects at start of fight: reduces Special Cooldown of all characters by 2 turns, and reduces Switch Effect of all characters by 2. Boosts ATK of [STR], [PSY] and Striker characters by 4.5x, boosts HP of [STR], [PSY] and Striker characters by 1.35x, and makes [STR] orbs beneficial for all characters. If your crew has 4+ [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] characters, further boosts ATK of Striker characters by 1.1x, and makes crew immune to Blow Away.",
+            combined: "Launches the following effects at start of fight: reduces Special Cooldown of all characters by 2 turns, and reduces Switch Effect of all characters by 2. Boosts ATK of [STR], [PSY] and Striker characters by 5.25x, boosts HP of [STR], [PSY] and Striker characters by 1.35x, and makes [STR] and [TND] orbs beneficial for all characters. If field has Territory: Striker, further boosts ATK of [STR] and [PSY] characters by 1.1x. If your crew has 4+ [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] characters, further boosts ATK of Striker characters by 1.1x, and makes crew immune to Blow Away."
         },
-        special: "Deals 300x character's ATK in non-type damage to one enemy (ignoring all defensive effects and DEF), reduces crew's Paralysis/ATK Down duration by 6 turns, and boosts damage dealt to delayed enemies by 3x for 1 turn [If 6 Striker characters are on the crew and crew has ATK Up status when Special is launched] Boosts [STR], [PSY], and Striker characters' ATK by 4x for 1 turn, and reduces crew's Special charge time by 2 turns [If 1 ~ 5 Striker characters are on the crew or crew does not have ATK Up status when Special is launched] Boosts [STR], [PSY], and Striker characters' ATK by 3.5x for 1 turn (effect can be overwritten) [After that] Applies \"Territory: Striker class\" to the field for 1 turn, and becomes \"Hajrudin & Stansen\" for 3 turns",
+        special: "Deals 300x character's ATK in Typeless Fixed True damage to one enemy, reduces Paralysis and ATK Down duration by 6 turns, and boosts ATK against delayed enemies by 3x for 1 turn. If your crew has 6 Striker characters and your crew has ATK Up when the special is activated, boosts ATK of [STR], [PSY] and Striker characters by 4x for 1 turn, and reduces Special Cooldown of all characters by 2 turns; boosts ATK of [STR], [PSY] and Striker characters by 3.5x, allowing override, for 1 turn otherwise. Applies Territory: Striker to the field for 1 turn, and becomes Hajrudin & Stansen for 3 turns.",
         specialName: "Saved Giants",
         sailor: {
-            character1: "If 4 or more [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] characters are on the crew and enemy launches Percent Damage Reduction effect, reduces all enemies' Percent Damage Reduction duration by 3 turns at start of crew's next turn (only once per quest)",
-            character2: "If 4 or more [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] characters are on the crew and enemy launches Percent Damage Reduction effect, reduces all enemies' Percent Damage Reduction duration by 3 turns at start of crew's next turn (only once per quest)",
-            combined: "If 4 or more [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] characters are on the crew and enemy launches Percent Damage Reduction effect, reduces all enemies' Percent Damage Reduction duration by 3 turns at start of crew's next turn (only once per quest)",
-            level1: "Makes [STR], [PSY], and Striker characters' [TND] slots have matching slot effects, and reduces character's Special Reverse by 3 turns"
+            character1: "If your crew has 4+ [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] characters, once per adventure, when the enemy gains a Percent Damage Reduction buff, reduces enemies' Percent Damage Reduction duration by 3 turns.",
+            character2: "If your crew has 4+ [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] characters, once per adventure, when the enemy gains a Percent Damage Reduction buff, reduces enemies' Percent Damage Reduction duration by 3 turns.",
+            combined: "If your crew has 4+ [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] characters, once per adventure, when the enemy gains a Percent Damage Reduction buff, reduces enemies' Percent Damage Reduction duration by 3 turns.",
+            level1: "Makes [TND] orbs beneficial for [STR], [PSY] and Striker characters, and restores Special Cooldown of this character by 3 turns when it is rewinded."
         },
-        superSpecialCriteria: "When character becomes \"Hajrudin & Stansen\" with Super Switch effect and 6 Striker characters are on the crew (can be launched when character is a crewmate)",
-        superSpecial: "Locks crew's slots for 1 turn, boosts the ATK of the next final tap performed by a [STR], [PSY], or Striker character by 40%, and changes Striker characters to Super Striker",
+        superSpecialCriteria: "Can be launched as crewmate. When this character is in Combined Form from Super Swap Effect and your crew must consist of any 6 of the following, excluding supports and counting only 1 per unit: Striker characters",
+        superSpecial: "Locks all orbs for 1 turn, boosts Final Tap ATK of [STR], [PSY] and Striker characters by 40%, and transforms Striker characters into Super Striker characters.",
         swap: {
-            base: "Completely removes character's Despair/Slot Bind, and changes adjacent slots to [TND]",
-            super: "Completely removes character's Despair/Slot Bind, changes crew's slots to [TND], delays all enemies by 1 turn ignoring immunity to Delay, immunity to all status effects, or immunity (excluding certain status effect), and becomes \"Hajrudin & Stansen\" for 3 turns",
+            base: "Removes Despair and Slot Bind duration completely on this character, and changes orbs of adjacent characters into [TND] orbs.",
+            super: "Removes Despair and Slot Bind duration completely on this character, changes all orbs into [TND] orbs, ignores Debuff Protection and delays all enemies by 1 turn, and becomes Hajrudin & Stansen for 3 turns.",
             superTurns: 8
         },
         limit: [
@@ -195731,18 +195731,18 @@ window.details = {
         ],
         superTandemBoost: {
             characterCondition: [
-                "When a [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] character performs Super Tandem",
-                "When a [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] character performs Super Tandem",
-                "When a [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] character performs Super Tandem",
-                "When a [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] character performs Super Tandem",
-                "When a [New Giant Pirate Crew] [Straw Hat Pirates] [Giant] [Royalty] character performs Super Tandem"
+                "When a [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] character performs Super Tandem",
+                "When a [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] character performs Super Tandem",
+                "When a [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] character performs Super Tandem",
+                "When a [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] character performs Super Tandem",
+                "When a [New Giant Pirate Crew], [Straw Hat Pirates], [Giant] or [Royalty] character performs Super Tandem"
             ],
             description: [
-                "Raises Boost Level of [Elbaph Arc] [Giant] [Straw Hat Pirates] characters by 1 and raises Boost Level of [New Giant Pirate Crew] [Royalty] characters by 2 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] [Giant] [Straw Hat Pirates] characters by 2 and raises Boost Level of [New Giant Pirate Crew] [Royalty] characters by 3 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] [Giant] [Straw Hat Pirates] characters by 3 and raises Boost Level of [New Giant Pirate Crew] [Royalty] characters by 4 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] [Giant] [Straw Hat Pirates] characters by 4 and raises Boost Level of [New Giant Pirate Crew] [Royalty] characters by 5 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] [Giant] [Straw Hat Pirates] characters by 5 and raises Boost Level of [New Giant Pirate Crew] [Royalty] characters by 6 for 1 turn"
+                "Raises Boost Level of [Elbaph Arc], [Giant] and [Straw Hat Pirates] characters by 1 for 1 turn, and raises Boost Level of [New Giant Pirate Crew] and [Royalty] characters by 2 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc], [Giant] and [Straw Hat Pirates] characters by 2 for 1 turn, and raises Boost Level of [New Giant Pirate Crew] and [Royalty] characters by 3 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc], [Giant] and [Straw Hat Pirates] characters by 3 for 1 turn, and raises Boost Level of [New Giant Pirate Crew] and [Royalty] characters by 4 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc], [Giant] and [Straw Hat Pirates] characters by 4 for 1 turn, and raises Boost Level of [New Giant Pirate Crew] and [Royalty] characters by 5 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc], [Giant] and [Straw Hat Pirates] characters by 5 for 1 turn, and raises Boost Level of [New Giant Pirate Crew] and [Royalty] characters by 6 for 1 turn."
             ]
         },
         festStats: {
@@ -195809,21 +195809,21 @@ window.details = {
         ]
     },
     4689: {//Goldberg
-        special: "Reduces all enemies' damage nullification duration by 2 turns, and reduces crew's Special Bind duration by 6 turns [If 4 or more [New Giant Pirate Crew] [Elbaph Arc] [Giant] [Homies] characters are on the crew] Sets the chain multiplier's minimum value at 2.75 and maximum value at 30.0 for 3 turns [During \"Treasure Map\" when facing [Holy Knights] enemies in the Mid-Boss encounter, if 4 or more [New Giant Pirate Crew] [Giant] characters are on the crew and enemy Percent Damage Reduction status is completely removed after last enemy action when Special is launched] Deals 15,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions)",
+        special: "Reduces enemies' Damage Nullification duration by 2 turns, and reduces Special Bind duration by 6 turns. If your crew has 4+ [New Giant Pirate Crew], [Elbaph Arc], [Giant] or [Homies] characters, sets Chain Boundaries to 2.75x and 30.0x for 3 turns. During Treasure Map, when facing a [Holy Knights] Mid Boss enemy, 4+ [New Giant Pirate Crew] or [Giant] characters are on the crew, and enemies Percent Damage Reduction status has been completely removed since last enemy action, launches the following effect: deals 15,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions.",
         specialName: "Attack-Blocking Talking Shield",
         sailor: {
-            base: "Boosts [STR] and Striker characters' base ATK by 100",
-            level1: "Tapping on this character with a [TND] slot will apply -5% [STR] and [PSY] Resistance to all enemies for 1 turn"
+            base: "Boosts base ATK of [STR] and Striker characters by 100.",
+            level1: "When tapping on this character with a [TND] orb, reduces enemies' [STR] and [PSY] Resistance by -5% for 1 turn."
         },
         support: [
             {
-                Characters: "Striker characters with the following Character Tag: [Giant]",
+                Characters: "Striker [Giant] characters",
                 description: [
-                    "Once per quest, if inflicted with Special Bind status from the enemy, reduces crew's Special Bind duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Special Bind status from the enemy, reduces crew's Special Bind duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Special Bind status from the enemy, reduces crew's Special Bind duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Special Bind status from the enemy, reduces crew's Special Bind duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Special Bind status from the enemy, reduces crew's Special Bind duration by 2 turns at start of crew's next turn"
+                    "Once per adventure, when an enemy inflicts you with Special Bind, reduces Special Bind duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Special Bind, reduces Special Bind duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Special Bind, reduces Special Bind duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Special Bind, reduces Special Bind duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Special Bind, reduces Special Bind duration by 2 turns."
                 ]
             }
         ],
@@ -195877,21 +195877,21 @@ window.details = {
         festAttackTarget: "Targets closest enemies"
     },
     4690: {//Gerd
-        special: "Reduces all enemies' Resilience duration by 6 turns, and reduces crew's Burn duration by 6 turns [If 4 or more [New Giant Pirate Crew] [Elbaph Arc] [Giant] characters are on the crew] Boosts the type effects of normal attacks for [STR] and Striker characters by 2.75x for 3 turns [During \"Treasure Map\" when facing [Ancient Giant] enemies in the Mid-Boss encounter, if 4 or more [New Giant Pirate Crew] [Giant] characters are on the crew and enemy Percent Damage Reduction status is completely removed after last enemy action when Special is launched] Deals 15,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions)",
+        special: "Reduces enemies' Resilience duration by 6 turns, and reduces Burn duration by 6 turns. If your crew has 4+ [New Giant Pirate Crew], [Elbaph Arc] or [Giant] characters, boosts Color Affinity of [STR] and Striker characters by 2.75x for 3 turns. During Treasure Map, when facing an [Ancient Giant] Mid Boss enemy, 4+ [New Giant Pirate Crew] or [Giant] characters are on the crew, and enemies Percent Damage Reduction status has been completely removed since last enemy action, launches the following effect: deals 15,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions.",
         specialName: "Silent Message for Straw Hat",
         sailor: {
-            base: "Boosts [STR] and Striker characters' base HP by 100",
-            level1: "Tapping on this character with a [TND] slot will apply -5% Striker Resistance to all enemies for 1 turn"
+            base: "Boosts base HP of [STR] and Striker characters by 100.",
+            level1: "When tapping on this character with a [TND] orb, reduces enemies' Striker Resistance by -5% for 1 turn."
         },
         support: [
             {
-                Characters: "Striker characters with the following Character Tag: [Giant]",
+                Characters: "Striker [Giant] characters",
                 description: [
-                    "Once per quest, if inflicted with Burn status from the enemy, reduces crew's Burn duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Burn status from the enemy, reduces crew's Burn duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Burn status from the enemy, reduces crew's Burn duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Burn status from the enemy, reduces crew's Burn duration by 1 turn at start of crew's next turn",
-                    "Once per quest, if inflicted with Burn status from the enemy, reduces crew's Burn duration by 2 turns at start of crew's next turn"
+                    "Once per adventure, when an enemy inflicts you with Burn, reduces Burn duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Burn, reduces Burn duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Burn, reduces Burn duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Burn, reduces Burn duration by 1 turn.",
+                    "Once per adventure, when an enemy inflicts you with Burn, reduces Burn duration by 2 turns."
                 ]
             }
         ],
