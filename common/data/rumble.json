@@ -337683,7 +337683,7 @@
               "level": 1,
               "duration": 21,
               "targeting": {"targets": ["self"]},
-              "condition": {"type": "crew", "count": 6, "comparator": "remaining"}
+              "condition": {"type": "crew", "count": 6, "comparator": "more"}
             },
             {
               "attributes": ["DEF"],
