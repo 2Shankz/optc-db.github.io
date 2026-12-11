@@ -8942,6 +8942,16 @@ window.drops = {
             'Kizuna Exchange': [ "4672-skull", "4679-skull" ]
         },
 
+        {
+            name: 'Shirahoshi & Mansherry',
+            dropID: 'kizuna87',
+            thumb: 4694,
+            global: true,
+            nakama: null,
+            gamewith: null,
+            'Kizuna Exchange': [ "4694-skull" ]
+        },
+
     ],
 
 

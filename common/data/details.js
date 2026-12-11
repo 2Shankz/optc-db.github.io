@@ -195802,6 +195802,551 @@ window.details = {
             }
         ]
     },
+    4691: {//Charlotte Linlin
+        captain: "Launches the following effect at start of quest: \"Reduces crew's Special charge time by 2 turns and VS Effect gauge and Switch Effect by 2, and allows crew to perform Super Tandem with [PSY][SEMLA] slots for 6 turns\", boosts [PSY], Striker, and Powerhouse characters' ATK by 5.5x, HP by 1.3x, boosts their ATK by approximately 5.75x when they have [SEMLA] slots, makes crew's [PSY] slots into [SEMLA] slots, boosts crew's chance of landing on [RCV] slots, makes crew's [SEMLA] slots have matching slot effects, and allows crew to obtain [RCV][SEMLA] slots with PERFECT taps [If field has \"Territory: [PSY]\"] Boosts Striker and Powerhouse characters' ATK by a further 1.1x [If 3 or more [House of Lambs] [Whole Cake Island Arc] [Child] characters are on the crew] Reduces crew's Special Reverse by 10 turns",
+        special: "Reduces all enemies' HP by 20%, reduces crew's Special Bind duration by 7 turns, and boosts [PSY], Striker, and Powerhouse characters' base ATK by +2000 for 1 turn [If 3 or more [House of Lambs] [Whole Cake Island Arc] [Child] characters are on the crew] Reduces crew's Special Bind duration by a further 5 turns [If character's slot is [RCV][SEMLA] when Special is launched] Boosts [PSY], Striker, and Powerhouse characters' slot effects by 4x for 1 turn, and changes [RCV] slots into [SEMLA] slots for 3 turns [Otherwise] Boosts [PSY], Striker, and Powerhouse characters' slot effects by 3.5x for 1 turn [After that] Applies \"Territory: [PSY]\" to the field for 1 turn",
+        specialName: "Exciting Game of Tag",
+        sailor: {
+            base: "Makes [PSY], Striker, and Powerhouse characters' [SEMLA] slots have matching slot effects, and allows character to obtain [SEMLA] slots with PERFECT taps",
+            level1: "If field has \"Territory: [PSY]\", boosts Striker and Powerhouse characters' base ATK by 1.1x"
+        },
+        superSpecialCriteria: "When character's slot is [SEMLA] or any 2 [House of Lambs] [Whole Cake Island Arc] [Child] characters are on the crew not including self (except as Support Characters or Double Characters in inactive state; Double Characters counts as 1; can be launched when character is a crewmate)",
+        superSpecial: "Completely removes character's Special Bind, reduces damage taken by 90% for 1 turn, changes the ATK multiplier of [PSY][SEMLA] slots to 2.75x when slots match (normally 2.0x when matching), 0.5x when unfavorable, 1.0x otherwise for 1 turn, and changes [PSY] characters to Super [PSY]",
+        support: [
+            {
+                Characters: "[PSY] characters",
+                description: [
+                    "Reduces damage taken from [INT] characters by 1% and adds 4% of character's base ATK to supported character's base ATK",
+                    "Reduces damage taken from [INT] characters by 2% and adds 5% of character's base ATK to supported character's base ATK",
+                    "Reduces damage taken from [INT] characters by 3% and adds 7% of character's base ATK to supported character's base ATK",
+                    "Reduces damage taken from [INT] characters by 4% and adds 9% of character's base ATK to supported character's base ATK",
+                    "Reduces damage taken from [INT] characters by 5% and adds 11% of character's base ATK to supported character's base ATK"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base RCV by 10",
+            "Acquire Potential 1: Pinch Healing",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Boosts base RCV by 10",
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 30",
+            "Boosts base RCV by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 30",
+            "Acquire Potential 2: Nutrition/Hunger",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base HP by 50",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 50",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Acquire Sailor Ability 2: If field has \"Territory: [PSY]\", boosts Striker and Powerhouse characters' base ATK by 1.1x",
+            "Boosts base RCV by 40",
+            "Boosts base HP by 80",
+            "Boosts base ATK by 40",
+            "Boosts base HP by 80",
+            "Acquire Potential 3: Super Tandem Boost",
+            "LOCKED WITH KEY",
+            "Boosts base HP by 100",
+            "Boosts base ATK by 50",
+            "Boosts base RCV by 50",
+            "Boosts base HP by 100",
+            "Boosts base ATK by 50",
+            "Boosts base HP by 150",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 100",
+            "Reduce base Special Cooldown by 1 turn"
+        ],
+        potential: [
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 40% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 2x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            },
+            {
+                Name: "Nutrition/Hunger",
+                description: [
+                    "Boosts base ATK by 50 the turn after recovering 3000, HP and reduces Hunger stack by 1 stack",
+                    "Boosts base ATK by 100 the turn after recovering 3000, HP and reduces Hunger stack by 1 stack",
+                    "Boosts base ATK by 150 the turn after recovering 3000, HP and reduces Hunger stack by 2 stacks",
+                    "Boosts base ATK by 200 the turn after recovering 3000, HP and reduces Hunger stack by 2 stacks",
+                    "Boosts base ATK by 300 the turn after recovering 3000, HP and reduces Hunger stack by 3 stacks"
+                ]
+            },
+            {
+                Name: "Super Tandem Boost",
+                description: [
+                    "Obtain Super Tandem Boost Lv.1",
+                    "Obtain Super Tandem Boost Lv.2",
+                    "Obtain Super Tandem Boost Lv.3",
+                    "Obtain Super Tandem Boost Lv.4",
+                    "Obtain Super Tandem Boost Lv.5"
+                ]
+            }
+        ],
+        superTandemBoost: {
+            characterCondition: [
+                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem"
+            ],
+            description: [
+                "Raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] characters by 1 for 1 turn",
+                "Raises Boost Level of [Elbaph Arc] characters by 1 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 2 for 1 turn",
+                "Raises Boost Level of [Elbaph Arc] characters by 2 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 3 for 1 turn",
+                "Raises Boost Level of [Elbaph Arc] characters by 3 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 4 for 1 turn",
+                "Raises Boost Level of [Elbaph Arc] characters by 4 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 5 for 1 turn"
+            ]
+        },
+        festStats: {
+            def: 204,
+            spd: 142,
+            style: "RCV"
+        },
+        festAttackPattern: [
+            "Heal Lv.2 (Medium Range)",
+            "Normal Attack",
+            "Heal Lv.2 (Medium Range)",
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "Completely evades Forced Out, reduce damage taken from [INT] by 30%",
+        festAbility: [
+            "[PSY]/Powerhouse class teammates HP Up Lv.2, DEF Up Lv.1; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.1; self Special CT 30% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 12% reduction",
+            "[PSY]/Powerhouse class teammates HP Up Lv.3, DEF Up Lv.1; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.2; self Special CT 35% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 14% reduction",
+            "[PSY]/Powerhouse class teammates HP Up Lv.4, DEF Up Lv.2; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.3; self Special CT 40% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 16% reduction",
+            "[PSY]/Powerhouse class teammates HP Up Lv.5, DEF Up Lv.2; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.4; self Special CT 45% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 18% reduction",
+            "[PSY]/Powerhouse class teammates HP Up Lv.6, DEF Up Lv.3; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.5; self Special CT 50% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 20% reduction"
+        ],
+        festSpecial: [
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.1 healing, 500 HP per interval healing (11 s), Shield Lv.2 (11 s); targets enemies with Paralysis ignoring DEF for ATK x 1.1 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.2 healing, 500 HP per interval healing (12 s), Shield Lv.2 (12 s); targets enemies with Paralysis ignoring DEF for ATK x 1.2 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.3 healing, 500 HP per interval healing (13 s), Shield Lv.2 (13 s); targets enemies with Paralysis ignoring DEF for ATK x 1.3 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.4 healing, 500 HP per interval healing (14 s), Shield Lv.3 (14 s); targets enemies with Paralysis ignoring DEF for ATK x 1.4 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.5 healing, 500 HP per interval healing (15 s), Shield Lv.3 (15 s); targets enemies with Paralysis ignoring DEF for ATK x 1.5 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.6 healing, 500 HP per interval healing (16 s), Shield Lv.3 (16 s); targets enemies with Paralysis ignoring DEF for ATK x 1.6 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.7 healing, 500 HP per interval healing (17 s), Shield Lv.4 (17 s); targets enemies with Paralysis ignoring DEF for ATK x 1.7 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.8 healing, 500 HP per interval healing (18 s), Shield Lv.4 (18 s); targets enemies with Paralysis ignoring DEF for ATK x 1.8 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.9 healing, 500 HP per interval healing (19 s), Shield Lv.4 (19 s); targets enemies with Paralysis ignoring DEF for ATK x 1.9 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            },
+            {
+                cooldown: 25,
+                description: "Targets [PSY]/Powerhouse class teammates for RCV x 3 healing, 500 HP per interval healing (20 s), Shield Lv.5 (20 s); targets enemies with Paralysis ignoring DEF for ATK x 2 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
+            }
+        ]
+    },
+    4692: {//Streusen
+        special: "Reduces all enemies' Threshold Damage Reduction duration by 5 turns, reduces crew's Paralysis duration by 5 turns, changes crew's type slots to [PSY], and changes [BLOCK][TND] slots to [RCV] [If 3 or more [Whole Cake Island Arc] [Paramythia-type] characters are on the crew] Boosts [PSY], Driven, and Slasher characters' ATK by 2.75x for 3 turns, and removes all Poison effects on the crew [During \"Kizuna Clash!!\" when facing enemies in the Mid-Boss encounter, if 3 or more [Whole Cake Island Arc] characters are on the crew and enemy Threshold Damage Reduction and Resilience status is completely removed after last enemy action when Special is launched (also applies to Threshold Damage Reduction reduction from this Special)] Deals 15,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions)",
+        specialName: "Witnessing the Disappearance",
+        sailor: {
+            base: "Makes crew's [RCV] slots have matching slot effects",
+            level1: "Boosts crew's base ATK by 100"
+        },
+        support: [
+            {
+                Characters: "Charlotte Linlin (Big Mom)",
+                description: [
+                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 3 turns at start of final battle",
+                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 4 turns at start of final battle",
+                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 5 turns at start of final battle",
+                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 7 turns at start of final battle",
+                    "Changes supported character's slot to [RCV] and removes all Poison effects on the crew at start of final battle"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base RCV by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 30",
+            "Acquire Potential 1: Nutrition/Hunger",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 30",
+            "Acquire 1 additional Socket slot",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 40",
+            "Boosts base HP by 40",
+            "Acquire Sailor Ability 2: Boosts crew's base ATK by 100",
+            "Boosts base ATK by 50",
+            "Reduce base Special Cooldown by 1 turn",
+            "Acquire Potential 2: Pinch Healing"
+        ],
+        potential: [
+            {
+                Name: "Nutrition/Hunger",
+                description: [
+                    "Boosts base ATK by 50 the turn after recovering 3000, HP and reduces Hunger stack by 1 stack",
+                    "Boosts base ATK by 100 the turn after recovering 3000, HP and reduces Hunger stack by 1 stack",
+                    "Boosts base ATK by 100 the turn after recovering 3000, HP and reduces Hunger stack by 2 stacks",
+                    "Boosts base ATK by 150 the turn after recovering 3000, HP and reduces Hunger stack by 2 stacks",
+                    "Boosts base ATK by 200 the turn after recovering 3000, HP and reduces Hunger stack by 2 stacks"
+                ]
+            },
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 15% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            }
+        ],
+        festStats: {
+            def: 50,
+            spd: 100,
+            style: "SPT"
+        },
+        festAttackPattern: [
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets closest enemies"
+    },
+    4693: {//Sister Carmel
+        support: [
+            {
+                Characters: "[PSY] Powerhouse characters with the following Character Tag: [Child], [Giant]",
+                description: [
+                    "Adds 7% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 1 turn at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
+                    "Adds 9% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 1 turn at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
+                    "Adds 10% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 2 turns at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
+                    "Adds 11% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 2 turns at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
+                    "Adds 12% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 3 turns at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base ATK by 20",
+            "Boosts base HP by 50",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 50",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 60",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 80",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 100",
+            "Boosts base RCV by 40",
+            "Boosts base ATK by 50",
+            "Boosts base HP by 100"
+        ],
+        festStats: {
+            def: 50,
+            spd: 100,
+            style: "BAL"
+        },
+        festAttackPattern: [
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets closest enemies"
+    },
+    4694: {//6+ Shirahoshi & Mansherry
+        captain: {
+            character1: "Heals crew by 5x character's RCV at end of turn, boosts character's ATK by 1.9x, boosts other Cerebral, Free Spirit, and Striker characters' ATK by 4.75x, and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.15x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
+            character2: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 4.5x when HP is full (4x otherwise), and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.15x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
+            combined: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 5x when HP is full (4.5x otherwise), allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack), and cannot be KO'd if HP is 50% or above [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.15x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x"
+        },
+        special: "Changes all slots (including [BLOCK] slots) to character's own type, heals crew by 100x character's RCV, reduces the duration of a chosen status effect placed on the crew by 10 turns (up to 2 effects can be selected), and changes the ATK multiplier of Rainbow slots to 2.5x when slots match (normally 2.0x when matching), for 1 turn. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, applies -15% [PSY] and [INT] Resistance to all enemies for 1 turn, then after that, becomes \"Shirahoshi & Mansherry\" for 1 turn (status effect reduction will not trigger enemies' interrupting actions)",
+        specialName: "Princess-Healing Lovely Power",
+        sailor: {
+            character1: "Reduces character's Special Bind duration by 7 turns",
+            character2: "Reduces character's Special Bind duration by 7 turns",
+            combined: "Boosts Cerebral, Free Spirit, and Striker characters' base ATK by 75",
+            level1: "Boosts Cerebral, Striker, and Free Spirit characters' base HP and RCV by 100"
+        },
+        swap: {
+            base: "Reduces crew's Slot Bind/Special Bind duration by 1 turn, and changes character's slot and matching slots into Rainbow slots",
+            super: "Reduces crew's Slot Bind/Special Bind duration by 3 turns, locks crew's slots for 1 turn, and changes character's slot and matching slots into Rainbow slots",
+            superTurns: 4
+        },
+        limit: [
+            "Boosts base RCV by 10",
+            "Boosts base RCV by 10",
+            "Boosts base RCV by 10",
+            "Acquire Potential 1: [PSY] Damage Reduction",
+            "Boosts base HP by 15",
+            "Boosts base HP by 15",
+            "Boosts base HP by 15",
+            "Boosts base HP by 20",
+            "Boosts base ATK by 20",
+            "Boosts base ATK by 25",
+            "Boosts base ATK by 25",
+            "Boosts base RCV by 15",
+            "Boosts base RCV by 15",
+            "Boosts base RCV by 15",
+            "Acquire Potential 2: [INT] Damage Reduction",
+            "Acquire Sailor Ability 2: Boosts Cerebral, Striker, and Free Spirit characters' base HP and RCV by 100",
+            "Boosts base HP by 40",
+            "Boosts base HP by 40",
+            "Boosts base HP by 50",
+            "Boosts base ATK by 30",
+            "Boosts base ATK by 30",
+            "Boosts base ATK by 40",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base HP by 50",
+            "Boosts base HP by 75",
+            "Boosts base HP by 100",
+            "Boosts base RCV by 20",
+            "Boosts base RCV by 20",
+            "Boosts base RCV by 25",
+            "Acquire Potential 3: No Healing",
+            "LOCKED WITH KEY",
+            "Boosts base ATK by 50",
+            "Boosts base ATK by 50",
+            "Boosts base RCV by 50",
+            "Boosts base RCV by 50",
+            "Boosts base HP by 50",
+            "Boosts base HP by 50",
+            "Boosts base HP by 100",
+            "Reduce base Special Cooldown by 2 turns",
+            "Boosts base ATK by 100"
+        ],
+        lLimit: [
+            null,
+            {
+                rAbility: true
+            },
+            {
+                captain: {
+                    character1: "Heals crew by 5x character's RCV at end of turn, boosts character's ATK by 2.1x, boosts other Cerebral, Free Spirit, and Striker characters' ATK by 5.25x, and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.2x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
+                    character2: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 5x when HP is full (4.5x otherwise), and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.2x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
+                    combined: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 5.5x when HP is full (5x otherwise), allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack), and cannot be KO'd if HP is 50% or above [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.2x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x"
+                }
+            },
+            {
+                rSpecial: true
+            },
+            {
+                special: {
+                    base: "Changes all slots (including [BLOCK] slots) to character's own type, heals crew by 100x character's RCV, reduces the duration of a chosen status effect placed on the crew by 10 turns (up to 2 effects can be selected), and changes the ATK multiplier of Rainbow slots to 2.75x when slots match (normally 2.0x when matching), for 1 turn. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, applies -30% [PSY] and [INT] Resistance to all enemies for 1 turn, then after that, becomes \"Shirahoshi & Mansherry\" for 1 turn (status effect reduction will not trigger enemies' interrupting actions)"
+                },
+                rResilience: true
+            }
+        ],
+        potential: [
+            {
+                Name: "[PSY] Damage Reduction",
+                description: [
+                    "Reduces damage taken from [PSY] characters by 2%",
+                    "Reduces damage taken from [PSY] characters by 3%",
+                    "Reduces damage taken from [PSY] characters by 4%",
+                    "Reduces damage taken from [PSY] characters by 5%",
+                    "Reduces damage taken from [PSY] characters by 7%"
+                ]
+            },
+            {
+                Name: "[INT] Damage Reduction",
+                description: [
+                    "Reduces damage taken from [INT] characters by 2%",
+                    "Reduces damage taken from [INT] characters by 3%",
+                    "Reduces damage taken from [INT] characters by 4%",
+                    "Reduces damage taken from [INT] characters by 5%",
+                    "Reduces damage taken from [INT] characters by 7%"
+                ]
+            },
+            {
+                Name: "No Healing",
+                description: [
+                    "Reduces No Healing duration by 2 turns",
+                    "Reduces No Healing duration by 3 turns",
+                    "Reduces No Healing duration by 5 turns",
+                    "Reduces No Healing duration by 7 turns",
+                    "Reduces No Healing duration by 10 turns"
+                ]
+            }
+        ],
+        festStats: {
+            def: 167,
+            spd: 188,
+            style: "RCV"
+        },
+        festAttackPattern: [
+            "Heal Lv.2 (Medium Range)",
+            "Heal Lv.1 (Medium Range)",
+            "Heal Lv.2 (Medium Range)",
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: {
+            base: "Completely evades Special Bind, reduce damage taken from Slasher and Free Spirit by 30%",
+            llbbase: "Completely evades Special Bind, heal 100 HP at an interval, reduce damage taken from Slasher and Free Spirit by 40%"
+        },
+        festAbility: {
+            base: [
+                "Team HP Up Lv.2; self RCV Up Lv.3; when remaining HP is 80% or above, self Special CT Speed Up Lv.1; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
+                "Team HP Up Lv.3; self RCV Up Lv.3; when remaining HP is 80% or above, self Special CT Speed Up Lv.2; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
+                "Team HP Up Lv.4; self RCV Up Lv.4; when remaining HP is 80% or above, self Special CT Speed Up Lv.3; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
+                "Team HP Up Lv.5; self RCV Up Lv.5; when remaining HP is 80% or above, self Special CT Speed Up Lv.4; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
+                "Team HP Up Lv.6; self RCV Up Lv.6; when remaining HP is 80% or above, self Special CT Speed Up Lv.5; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1"
+            ],
+            llbbase: [
+                "Team HP Up Lv.3; self RCV Up Lv.3; when remaining HP is 80% or above, self Special CT Speed Up Lv.2; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 1% reduction; after receiving healing, self Special CT 1% reduction",
+                "Team HP Up Lv.4; self RCV Up Lv.4; when remaining HP is 80% or above, self Special CT Speed Up Lv.3; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 1.5% reduction; after receiving healing, self Special CT 1.5% reduction",
+                "Team HP Up Lv.5; self RCV Up Lv.5; when remaining HP is 80% or above, self Special CT Speed Up Lv.4; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 2% reduction; after receiving healing, self Special CT 2% reduction",
+                "Team HP Up Lv.6; self RCV Up Lv.6; when remaining HP is 80% or above, self Special CT Speed Up Lv.5; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 2.5% reduction; after receiving healing, self Special CT 2.5% reduction",
+                "Team HP Up Lv.7; self RCV Up Lv.7; when remaining HP is 80% or above, self Special CT Speed Up Lv.6; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 3% reduction; after receiving healing, self Special CT 3% reduction"
+            ]
+        },
+        festSpecial: {
+            base: [
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.1 (11 s), RCV Up Lv.1 (11 s), SPD Up Lv.1 (11 s); targets team for RCV x 2.1 healing, Paralysis/Action Bind reduction (6 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (6 s), 330 HP per interval healing (6 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.1 (12 s), RCV Up Lv.1 (12 s), SPD Up Lv.1 (12 s); targets team for RCV x 2.2 healing, Paralysis/Action Bind reduction (6 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (6 s), 360 HP per interval healing (7 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.2 (13 s), RCV Up Lv.2 (13 s), SPD Up Lv.2 (13 s); targets team for RCV x 2.3 healing, Paralysis/Action Bind reduction (7 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (7 s), 390 HP per interval healing (8 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.2 (14 s), RCV Up Lv.2 (14 s), SPD Up Lv.2 (14 s); targets team for RCV x 2.4 healing, Paralysis/Action Bind reduction (7 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (7 s), 420 HP per interval healing (9 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.3 (15 s), RCV Up Lv.3 (15 s), SPD Up Lv.3 (15 s); targets team for RCV x 2.5 healing, Paralysis/Action Bind reduction (8 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (8 s), 450 HP per interval healing (10 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.3 (16 s), RCV Up Lv.3 (16 s), SPD Up Lv.3 (16 s); targets team for RCV x 2.6 healing, Paralysis/Action Bind reduction (8 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (8 s), 480 HP per interval healing (11 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.3 (17 s), RCV Up Lv.3 (17 s), SPD Up Lv.3 (17 s); targets team for RCV x 2.7 healing, Paralysis/Action Bind reduction (9 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (9 s), 510 HP per interval healing (12 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.4 (18 s), RCV Up Lv.4 (18 s), SPD Up Lv.4 (18 s); targets team for RCV x 2.8 healing, Paralysis/Action Bind reduction (9 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (9 s), 540 HP per interval healing (13 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.4 (19 s), RCV Up Lv.4 (19 s), SPD Up Lv.4 (19 s); targets team for RCV x 2.9 healing, Paralysis/Action Bind reduction (10 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (10 s), 570 HP per interval healing (14 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.5 (20 s), RCV Up Lv.5 (20 s), SPD Up Lv.5 (20 s); targets team for RCV x 3 healing, Paralysis/Action Bind reduction (10 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (10 s), 600 HP per interval healing (15 s)"
+                }
+            ],
+            llbbase: [
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.3 (16 s), RCV Up Lv.3 (16 s), SPD Up Lv.3 (16 s); targets team for RCV x 2.6 healing, Paralysis/Action Bind reduction (6 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (6 s), 330 HP per interval healing (11 s), Confusion reduction (6 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.3 (17 s), RCV Up Lv.3 (17 s), SPD Up Lv.3 (17 s); targets team for RCV x 2.7 healing, Paralysis/Action Bind reduction (7 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (7 s), 360 HP per interval healing (12 s), Confusion reduction (7 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.4 (18 s), RCV Up Lv.4 (18 s), SPD Up Lv.4 (18 s); targets team for RCV x 2.8 healing, Paralysis/Action Bind reduction (8 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (8 s), 390 HP per interval healing (13 s), Confusion reduction (8 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.4 (19 s), RCV Up Lv.4 (19 s), SPD Up Lv.4 (19 s); targets team for RCV x 2.9 healing, Paralysis/Action Bind reduction (9 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (9 s), 420 HP per interval healing (14 s), Confusion reduction (9 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.5 (20 s), RCV Up Lv.5 (20 s), SPD Up Lv.5 (20 s); targets team for RCV x 3 healing, Paralysis/Action Bind reduction (10 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (10 s), 450 HP per interval healing (15 s), Confusion reduction (10 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.5 (21 s), RCV Up Lv.5 (21 s), SPD Up Lv.5 (21 s); targets team for RCV x 3.1 healing, Paralysis/Action Bind reduction (11 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (11 s), 480 HP per interval healing (16 s), Confusion reduction (11 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.5 (22 s), RCV Up Lv.5 (22 s), SPD Up Lv.5 (22 s); targets team for RCV x 3.2 healing, Paralysis/Action Bind reduction (12 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (12 s), 510 HP per interval healing (17 s), Confusion reduction (12 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.6 (23 s), RCV Up Lv.6 (23 s), SPD Up Lv.6 (23 s); targets team for RCV x 3.3 healing, Paralysis/Action Bind reduction (13 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (13 s), 540 HP per interval healing (18 s), Confusion reduction (13 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.6 (24 s), RCV Up Lv.6 (24 s), SPD Up Lv.6 (24 s); targets team for RCV x 3.4 healing, Paralysis/Action Bind reduction (14 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (14 s), 570 HP per interval healing (19 s), Confusion reduction (14 s)"
+                },
+                {
+                    cooldown: 40,
+                    description: "Targets teammates with full HP for ATK Up Lv.7 (25 s), RCV Up Lv.7 (25 s), SPD Up Lv.7 (25 s); targets team for RCV x 3.5 healing, Paralysis/Action Bind reduction (15 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (15 s), 600 HP per interval healing (20 s), Confusion reduction (15 s)"
+                }
+            ]
+        },
+        festAbilityGP: [
+            {
+                festGPAbility: "Team ATK Up Lv.1, HP, SPD Up Lv.1",
+                festGPSpecial: "Targets all enemies for 500 damage",
+                uses: 2
+            },
+            {
+                festGPAbility: "Team ATK Up Lv.1, HP, SPD Up Lv.2",
+                festGPSpecial: "Targets all enemies for 625 damage",
+                uses: 2
+            },
+            {
+                festGPAbility: "Team ATK Up Lv.2, HP, SPD Up Lv.2",
+                festGPSpecial: "Targets all enemies for 750 damage",
+                uses: 2
+            },
+            {
+                festGPAbility: "Team ATK Up Lv.2, HP, SPD Up Lv.3",
+                festGPSpecial: "Targets all enemies for 875 damage",
+                uses: 2
+            },
+            {
+                festGPAbility: "Team ATK Up Lv.3, HP, SPD Up Lv.3",
+                festGPSpecial: "Targets all enemies for 1000 damage",
+                uses: 2
+            }
+        ],
+        festAbilityGPCondition: "When 2 teammates are defeated"
+    },
     5013: {//Kung Fu Luffy
         captain: "Boosts ATK of all characters by 3.5x after the 2nd PERFECTs in a row, by 4x after the 5th PERFECTs in a row and boosts HP of all characters by 1.5x",
         special: "Deals 120x character's ATK in Typeless damage to all enemies, changes orbs of adjacent characters into Matching Orbs, boosts ATK of all characters by 1.75x for 2 turns, reduces any damage received above 5,656 HP by 97% for 2 turns and makes PERFECTs easier to hit for 2 turns",

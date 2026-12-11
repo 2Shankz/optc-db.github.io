@@ -264,6 +264,10 @@ window.availableTags = [
     "category": 2
   },
   {
+    "name": "House of Lambs",
+    "category": 1
+  },
+  {
     "name": "Impel Down",
     "category": 1
   },

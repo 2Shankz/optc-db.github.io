@@ -5339,6 +5339,10 @@ window.families = {
     4688: [ ...Hajrudin, ...Stansen ],
     4689: [ ...Goldberg ],
     4690: [ ...Gerd ],
+    4691: [ ...CharlotteLinlin ],
+    4692: [ ...Streusen ],
+    4693: [ ...MotherCaramel ],
+    4694: [ ...Shirahoshi, ...Mansherry ],
     //break
     5013: [ ...MonkeyDLuffy ],
     5014: [ ...MonkeyDLuffy ],
