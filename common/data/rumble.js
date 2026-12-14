@@ -121275,6 +121275,149 @@ window.rumble = {
         festAttackPattern: ['Normal Attack'],
         festAttackTarget: "Nearby Enemies."
     },
+    4691: {
+        festCost: 55,
+        festStats: {
+            def: 204,
+            spd: 142,
+            style: "RCV"
+        },
+        festAttackPattern: ['<i>Level 2 Medium Range Heal</i>', 'Normal Attack', '<i>Level 2 Medium Range Heal</i>', 'Normal Attack'],
+        festAttackTarget: "Nearby Enemies.",
+        festResistance: {
+            base: ['100% chance to resist Forced Out.', '30% damage reduction from [INT] enemies.']
+        },
+        festAbility: {
+            base: [
+                ['Applies Lv. 2 HP up buff to [PSY] and Powerhouse crew members.', 'Applies Lv. 1 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, applies Lv. 1 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, reduces 30% of Special CT to self.', 'The first 3 times this character lands a heal, reduces 12% of Special CT to [Giant], [Child] and [Whole Cake Island Arc] crew members.'],
+                ['Applies Lv. 3 HP up buff to [PSY] and Powerhouse crew members.', 'Applies Lv. 1 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, applies Lv. 2 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, reduces 35% of Special CT to self.', 'The first 3 times this character lands a heal, reduces 14% of Special CT to [Giant], [Child] and [Whole Cake Island Arc] crew members.'],
+                ['Applies Lv. 4 HP up buff to [PSY] and Powerhouse crew members.', 'Applies Lv. 2 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, applies Lv. 3 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, reduces 40% of Special CT to self.', 'The first 3 times this character lands a heal, reduces 16% of Special CT to [Giant], [Child] and [Whole Cake Island Arc] crew members.'],
+                ['Applies Lv. 5 HP up buff to [PSY] and Powerhouse crew members.', 'Applies Lv. 2 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, applies Lv. 4 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, reduces 45% of Special CT to self.', 'The first 3 times this character lands a heal, reduces 18% of Special CT to [Giant], [Child] and [Whole Cake Island Arc] crew members.'],
+                ['Applies Lv. 6 HP up buff to [PSY] and Powerhouse crew members.', 'Applies Lv. 3 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, applies Lv. 5 DEF up buff to [PSY] and Powerhouse crew members.', 'The first 1 times this character receives Confusion, reduces 50% of Special CT to self.', 'The first 3 times this character lands a heal, reduces 20% of Special CT to [Giant], [Child] and [Whole Cake Island Arc] crew members.']
+            ]
+        },
+        festSpecial: {
+            base: {
+                cooldown: 25,
+                descriptions: [
+                    ['Heals 2.1x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 11 seconds.', 'Applies Lv. 2 Shield up buff to [PSY] and Powerhouse crew members for 11 seconds.', 'Deals 1.1x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.2x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 12 seconds.', 'Applies Lv. 2 Shield up buff to [PSY] and Powerhouse crew members for 12 seconds.', 'Deals 1.2x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.3x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 13 seconds.', 'Applies Lv. 2 Shield up buff to [PSY] and Powerhouse crew members for 13 seconds.', 'Deals 1.3x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.4x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 14 seconds.', 'Applies Lv. 3 Shield up buff to [PSY] and Powerhouse crew members for 14 seconds.', 'Deals 1.4x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.5x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 15 seconds.', 'Applies Lv. 3 Shield up buff to [PSY] and Powerhouse crew members for 15 seconds.', 'Deals 1.5x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.6x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 16 seconds.', 'Applies Lv. 3 Shield up buff to [PSY] and Powerhouse crew members for 16 seconds.', 'Deals 1.6x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.7x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 17 seconds.', 'Applies Lv. 4 Shield up buff to [PSY] and Powerhouse crew members for 17 seconds.', 'Deals 1.7x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.8x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 18 seconds.', 'Applies Lv. 4 Shield up buff to [PSY] and Powerhouse crew members for 18 seconds.', 'Deals 1.8x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 2.9x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 19 seconds.', 'Applies Lv. 4 Shield up buff to [PSY] and Powerhouse crew members for 19 seconds.', 'Deals 1.9x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.'],
+                    ['Heals 3x RCV of HP to [PSY] and Powerhouse crew members.', 'Heals 500 fixed HP every 3 seconds to [PSY] and Powerhouse crew members for 20 seconds.', 'Applies Lv. 5 Shield up buff to [PSY] and Powerhouse crew members for 20 seconds.', 'Deals 2x ATK in damage ignoring DEF to all enemies with Paralysis.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, applies Lv. 15 ATK up buff to self for 20 seconds.', 'When there is 2 or more [Giant], [Child] and [Whole Cake Island Arc] crew members, 100% chance to inflict Confusion to self for 10 seconds.']
+                ]
+            }
+        }
+    },
+    4692: {
+        festCost: 30,
+        festStats: {
+            def: 50,
+            spd: 100,
+            style: "SPT"
+        },
+        festAttackPattern: ['Normal Attack'],
+        festAttackTarget: "Nearby Enemies."
+    },
+    4693: {
+        festCost: 1,
+        festStats: {
+            def: 50,
+            spd: 100,
+            style: "BAL"
+        },
+        festAttackPattern: ['Normal Attack'],
+        festAttackTarget: "Nearby Enemies."
+    },
+    4694: {
+        festCost: 55,
+        festStats: {
+            def: 167,
+            spd: 188,
+            style: "RCV"
+        },
+        festAttackPattern: ['<i>Level 2 Medium Range Heal</i>', '<i>Level 1 Medium Range Heal</i>', '<i>Level 2 Medium Range Heal</i>', 'Normal Attack'],
+        festAttackTarget: "Nearby Enemies.",
+        festResistance: {
+            base: ['100% chance to resist Special Bind.', '30% damage reduction from Slasher enemies.', '30% damage reduction from Free Spirit enemies.'],
+            llbbase: ['100% chance to resist Special Bind.', 'Heals 100 HP every 5 seconds.', '40% damage reduction from Slasher enemies.', '40% damage reduction from Free Spirit enemies.']
+        },
+        festAbility: {
+            base: [
+                ['Applies Lv. 2 HP up buff to all crew members.', 'Applies Lv. 3 RCV up buff to self.', 'When HP is above 80%, applies Lv. 1 Special CT up buff to self.', 'The first 5 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.'],
+                ['Applies Lv. 3 HP up buff to all crew members.', 'Applies Lv. 3 RCV up buff to self.', 'When HP is above 80%, applies Lv. 2 Special CT up buff to self.', 'The first 5 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.'],
+                ['Applies Lv. 4 HP up buff to all crew members.', 'Applies Lv. 4 RCV up buff to self.', 'When HP is above 80%, applies Lv. 3 Special CT up buff to self.', 'The first 5 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.'],
+                ['Applies Lv. 5 HP up buff to all crew members.', 'Applies Lv. 5 RCV up buff to self.', 'When HP is above 80%, applies Lv. 4 Special CT up buff to self.', 'The first 5 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.'],
+                ['Applies Lv. 6 HP up buff to all crew members.', 'Applies Lv. 6 RCV up buff to self.', 'When HP is above 80%, applies Lv. 5 Special CT up buff to self.', 'The first 5 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.']
+            ],
+            llbbase: [
+                ['Applies Lv. 3 HP up buff to all crew members.', 'Applies Lv. 3 RCV up buff to self.', 'When HP is above 80%, applies Lv. 2 Special CT up buff to self.', 'The first 7 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.', 'The first 20 times this character receives healing, reduces 1% of Special CT to [Royalty] and [Straw Hat Pirates] crew members.', 'Each time this character receives healing, reduces 1% of Special CT to self.'],
+                ['Applies Lv. 4 HP up buff to all crew members.', 'Applies Lv. 4 RCV up buff to self.', 'When HP is above 80%, applies Lv. 3 Special CT up buff to self.', 'The first 7 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.', 'The first 20 times this character receives healing, reduces 1% of Special CT to [Royalty] and [Straw Hat Pirates] crew members.', 'Each time this character receives healing, reduces 1% of Special CT to self.'],
+                ['Applies Lv. 5 HP up buff to all crew members.', 'Applies Lv. 5 RCV up buff to self.', 'When HP is above 80%, applies Lv. 4 Special CT up buff to self.', 'The first 7 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.', 'The first 20 times this character receives healing, reduces 2% of Special CT to [Royalty] and [Straw Hat Pirates] crew members.', 'Each time this character receives healing, reduces 2% of Special CT to self.'],
+                ['Applies Lv. 6 HP up buff to all crew members.', 'Applies Lv. 6 RCV up buff to self.', 'When HP is above 80%, applies Lv. 5 Special CT up buff to self.', 'The first 7 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.', 'The first 20 times this character receives healing, reduces 2% of Special CT to [Royalty] and [Straw Hat Pirates] crew members.', 'Each time this character receives healing, reduces 2% of Special CT to self.'],
+                ['Applies Lv. 7 HP up buff to all crew members.', 'Applies Lv. 7 RCV up buff to self.', 'When HP is above 80%, applies Lv. 6 Special CT up buff to self.', 'The first 7 times this character lands a heal, applies Lv. 1 ATK, RCV and DEF up buff to [Royalty] and [Straw Hat Pirates] crew members.', 'The first 20 times this character receives healing, reduces 3% of Special CT to [Royalty] and [Straw Hat Pirates] crew members.', 'Each time this character receives healing, reduces 3% of Special CT to self.']
+            ]
+        },
+        festSpecial: {
+            base: {
+                cooldown: 40,
+                descriptions: [
+                    ['Applies Lv. 1 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 11 seconds.', 'Heals 2.1x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 6 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 6 seconds.', 'Heals 330 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 6 seconds.'],
+                    ['Applies Lv. 1 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 12 seconds.', 'Heals 2.2x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 6 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 6 seconds.', 'Heals 360 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 7 seconds.'],
+                    ['Applies Lv. 2 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 13 seconds.', 'Heals 2.3x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 7 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 7 seconds.', 'Heals 390 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 8 seconds.'],
+                    ['Applies Lv. 2 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 14 seconds.', 'Heals 2.4x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 7 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 7 seconds.', 'Heals 420 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 9 seconds.'],
+                    ['Applies Lv. 3 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 15 seconds.', 'Heals 2.5x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 8 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 8 seconds.', 'Heals 450 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 10 seconds.'],
+                    ['Applies Lv. 3 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 16 seconds.', 'Heals 2.6x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 8 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 8 seconds.', 'Heals 480 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 11 seconds.'],
+                    ['Applies Lv. 3 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 17 seconds.', 'Heals 2.7x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 9 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 9 seconds.', 'Heals 510 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 12 seconds.'],
+                    ['Applies Lv. 4 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 18 seconds.', 'Heals 2.8x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 9 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 9 seconds.', 'Heals 540 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 13 seconds.'],
+                    ['Applies Lv. 4 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 19 seconds.', 'Heals 2.9x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 10 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 10 seconds.', 'Heals 570 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 14 seconds.'],
+                    ['Applies Lv. 5 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 20 seconds.', 'Heals 3x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 10 seconds.', 'Reduce Special Bind to [Royalty] and [Straw Hat Pirates] crew members for 10 seconds.', 'Heals 600 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 15 seconds.']
+                ]
+            },
+            llbbase: {
+                cooldown: 40,
+                descriptions: [
+                    ['Applies Lv. 3 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 16 seconds.', 'Heals 2.6x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 6 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 6 seconds.', 'Heals 330 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 11 seconds.'],
+                    ['Applies Lv. 3 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 17 seconds.', 'Heals 2.7x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 7 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 7 seconds.', 'Heals 360 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 12 seconds.'],
+                    ['Applies Lv. 4 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 18 seconds.', 'Heals 2.8x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 8 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 8 seconds.', 'Heals 390 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 13 seconds.'],
+                    ['Applies Lv. 4 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 19 seconds.', 'Heals 2.9x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 9 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 9 seconds.', 'Heals 420 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 14 seconds.'],
+                    ['Applies Lv. 5 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 20 seconds.', 'Heals 3x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 10 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 10 seconds.', 'Heals 450 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 15 seconds.'],
+                    ['Applies Lv. 5 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 21 seconds.', 'Heals 3.1x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 11 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 11 seconds.', 'Heals 480 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 16 seconds.'],
+                    ['Applies Lv. 5 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 22 seconds.', 'Heals 3.2x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 12 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 12 seconds.', 'Heals 510 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 17 seconds.'],
+                    ['Applies Lv. 6 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 23 seconds.', 'Heals 3.3x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 13 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 13 seconds.', 'Heals 540 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 18 seconds.'],
+                    ['Applies Lv. 6 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 24 seconds.', 'Heals 3.4x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 14 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 14 seconds.', 'Heals 570 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 19 seconds.'],
+                    ['Applies Lv. 7 ATK, RCV and SPD up buff to all crew members with exactly 100% HP for 25 seconds.', 'Heals 3.5x RCV of HP to all crew members.', 'Reduce Paralysis and Action Bind to all crew members for 15 seconds.', 'Reduce Special Bind and Confusion to [Royalty] and [Straw Hat Pirates] crew members for 15 seconds.', 'Heals 600 fixed HP every 3 seconds to [Royalty] and [Straw Hat Pirates] crew members for 20 seconds.']
+                ]
+            }
+        },
+        festGPAbility: {
+            base: [
+                ['Applies Lv. 1 ATK up buff to all crew members.', 'Applies Lv. 1 HP and SPD up buff to all crew members.'],
+                ['Applies Lv. 1 ATK up buff to all crew members.', 'Applies Lv. 2 HP and SPD up buff to all crew members.'],
+                ['Applies Lv. 2 ATK up buff to all crew members.', 'Applies Lv. 2 HP and SPD up buff to all crew members.'],
+                ['Applies Lv. 2 ATK up buff to all crew members.', 'Applies Lv. 3 HP and SPD up buff to all crew members.'],
+                ['Applies Lv. 3 ATK up buff to all crew members.', 'Applies Lv. 3 HP and SPD up buff to all crew members.']
+            ]
+        },
+        festGPSpecial: {
+            base: {
+                uses: 2,
+                condition: "After 2 crew members are defeated",
+                descriptions: [
+                    ['Deals 500 fixed damage to all enemies.'],
+                    ['Deals 625 fixed damage to all enemies.'],
+                    ['Deals 750 fixed damage to all enemies.'],
+                    ['Deals 875 fixed damage to all enemies.'],
+                    ['Deals 1,000 fixed damage to all enemies.']
+                ]
+            }
+        }
+    },
     5013: {
         festCost: 55,
         festStats: {
