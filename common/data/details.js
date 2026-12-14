@@ -195803,24 +195803,24 @@ window.details = {
         ]
     },
     4691: {//Charlotte Linlin
-        captain: "Launches the following effect at start of quest: \"Reduces crew's Special charge time by 2 turns and VS Effect gauge and Switch Effect by 2, and allows crew to perform Super Tandem with [PSY][SEMLA] slots for 6 turns\", boosts [PSY], Striker, and Powerhouse characters' ATK by 5.5x, HP by 1.3x, boosts their ATK by approximately 5.75x when they have [SEMLA] slots, makes crew's [PSY] slots into [SEMLA] slots, boosts crew's chance of landing on [RCV] slots, makes crew's [SEMLA] slots have matching slot effects, and allows crew to obtain [RCV][SEMLA] slots with PERFECT taps [If field has \"Territory: [PSY]\"] Boosts Striker and Powerhouse characters' ATK by a further 1.1x [If 3 or more [House of Lambs] [Whole Cake Island Arc] [Child] characters are on the crew] Reduces crew's Special Reverse by 10 turns",
-        special: "Reduces all enemies' HP by 20%, reduces crew's Special Bind duration by 7 turns, and boosts [PSY], Striker, and Powerhouse characters' base ATK by +2000 for 1 turn [If 3 or more [House of Lambs] [Whole Cake Island Arc] [Child] characters are on the crew] Reduces crew's Special Bind duration by a further 5 turns [If character's slot is [RCV][SEMLA] when Special is launched] Boosts [PSY], Striker, and Powerhouse characters' slot effects by 4x for 1 turn, and changes [RCV] slots into [SEMLA] slots for 3 turns [Otherwise] Boosts [PSY], Striker, and Powerhouse characters' slot effects by 3.5x for 1 turn [After that] Applies \"Territory: [PSY]\" to the field for 1 turn",
+        captain: "Launches the following effects at start of fight: reduces Special Cooldown of all characters by 2 turns, reduces VS Gauge and Switch Effect of all characters by 2, and allows all characters to perform Super Tandem with [PSY] and [SEMLA] orbs for 6 turns. Boosts ATK of [PSY], Striker and Powerhouse characters by 5.5x, by 5.75x instead if they have a [SEMLA] orb, boosts HP of [PSY], Striker and Powerhouse characters by 1.3x, boosts chances of getting [RCV] orbs, changes [PSY] orbs into [SEMLA] orbs, makes [SEMLA] orbs beneficial for all characters, and allows PERFECTs to consume [RCV] and [SEMLA] orbs. If field has Territory: [PSY], further boosts ATK of Striker and Powerhouse characters by 1.1x. If your crew has 3+ [House of Lambs], [Whole Cake Island Arc] or [Child] characters, restores Special Cooldown of all characters by 10 turns when they are rewinded.",
+        special: "Deals 20% of enemies' current HP in damage to all enemies, and boosts Base ATK of [PSY], Striker and Powerhouse characters by 2,000 for 1 turn. If your crew has 3+ [House of Lambs], [Whole Cake Island Arc] or [Child] characters, reduces Special Bind duration by 12 turns; reduces Special Bind duration by 7 turns otherwise. If this character's orb is a [RCV] or [SEMLA] orb when the special is activated, changes [RCV] orbs into [SEMLA] orbs for 3 turns, and boosts Orb Effects of [PSY], Striker and Powerhouse characters by 4x for 1 turn; boosts Orb Effects of [PSY], Striker and Powerhouse characters by 3.5x for 1 turn otherwise. Applies Territory: [PSY] to the field for 1 turn.",
         specialName: "Exciting Game of Tag",
         sailor: {
-            base: "Makes [PSY], Striker, and Powerhouse characters' [SEMLA] slots have matching slot effects, and allows character to obtain [SEMLA] slots with PERFECT taps",
-            level1: "If field has \"Territory: [PSY]\", boosts Striker and Powerhouse characters' base ATK by 1.1x"
+            base: "Makes [SEMLA] orbs beneficial for [PSY], Striker and Powerhouse characters, and allows PERFECTs to consume [SEMLA] orbs on this character.",
+            level1: "If field has Territory: [PSY], boosts base ATK of Striker and Powerhouse characters by 1.1x."
         },
-        superSpecialCriteria: "When character's slot is [SEMLA] or any 2 [House of Lambs] [Whole Cake Island Arc] [Child] characters are on the crew not including self (except as Support Characters or Double Characters in inactive state; Double Characters counts as 1; can be launched when character is a crewmate)",
-        superSpecial: "Completely removes character's Special Bind, reduces damage taken by 90% for 1 turn, changes the ATK multiplier of [PSY][SEMLA] slots to 2.75x when slots match (normally 2.0x when matching), 0.5x when unfavorable, 1.0x otherwise for 1 turn, and changes [PSY] characters to Super [PSY]",
+        superSpecialCriteria: "Can be launched as crewmate. When this character has a [SEMLA] orb or your crew must consist of any 3 of the following, excluding supports and counting only 1 per unit: [House of Lambs], [Whole Cake Island Arc], [Child] characters",
+        superSpecial: "Removes Special Bind duration completely on this character, reduces damage received by 90% for 1 turn, increases Orb Effects of beneficial [PSY] and [SEMLA] orbs to 2.75x for 1 turn, and transforms [PSY] characters into Super [PSY] characters.",
         support: [
             {
                 Characters: "[PSY] characters",
                 description: [
-                    "Reduces damage taken from [INT] characters by 1% and adds 4% of character's base ATK to supported character's base ATK",
-                    "Reduces damage taken from [INT] characters by 2% and adds 5% of character's base ATK to supported character's base ATK",
-                    "Reduces damage taken from [INT] characters by 3% and adds 7% of character's base ATK to supported character's base ATK",
-                    "Reduces damage taken from [INT] characters by 4% and adds 9% of character's base ATK to supported character's base ATK",
-                    "Reduces damage taken from [INT] characters by 5% and adds 11% of character's base ATK to supported character's base ATK"
+                    "Reduces damage received from [INT] characters by 1%, and adds 4% of this character's base ATK to the supported character's base ATK.",
+                    "Reduces damage received from [INT] characters by 2%, and adds 5% of this character's base ATK to the supported character's base ATK.",
+                    "Reduces damage received from [INT] characters by 3%, and adds 7% of this character's base ATK to the supported character's base ATK.",
+                    "Reduces damage received from [INT] characters by 4%, and adds 9% of this character's base ATK to the supported character's base ATK.",
+                    "Reduces damage received from [INT] characters by 5%, and adds 11% of this character's base ATK to the supported character's base ATK."
                 ]
             }
         ],
@@ -195900,18 +195900,18 @@ window.details = {
         ],
         superTandemBoost: {
             characterCondition: [
-                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
-                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
-                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
-                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem",
-                "When a [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] character performs Super Tandem"
+                "When a [House of Lambs], [Whole Cake Island Arc], [Child] or [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs], [Whole Cake Island Arc], [Child] or [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs], [Whole Cake Island Arc], [Child] or [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs], [Whole Cake Island Arc], [Child] or [Elbaph Arc] character performs Super Tandem",
+                "When a [House of Lambs], [Whole Cake Island Arc], [Child] or [Elbaph Arc] character performs Super Tandem"
             ],
             description: [
-                "Raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] [Elbaph Arc] characters by 1 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] characters by 1 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 2 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] characters by 2 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 3 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] characters by 3 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 4 for 1 turn",
-                "Raises Boost Level of [Elbaph Arc] characters by 4 and raises Boost Level of [House of Lambs] [Whole Cake Island Arc] [Child] characters by 5 for 1 turn"
+                "Raises Boost Level of [House of Lambs], [Whole Cake Island Arc], [Child] and [Elbaph Arc] characters by 1 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc] characters by 1 for 1 turn, and raises Boost Level of [House of Lambs], [Whole Cake Island Arc] and [Child] characters by 2 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc] characters by 2 for 1 turn, and raises Boost Level of [House of Lambs], [Whole Cake Island Arc] and [Child] characters by 3 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc] characters by 3 for 1 turn, and raises Boost Level of [House of Lambs], [Whole Cake Island Arc] and [Child] characters by 4 for 1 turn.",
+                "Raises Boost Level of [Elbaph Arc] characters by 4 for 1 turn, and raises Boost Level of [House of Lambs], [Whole Cake Island Arc] and [Child] characters by 5 for 1 turn."
             ]
         },
         festStats: {
@@ -195978,21 +195978,22 @@ window.details = {
         ]
     },
     4692: {//Streusen
-        special: "Reduces all enemies' Threshold Damage Reduction duration by 5 turns, reduces crew's Paralysis duration by 5 turns, changes crew's type slots to [PSY], and changes [BLOCK][TND] slots to [RCV] [If 3 or more [Whole Cake Island Arc] [Paramythia-type] characters are on the crew] Boosts [PSY], Driven, and Slasher characters' ATK by 2.75x for 3 turns, and removes all Poison effects on the crew [During \"Kizuna Clash!!\" when facing enemies in the Mid-Boss encounter, if 3 or more [Whole Cake Island Arc] characters are on the crew and enemy Threshold Damage Reduction and Resilience status is completely removed after last enemy action when Special is launched (also applies to Threshold Damage Reduction reduction from this Special)] Deals 15,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions)",
+        special: "Reduces enemies' Threshold Damage Reduction duration by 5 turns, reduces Paralysis duration by 5 turns, changes [STR], [DEX], [QCK], [PSY] and [INT] orbs into [PSY] orbs, and changes [BLOCK] and [TND] orbs into [RCV] orbs. If your crew has 3+ [Whole Cake Island Arc] or [Paramythia-type] characters, boosts ATK of [PSY], Driven and Slasher characters by 2.75x for 3 turns, and removes Poison duration completely. During Kizuna, when facing a Mid Boss enemy, 3+ [Whole Cake Island Arc] characters are on the crew, and enemies Threshold Damage Reduction and Resilience status has been completely removed since last enemy action, launches the following effect: deals 15,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions.",
+        specialNotes: "The enemy must start with both Threshold Damage Reduction and Resilience for the damage effect to be activated.",
         specialName: "Witnessing the Disappearance",
         sailor: {
-            base: "Makes crew's [RCV] slots have matching slot effects",
-            level1: "Boosts crew's base ATK by 100"
+            base: "Makes [RCV] orbs beneficial for all characters.",
+            level1: "Boosts base ATK of all characters by 100."
         },
         support: [
             {
                 Characters: "Charlotte Linlin (Big Mom)",
                 description: [
-                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 3 turns at start of final battle",
-                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 4 turns at start of final battle",
-                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 5 turns at start of final battle",
-                    "Changes supported character's slot to [RCV] and reduces all Poison effects on the crew by 7 turns at start of final battle",
-                    "Changes supported character's slot to [RCV] and removes all Poison effects on the crew at start of final battle"
+                    "Once per adventure, when you reach the final stage, changes orb of the supported character into a [RCV] orb, and reduces Poison duration by 3 turns.",
+                    "Once per adventure, when you reach the final stage, changes orb of the supported character into a [RCV] orb, and reduces Poison duration by 4 turns.",
+                    "Once per adventure, when you reach the final stage, changes orb of the supported character into a [RCV] orb, and reduces Poison duration by 5 turns.",
+                    "Once per adventure, when you reach the final stage, changes orb of the supported character into a [RCV] orb, and reduces Poison duration by 7 turns.",
+                    "Once per adventure, when you reach the final stage, changes orb of the supported character into a [RCV] orb, and removes Poison duration completely."
                 ]
             }
         ],
@@ -196048,13 +196049,13 @@ window.details = {
     4693: {//Sister Carmel
         support: [
             {
-                Characters: "[PSY] Powerhouse characters with the following Character Tag: [Child], [Giant]",
+                Characters: "[PSY] Powerhouse [Child], [Giant] characters",
                 description: [
-                    "Adds 7% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 1 turn at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
-                    "Adds 9% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 1 turn at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
-                    "Adds 10% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 2 turns at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
-                    "Adds 11% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 2 turns at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special",
-                    "Adds 12% of character's base stats to supported character's base stats, and once per quest, if enemy activates Resilience, reduces all enemies' Resilience duration by 3 turns at start of crew's next turn [AUTO+] At final battle, activates supported character's Super Effect and Special"
+                    "Adds 7% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV. Once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 1 turn. <b>[AUTO+]</b> When you reach the final stage, activates supported character's Super Effect and Special.",
+                    "Adds 9% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV. Once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 1 turn. <b>[AUTO+]</b> When you reach the final stage, activates supported character's Super Effect and Special.",
+                    "Adds 10% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV. Once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 2 turns. <b>[AUTO+]</b> When you reach the final stage, activates supported character's Super Effect and Special.",
+                    "Adds 11% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV. Once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 2 turns. <b>[AUTO+]</b> When you reach the final stage, activates supported character's Super Effect and Special.",
+                    "Adds 12% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV. Once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 3 turns. <b>[AUTO+]</b> When you reach the final stage, activates supported character's Super Effect and Special."
                 ]
             }
         ],
@@ -196087,21 +196088,22 @@ window.details = {
     },
     4694: {//6+ Shirahoshi & Mansherry
         captain: {
-            character1: "Heals crew by 5x character's RCV at end of turn, boosts character's ATK by 1.9x, boosts other Cerebral, Free Spirit, and Striker characters' ATK by 4.75x, and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.15x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
-            character2: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 4.5x when HP is full (4x otherwise), and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.15x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
-            combined: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 5x when HP is full (4.5x otherwise), allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack), and cannot be KO'd if HP is 50% or above [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.15x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x"
+            character1: "Boosts ATK of [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] and [Paramythia-type] characters by 1.15x, boosts ATK of this character by 1.9x, boosts ATK of other Cerebral, Free Spirit and Striker characters by 4.75x, allows HP Overfill up to 2x Max, and recovers 5x character's RCV in HP at the end of each turn. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, further boosts ATK of Cerebral, Free Spirit and Striker characters by 1.15x, and reduces Bind duration by 10 turns.",
+            character2: "Boosts ATK of [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] and [Paramythia-type] characters by 1.15x, boosts ATK of Cerebral, Free Spirit and Striker characters by 4x, by 4.5x instead if HP is above 99% at the start of the turn, allows HP Overfill up to 2x Max, and recovers 5x character's RCV in HP at the end of each turn. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, further boosts ATK of Cerebral, Free Spirit and Striker characters by 1.15x, and reduces Bind duration by 10 turns.",
+            combined: "Boosts ATK of [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] and [Paramythia-type] characters by 1.15x, boosts ATK of Cerebral, Free Spirit and Striker characters by 4.5x, by 5x instead if HP is above 99% at the start of the turn, allows HP Overfill up to 2x Max, recovers 5x character's RCV in HP at the end of each turn, and protects from defeat as long as HP is above 50%. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, further boosts ATK of Cerebral, Free Spirit and Striker characters by 1.15x, and reduces Bind duration by 10 turns."
         },
-        special: "Changes all slots (including [BLOCK] slots) to character's own type, heals crew by 100x character's RCV, reduces the duration of a chosen status effect placed on the crew by 10 turns (up to 2 effects can be selected), and changes the ATK multiplier of Rainbow slots to 2.5x when slots match (normally 2.0x when matching), for 1 turn. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, applies -15% [PSY] and [INT] Resistance to all enemies for 1 turn, then after that, becomes \"Shirahoshi & Mansherry\" for 1 turn (status effect reduction will not trigger enemies' interrupting actions)",
+        special: "Changes all orbs, including [BLOCK] orbs, into matching orbs, recovers 100x character's RCV in HP, reduces 2 selected debuffs duration by 10 turns, and increases Orb Effects of beneficial [RAINBOW] orbs to 2.5x for 1 turn. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, reduces enemies' [PSY] and [INT] Resistance by -15% for 1 turn. Becomes Shirahoshi & Mansherry for 1 turn.",
+        specialNotes: "The debuff reduction only works on debuffs whose icons are located in the bottom left of the adventure screen, above the HP bar. This DOES NOT include: Bind, Despair, Paralysis, Special Bind, Slot Bind, and Target Lock. Additionally, this debuff reduction will not trigger any enemy interrupts, however the healing or orb manipulation of the special may still activate interrupts.",
         specialName: "Princess-Healing Lovely Power",
         sailor: {
-            character1: "Reduces character's Special Bind duration by 7 turns",
-            character2: "Reduces character's Special Bind duration by 7 turns",
-            combined: "Boosts Cerebral, Free Spirit, and Striker characters' base ATK by 75",
-            level1: "Boosts Cerebral, Striker, and Free Spirit characters' base HP and RCV by 100"
+            character1: "Reduces Special Bind duration by 7 turns on this character.",
+            character2: "Reduces Special Bind duration by 7 turns on this character.",
+            combined: "Boosts base ATK of Cerebral, Free Spirit and Striker characters by 75.",
+            level1: "Boosts base HP and RCV of Cerebral, Free Spirit and Striker characters by 100."
         },
         swap: {
-            base: "Reduces crew's Slot Bind/Special Bind duration by 1 turn, and changes character's slot and matching slots into Rainbow slots",
-            super: "Reduces crew's Slot Bind/Special Bind duration by 3 turns, locks crew's slots for 1 turn, and changes character's slot and matching slots into Rainbow slots",
+            base: "Reduces Slot Bind and Special Bind duration by 1 turn, changes the orb of this character into a [RAINBOW] orb, and changes matching orbs into [RAINBOW] orbs.",
+            super: "Reduces Slot Bind and Special Bind duration by 3 turns, locks all orbs for 1 turn, changes the orb of this character into a [RAINBOW] orb, and changes matching orbs into [RAINBOW] orbs.",
             superTurns: 4
         },
         limit: [
@@ -196153,9 +196155,9 @@ window.details = {
             },
             {
                 captain: {
-                    character1: "Heals crew by 5x character's RCV at end of turn, boosts character's ATK by 2.1x, boosts other Cerebral, Free Spirit, and Striker characters' ATK by 5.25x, and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.2x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
-                    character2: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 5x when HP is full (4.5x otherwise), and allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack) [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.2x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x",
-                    combined: "Heals crew by 5x character's RCV at end of turn, boosts Cerebral, Free Spirit, and Striker characters' ATK by 5.5x when HP is full (5x otherwise), allows healing up to 2x crew's max HP ignoring max HP limit (effect cannot stack), and cannot be KO'd if HP is 50% or above [Applies following effect based on number of applicable Character Tags on crew] Boosts [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters' ATK by 1.2x. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, reduces crew's Bind duration by 10 turns, and boosts Cerebral, Free Spirit, and Striker characters' ATK by a further 1.15x"
+                    character1: "Boosts ATK of [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] and [Paramythia-type] characters by 1.2x, boosts ATK of this character by 2.1x, boosts ATK of other Cerebral, Free Spirit and Striker characters by 5.25x, allows HP Overfill up to 2x Max, and recovers 5x character's RCV in HP at the end of each turn. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, further boosts ATK of Cerebral, Free Spirit and Striker characters by 1.15x, and reduces Bind duration by 10 turns.",
+                    character2: "Boosts ATK of [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] and [Paramythia-type] characters by 1.2x, boosts ATK of Cerebral, Free Spirit and Striker characters by 4.5x, by 5x instead if HP is above 99% at the start of the turn, allows HP Overfill up to 2x Max, and recovers 5x character's RCV in HP at the end of each turn. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, further boosts ATK of Cerebral, Free Spirit and Striker characters by 1.15x, and reduces Bind duration by 10 turns.",
+                    combined: "Boosts ATK of [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] and [Paramythia-type] characters by 1.2x, boosts ATK of Cerebral, Free Spirit and Striker characters by 5x, by 5.5x instead if HP is above 99% at the start of the turn, allows HP Overfill up to 2x Max, recovers 5x character's RCV in HP at the end of each turn, and protects from defeat as long as HP is above 50%. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, further boosts ATK of Cerebral, Free Spirit and Striker characters by 1.15x, and reduces Bind duration by 10 turns."
                 }
             },
             {
@@ -196163,7 +196165,7 @@ window.details = {
             },
             {
                 special: {
-                    base: "Changes all slots (including [BLOCK] slots) to character's own type, heals crew by 100x character's RCV, reduces the duration of a chosen status effect placed on the crew by 10 turns (up to 2 effects can be selected), and changes the ATK multiplier of Rainbow slots to 2.75x when slots match (normally 2.0x when matching), for 1 turn. If 3 or more [Ryugu Kingdom] [Tontatta Kingdom] [Reverie Arc] [Royalty] [Merfolk] [Tontatta] [Paramythia-type] characters are on the crew, applies -30% [PSY] and [INT] Resistance to all enemies for 1 turn, then after that, becomes \"Shirahoshi & Mansherry\" for 1 turn (status effect reduction will not trigger enemies' interrupting actions)"
+                    base: "Changes all orbs, including [BLOCK] orbs, into matching orbs, recovers 100x character's RCV in HP, reduces 2 selected debuffs duration by 10 turns, and increases Orb Effects of beneficial [RAINBOW] orbs to 2.75x for 1 turn. If your crew has 3+ [Ryugu Kingdom], [Tontatta Kingdom], [Reverie Arc], [Royalty], [Merfolk], [Tontatta] or [Paramythia-type] characters, reduces enemies' [PSY] and [INT] Resistance by -30% for 1 turn. Becomes Shirahoshi & Mansherry for 1 turn."
                 },
                 rResilience: true
             }

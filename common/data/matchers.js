@@ -5111,6 +5111,13 @@
 					},
 				],
 			},
+
+			{
+				name: "Mid Boss",
+				targets: ["special"],
+				regex: /when facing an?([^.]+?)Mid Boss enemy/i,
+			},
+
 		],
 		Survivability: [
 			{
@@ -5969,7 +5976,26 @@
 				name: "PERFECTs Consume RCV/SEMLA Orbs",
 				targets: ["captain"],
 				regex:
-					/makes PERFECTs consume ([^.,]+) orbs/i,
+					/(?:makes|allows) PERFECTs(?: to)? consume ([^.,]+) orbs/i,
+				submatchers: [
+					{
+						type: "separator",
+						description: "Orbs:",
+					},
+					...createOrbsSubmatchers(
+						[
+							"RCV",
+							"SEMLA",
+						],
+						[1]
+					),
+				],
+			},
+			{
+				name: "PERFECTs Consume RCV/SEMLA Orbs",
+				targets: ["sailor"],
+				regex:
+					/(?:makes|allows)(?: this character's)? PERFECTs(?: to)? consume ([^.,]+) orbs/i,
 				submatchers: [
 					{
 						type: "separator",
