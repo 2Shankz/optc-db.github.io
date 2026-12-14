@@ -195913,69 +195913,7 @@ window.details = {
                 "Raises Boost Level of [Elbaph Arc] characters by 3 for 1 turn, and raises Boost Level of [House of Lambs], [Whole Cake Island Arc] and [Child] characters by 4 for 1 turn.",
                 "Raises Boost Level of [Elbaph Arc] characters by 4 for 1 turn, and raises Boost Level of [House of Lambs], [Whole Cake Island Arc] and [Child] characters by 5 for 1 turn."
             ]
-        },
-        festStats: {
-            def: 204,
-            spd: 142,
-            style: "RCV"
-        },
-        festAttackPattern: [
-            "Heal Lv.2 (Medium Range)",
-            "Normal Attack",
-            "Heal Lv.2 (Medium Range)",
-            "Normal Attack"
-        ],
-        festAttackTarget: "Targets closest enemies",
-        festResistance: "Completely evades Forced Out, reduce damage taken from [INT] by 30%",
-        festAbility: [
-            "[PSY]/Powerhouse class teammates HP Up Lv.2, DEF Up Lv.1; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.1; self Special CT 30% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 12% reduction",
-            "[PSY]/Powerhouse class teammates HP Up Lv.3, DEF Up Lv.1; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.2; self Special CT 35% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 14% reduction",
-            "[PSY]/Powerhouse class teammates HP Up Lv.4, DEF Up Lv.2; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.3; self Special CT 40% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 16% reduction",
-            "[PSY]/Powerhouse class teammates HP Up Lv.5, DEF Up Lv.2; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.4; self Special CT 45% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 18% reduction",
-            "[PSY]/Powerhouse class teammates HP Up Lv.6, DEF Up Lv.3; after character receives Confusion, up to 1 time [PSY]/Powerhouse class teammates DEF Up Lv.5; self Special CT 50% reduction; when healing, up to 3 times [Giant] [Child] [Whole Cake Island Arc] teammates Special CT 20% reduction"
-        ],
-        festSpecial: [
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.1 healing, 500 HP per interval healing (11 s), Shield Lv.2 (11 s); targets enemies with Paralysis ignoring DEF for ATK x 1.1 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.2 healing, 500 HP per interval healing (12 s), Shield Lv.2 (12 s); targets enemies with Paralysis ignoring DEF for ATK x 1.2 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.3 healing, 500 HP per interval healing (13 s), Shield Lv.2 (13 s); targets enemies with Paralysis ignoring DEF for ATK x 1.3 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.4 healing, 500 HP per interval healing (14 s), Shield Lv.3 (14 s); targets enemies with Paralysis ignoring DEF for ATK x 1.4 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.5 healing, 500 HP per interval healing (15 s), Shield Lv.3 (15 s); targets enemies with Paralysis ignoring DEF for ATK x 1.5 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.6 healing, 500 HP per interval healing (16 s), Shield Lv.3 (16 s); targets enemies with Paralysis ignoring DEF for ATK x 1.6 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.7 healing, 500 HP per interval healing (17 s), Shield Lv.4 (17 s); targets enemies with Paralysis ignoring DEF for ATK x 1.7 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.8 healing, 500 HP per interval healing (18 s), Shield Lv.4 (18 s); targets enemies with Paralysis ignoring DEF for ATK x 1.8 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 2.9 healing, 500 HP per interval healing (19 s), Shield Lv.4 (19 s); targets enemies with Paralysis ignoring DEF for ATK x 1.9 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            },
-            {
-                cooldown: 25,
-                description: "Targets [PSY]/Powerhouse class teammates for RCV x 3 healing, 500 HP per interval healing (20 s), Shield Lv.5 (20 s); targets enemies with Paralysis ignoring DEF for ATK x 2 damage; if 2 or more [Giant] [Child] [Whole Cake Island Arc] characters are on the team, targets self for ATK Up Lv.15 (20 s), 100% chance of Confusion (10 s)"
-            }
-        ]
+        }
     },
     4692: {//Streusen
         special: "Reduces enemies' Threshold Damage Reduction duration by 5 turns, reduces Paralysis duration by 5 turns, changes [STR], [DEX], [QCK], [PSY] and [INT] orbs into [PSY] orbs, and changes [BLOCK] and [TND] orbs into [RCV] orbs. If your crew has 3+ [Whole Cake Island Arc] or [Paramythia-type] characters, boosts ATK of [PSY], Driven and Slasher characters by 2.75x for 3 turns, and removes Poison duration completely. During Kizuna, when facing a Mid Boss enemy, 3+ [Whole Cake Island Arc] characters are on the crew, and enemies Threshold Damage Reduction and Resilience status has been completely removed since last enemy action, launches the following effect: deals 15,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions.",
@@ -196035,16 +195973,7 @@ window.details = {
                     "If HP is below 50% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
                 ]
             }
-        ],
-        festStats: {
-            def: 50,
-            spd: 100,
-            style: "SPT"
-        },
-        festAttackPattern: [
-            "Normal Attack"
-        ],
-        festAttackTarget: "Targets closest enemies"
+        ]
     },
     4693: {//Sister Carmel
         support: [
@@ -196075,16 +196004,7 @@ window.details = {
             "Boosts base RCV by 40",
             "Boosts base ATK by 50",
             "Boosts base HP by 100"
-        ],
-        festStats: {
-            def: 50,
-            spd: 100,
-            style: "BAL"
-        },
-        festAttackPattern: [
-            "Normal Attack"
-        ],
-        festAttackTarget: "Targets closest enemies"
+        ]
     },
     4694: {//6+ Shirahoshi & Mansherry
         captain: {
@@ -196201,153 +196121,7 @@ window.details = {
                     "Reduces No Healing duration by 10 turns"
                 ]
             }
-        ],
-        festStats: {
-            def: 167,
-            spd: 188,
-            style: "RCV"
-        },
-        festAttackPattern: [
-            "Heal Lv.2 (Medium Range)",
-            "Heal Lv.1 (Medium Range)",
-            "Heal Lv.2 (Medium Range)",
-            "Normal Attack"
-        ],
-        festAttackTarget: "Targets closest enemies",
-        festResistance: {
-            base: "Completely evades Special Bind, reduce damage taken from Slasher and Free Spirit by 30%",
-            llbbase: "Completely evades Special Bind, heal 100 HP at an interval, reduce damage taken from Slasher and Free Spirit by 40%"
-        },
-        festAbility: {
-            base: [
-                "Team HP Up Lv.2; self RCV Up Lv.3; when remaining HP is 80% or above, self Special CT Speed Up Lv.1; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
-                "Team HP Up Lv.3; self RCV Up Lv.3; when remaining HP is 80% or above, self Special CT Speed Up Lv.2; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
-                "Team HP Up Lv.4; self RCV Up Lv.4; when remaining HP is 80% or above, self Special CT Speed Up Lv.3; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
-                "Team HP Up Lv.5; self RCV Up Lv.5; when remaining HP is 80% or above, self Special CT Speed Up Lv.4; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1",
-                "Team HP Up Lv.6; self RCV Up Lv.6; when remaining HP is 80% or above, self Special CT Speed Up Lv.5; when healing, up to 5 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1"
-            ],
-            llbbase: [
-                "Team HP Up Lv.3; self RCV Up Lv.3; when remaining HP is 80% or above, self Special CT Speed Up Lv.2; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 1% reduction; after receiving healing, self Special CT 1% reduction",
-                "Team HP Up Lv.4; self RCV Up Lv.4; when remaining HP is 80% or above, self Special CT Speed Up Lv.3; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 1.5% reduction; after receiving healing, self Special CT 1.5% reduction",
-                "Team HP Up Lv.5; self RCV Up Lv.5; when remaining HP is 80% or above, self Special CT Speed Up Lv.4; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 2% reduction; after receiving healing, self Special CT 2% reduction",
-                "Team HP Up Lv.6; self RCV Up Lv.6; when remaining HP is 80% or above, self Special CT Speed Up Lv.5; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 2.5% reduction; after receiving healing, self Special CT 2.5% reduction",
-                "Team HP Up Lv.7; self RCV Up Lv.7; when remaining HP is 80% or above, self Special CT Speed Up Lv.6; when healing, up to 7 times [Royalty] [Straw Hat Pirates] teammates ATK Up Lv.1, RCV Up Lv.1, DEF Up Lv.1; after receiving healing, up to 20 times [Royalty] [Straw Hat Pirates] teammates Special CT 3% reduction; after receiving healing, self Special CT 3% reduction"
-            ]
-        },
-        festSpecial: {
-            base: [
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.1 (11 s), RCV Up Lv.1 (11 s), SPD Up Lv.1 (11 s); targets team for RCV x 2.1 healing, Paralysis/Action Bind reduction (6 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (6 s), 330 HP per interval healing (6 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.1 (12 s), RCV Up Lv.1 (12 s), SPD Up Lv.1 (12 s); targets team for RCV x 2.2 healing, Paralysis/Action Bind reduction (6 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (6 s), 360 HP per interval healing (7 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.2 (13 s), RCV Up Lv.2 (13 s), SPD Up Lv.2 (13 s); targets team for RCV x 2.3 healing, Paralysis/Action Bind reduction (7 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (7 s), 390 HP per interval healing (8 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.2 (14 s), RCV Up Lv.2 (14 s), SPD Up Lv.2 (14 s); targets team for RCV x 2.4 healing, Paralysis/Action Bind reduction (7 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (7 s), 420 HP per interval healing (9 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.3 (15 s), RCV Up Lv.3 (15 s), SPD Up Lv.3 (15 s); targets team for RCV x 2.5 healing, Paralysis/Action Bind reduction (8 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (8 s), 450 HP per interval healing (10 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.3 (16 s), RCV Up Lv.3 (16 s), SPD Up Lv.3 (16 s); targets team for RCV x 2.6 healing, Paralysis/Action Bind reduction (8 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (8 s), 480 HP per interval healing (11 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.3 (17 s), RCV Up Lv.3 (17 s), SPD Up Lv.3 (17 s); targets team for RCV x 2.7 healing, Paralysis/Action Bind reduction (9 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (9 s), 510 HP per interval healing (12 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.4 (18 s), RCV Up Lv.4 (18 s), SPD Up Lv.4 (18 s); targets team for RCV x 2.8 healing, Paralysis/Action Bind reduction (9 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (9 s), 540 HP per interval healing (13 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.4 (19 s), RCV Up Lv.4 (19 s), SPD Up Lv.4 (19 s); targets team for RCV x 2.9 healing, Paralysis/Action Bind reduction (10 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (10 s), 570 HP per interval healing (14 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.5 (20 s), RCV Up Lv.5 (20 s), SPD Up Lv.5 (20 s); targets team for RCV x 3 healing, Paralysis/Action Bind reduction (10 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (10 s), 600 HP per interval healing (15 s)"
-                }
-            ],
-            llbbase: [
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.3 (16 s), RCV Up Lv.3 (16 s), SPD Up Lv.3 (16 s); targets team for RCV x 2.6 healing, Paralysis/Action Bind reduction (6 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (6 s), 330 HP per interval healing (11 s), Confusion reduction (6 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.3 (17 s), RCV Up Lv.3 (17 s), SPD Up Lv.3 (17 s); targets team for RCV x 2.7 healing, Paralysis/Action Bind reduction (7 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (7 s), 360 HP per interval healing (12 s), Confusion reduction (7 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.4 (18 s), RCV Up Lv.4 (18 s), SPD Up Lv.4 (18 s); targets team for RCV x 2.8 healing, Paralysis/Action Bind reduction (8 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (8 s), 390 HP per interval healing (13 s), Confusion reduction (8 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.4 (19 s), RCV Up Lv.4 (19 s), SPD Up Lv.4 (19 s); targets team for RCV x 2.9 healing, Paralysis/Action Bind reduction (9 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (9 s), 420 HP per interval healing (14 s), Confusion reduction (9 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.5 (20 s), RCV Up Lv.5 (20 s), SPD Up Lv.5 (20 s); targets team for RCV x 3 healing, Paralysis/Action Bind reduction (10 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (10 s), 450 HP per interval healing (15 s), Confusion reduction (10 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.5 (21 s), RCV Up Lv.5 (21 s), SPD Up Lv.5 (21 s); targets team for RCV x 3.1 healing, Paralysis/Action Bind reduction (11 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (11 s), 480 HP per interval healing (16 s), Confusion reduction (11 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.5 (22 s), RCV Up Lv.5 (22 s), SPD Up Lv.5 (22 s); targets team for RCV x 3.2 healing, Paralysis/Action Bind reduction (12 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (12 s), 510 HP per interval healing (17 s), Confusion reduction (12 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.6 (23 s), RCV Up Lv.6 (23 s), SPD Up Lv.6 (23 s); targets team for RCV x 3.3 healing, Paralysis/Action Bind reduction (13 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (13 s), 540 HP per interval healing (18 s), Confusion reduction (13 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.6 (24 s), RCV Up Lv.6 (24 s), SPD Up Lv.6 (24 s); targets team for RCV x 3.4 healing, Paralysis/Action Bind reduction (14 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (14 s), 570 HP per interval healing (19 s), Confusion reduction (14 s)"
-                },
-                {
-                    cooldown: 40,
-                    description: "Targets teammates with full HP for ATK Up Lv.7 (25 s), RCV Up Lv.7 (25 s), SPD Up Lv.7 (25 s); targets team for RCV x 3.5 healing, Paralysis/Action Bind reduction (15 s); targets [Royalty] [Straw Hat Pirates] teammates for Special Bind reduction (15 s), 600 HP per interval healing (20 s), Confusion reduction (15 s)"
-                }
-            ]
-        },
-        festAbilityGP: [
-            {
-                festGPAbility: "Team ATK Up Lv.1, HP, SPD Up Lv.1",
-                festGPSpecial: "Targets all enemies for 500 damage",
-                uses: 2
-            },
-            {
-                festGPAbility: "Team ATK Up Lv.1, HP, SPD Up Lv.2",
-                festGPSpecial: "Targets all enemies for 625 damage",
-                uses: 2
-            },
-            {
-                festGPAbility: "Team ATK Up Lv.2, HP, SPD Up Lv.2",
-                festGPSpecial: "Targets all enemies for 750 damage",
-                uses: 2
-            },
-            {
-                festGPAbility: "Team ATK Up Lv.2, HP, SPD Up Lv.3",
-                festGPSpecial: "Targets all enemies for 875 damage",
-                uses: 2
-            },
-            {
-                festGPAbility: "Team ATK Up Lv.3, HP, SPD Up Lv.3",
-                festGPSpecial: "Targets all enemies for 1000 damage",
-                uses: 2
-            }
-        ],
-        festAbilityGPCondition: "When 2 teammates are defeated"
+        ]
     },
     5013: {//Kung Fu Luffy
         captain: "Boosts ATK of all characters by 3.5x after the 2nd PERFECTs in a row, by 4x after the 5th PERFECTs in a row and boosts HP of all characters by 1.5x",
