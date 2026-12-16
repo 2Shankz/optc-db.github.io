@@ -65,10 +65,14 @@
 
     <a class="btn btn-icon tool" title="Discord" target="_blank" href="https://discord.gg/xhKT87vKX7" style="background-image: url('https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d80db9971f10a9757c99_Symbol.svg'); background-repeat: no-repeat; background-position: center; background-size: 70%;"><span class="phone-only">Discord</span></a>
 
-    <button type="button" id="teamToggle" class="tool" ng-if="::!$root.classic" ng-class="{ active: $root.team.open }" ng-click="$root.team.toggle()"
-        aria-expanded="{{$root.team.open}}" title="Team check (experimental)">
-        <i class="material-icons">groups</i><span>Team</span>
-        <span class="filter-section-badge" ng-if="$root.team.size" title="Characters in the team">{{$root.team.size}}</span>
+    <button type="button" id="crewToggle" class="tool" ng-if="::!$root.classic" ng-class="{ active: $root.crew.open }" ng-click="$root.crew.toggle()"
+        aria-expanded="{{$root.crew.open}}" title="Crew check (experimental)">
+        <svg class="crew-icon" viewBox="0 0 16 24" aria-hidden="true">
+            <circle cx="4" cy="4" r="3.4" /><circle cx="12" cy="4" r="3.4" />
+            <circle cx="4" cy="12" r="3.4" /><circle cx="12" cy="12" r="3.4" />
+            <circle cx="4" cy="20" r="3.4" /><circle cx="12" cy="20" r="3.4" />
+        </svg><span>Crew</span>
+        <span class="filter-section-badge" ng-if="$root.crew.size" title="Characters in the crew">{{$root.crew.size}}</span>
     </button>
 
     <button type="button" id="designToggle" class="tool" ng-click="toggleDesign()"
@@ -91,8 +95,8 @@
     <span class="clear-all-filters" ng-click="clearAllFilters()">Clear all</span>
 </div>
 
-<section id="teamPanel" aria-label="Team check" ng-if="$root.team.open"
-    ng-include="'views/team.html'"></section>
+<section id="crewPanel" aria-label="Crew check" ng-if="$root.crew.open"
+    ng-include="'views/crew.html'"></section>
 
 <div id="tableContainer">
     <character-table></character-table>

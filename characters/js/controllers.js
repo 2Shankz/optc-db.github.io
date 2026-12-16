@@ -87,7 +87,7 @@
         $scope.query = "";
       };
 
-      // Both the picker and Team Check replace the text, even before the URL catches up.
+      // Both the picker and Crew Check replace the text, even before the URL catches up.
       $rootScope.applySuggestion = function (suggestion) {
         $scope.clearQuery();
         FilterSearch.apply($rootScope.filters, suggestion.chosen || suggestion[0]);

@@ -1,18 +1,25 @@
-/* Team check: slots on the left, the conditions of the team on the right. */
+/* Crew check: slots on the left, the conditions of the crew on the right. */
 @media (max-width: 768px) {
     #mainContainer {
         grid-template:
             "grid" minmax(0, 1fr)
-            "team" auto
+            "crew" auto
             "active" auto
             "query" auto
             / minmax(0, 1fr);
     }
 
     /* The sheet with the filters needs the room. */
-    #leftContainer.open ~ #teamPanel {
+    #leftContainer.open ~ #crewPanel {
         display: none;
     }
+}
+
+/* The six places of a crew. */
+.crew-icon {
+    height: 20px;
+    margin-right: 6px;
+    fill: currentColor;
 }
 
 #queryContainer > .tool[aria-expanded="true"] {
@@ -20,12 +27,12 @@
     background: var(--filter-option-active-bg);
 }
 
-#teamPanel {
-    grid-area: team;
+#crewPanel {
+    grid-area: crew;
     --slot: 58px;
     display: flex;
     gap: 12px;
-    height: clamp(90px, var(--team-height, 222px), 70vh);
+    height: clamp(90px, var(--crew-height, 222px), 70vh);
     padding: 8px;
     border-block: 1px solid var(--border-color);
     background: var(--bg-primary);
@@ -38,16 +45,16 @@
     }
 
     /* Floats over the list, left of the Character Log and the button with the links. */
-    #teamPanel {
+    #crewPanel {
         --slot: 64px;
         position: fixed;
         right: 64px;
         bottom: 0;
         z-index: 2;
-        width: clamp(300px, var(--team-width, 540px), 100vw - 80px);
-        height: var(--team-height, auto);
+        width: clamp(300px, var(--crew-width, 540px), 100vw - 80px);
+        height: var(--crew-height, auto);
         min-height: 90px;
-        max-height: min(var(--team-height, 50vh), 100vh - 70px);
+        max-height: min(var(--crew-height, 50vh), 100vh - 70px);
         border: 1px solid var(--border-color);
         border-bottom: none;
         border-radius: 8px 8px 0 0;
@@ -55,19 +62,19 @@
     }
 
     /* The last rows can be scrolled above it. */
-    #teamPanel ~ #tableContainer .tabulator-table {
-        margin-bottom: var(--team-height, 50vh);
+    #crewPanel ~ #tableContainer .tabulator-table {
+        margin-bottom: var(--crew-height, 50vh);
     }
 }
 
-#teamPanel button, #teamPanel a.team-pick {
+#crewPanel button, #crewPanel a.crew-pick {
     border: 1px solid var(--border-color);
     border-radius: 4px;
     background: var(--bg-secondary);
     color: inherit;
 }
 
-#teamPanel .team-resize {
+#crewPanel .crew-resize {
     position: absolute;
     top: -10px;
     left: -10px;
@@ -82,17 +89,17 @@
     touch-action: none;
 }
 
-.team-resize .material-icons {
+.crew-resize .material-icons {
     font-size: 14px;
     transform: rotate(90deg);
 }
 
 @media (max-width: 768px) {
-    #teamPanel {
+    #crewPanel {
         position: relative;
     }
 
-    #teamPanel .team-resize {
+    #crewPanel .crew-resize {
         top: -14px;
         left: calc(50% - 32px);
         width: 64px;
@@ -100,13 +107,13 @@
         border-radius: 12px;
     }
 
-    .team-resize .material-icons {
+    .crew-resize .material-icons {
         transform: rotate(-45deg);
     }
 }
 
 /* The padding is room for the buttons that stick out of the slots. */
-.team-slots {
+.crew-slots {
     flex: none;
     display: grid;
     grid-template: calc(var(--slot) + 14px) repeat(2, var(--slot)) / repeat(2, var(--slot));
@@ -117,12 +124,12 @@
     scrollbar-width: none;
 }
 
-.team-slot {
+.crew-slot {
     position: relative;
     text-align: center;
 }
 
-#teamPanel .team-pick {
+#crewPanel .crew-pick {
     display: grid;
     place-items: center;
     width: var(--slot);
@@ -131,23 +138,23 @@
     overflow: hidden;
 }
 
-.team-pick img {
+.crew-pick img {
     width: 100%;
     height: 100%;
 }
 
-#teamPanel .picking-slot .team-pick, #teamPanel .picking-support {
+#crewPanel .picking-slot .crew-pick, #crewPanel .picking-support {
     border-color: var(--accent-blue);
     box-shadow: 0 0 0 2px var(--accent-blue);
 }
 
-.team-slot-name {
+.crew-slot-name {
     display: block;
     font-size: 11px;
     line-height: 14px;
 }
 
-#teamPanel .team-remove {
+#crewPanel .crew-remove {
     position: absolute;
     top: -4px;
     right: -4px;
@@ -159,7 +166,7 @@
     border-radius: 50%;
 }
 
-#teamPanel .team-support {
+#crewPanel .crew-support {
     position: absolute;
     top: calc(var(--slot) - 26px);
     right: -4px;
@@ -172,71 +179,71 @@
     border-radius: 50%;
 }
 
-.team-support img, .team-support .game-icon {
+.crew-support img, .crew-support .game-icon {
     width: 100%;
     height: 100%;
     margin: 0;
 }
 
-.team-remove .material-icons {
+.crew-remove .material-icons {
     font-size: 16px;
 }
 
-.team-result {
+.crew-result {
     flex: 1;
     min-width: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-.team-head {
+.crew-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
 
-.team-head > strong, .team-head > .unit-tag {
+.crew-head > strong, .crew-head > .unit-tag {
     flex: none;
 }
 
-.team-head > .unit-tag {
+.crew-head > .unit-tag {
     margin-right: auto;
 }
 
-.team-close > .material-icons {
+.crew-close > .material-icons {
     display: block;
     font-size: 18px;
 }
 
-.team-hint {
+.crew-hint {
     margin: 6px 0;
 }
 
-.team-member {
+.crew-member {
     padding: 4px 0;
     border-top: 1px solid var(--border-color);
 }
 
-.team-head + .team-member {
+.crew-head + .crew-member {
     margin-top: 6px;
 }
 
-.team-name {
+.crew-name {
     font-weight: bold;
     color: inherit;
 }
 
-.team-name img, .team-helper {
+.crew-name img, .crew-helper {
     width: 32px;
     height: 32px;
 }
 
-.team-note {
+.crew-note {
     color: var(--text-secondary);
 }
 
-.team-condition {
+.crew-condition {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -245,7 +252,7 @@
     line-height: 24px;
 }
 
-#teamPanel .team-why {
+#crewPanel .crew-why {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -253,11 +260,11 @@
     padding: 2px 6px;
 }
 
-.team-why > .material-icons {
+.crew-why > .material-icons {
     font-size: 24px;
 }
 
-.team-why .game-icon {
+.crew-why .game-icon {
     display: block;
     height: 26px;
     margin: 0;
@@ -267,16 +274,16 @@
     cursor: help;
 }
 
-#teamPanel a {
+#crewPanel a {
     cursor: pointer;
 }
 
-#teamPanel .team-why:hover, #teamPanel .team-search:hover {
+#crewPanel .crew-why:hover, #crewPanel .crew-search:hover {
     border-color: var(--accent-blue);
 }
 
 /* Outside of the panel, which would cut it off. */
-#teamTip {
+#crewTip {
     position: fixed;
     z-index: 1060;
     display: none;
@@ -294,34 +301,34 @@
     pointer-events: none;
 }
 
-.team-condition.met .team-why > .material-icons {
+.crew-condition.met .crew-why > .material-icons {
     color: #2e9e4f;
 }
 
-.team-condition.likely .team-why > .material-icons {
+.crew-condition.likely .crew-why > .material-icons {
     color: #3f97b5;
 }
 
-.team-condition.missing .team-why > .material-icons {
+.crew-condition.missing .crew-why > .material-icons {
     color: #d9433b;
 }
 
-.team-condition.unsure .team-why > .material-icons {
+.crew-condition.unsure .crew-why > .material-icons {
     color: #c98a00;
 }
 
-.team-kind-icon .game-icon {
+.crew-kind-icon .game-icon {
     height: 26px;
     margin: 0;
 }
 
 /* Below the icons if there is not enough room next to them. */
-.team-lists {
-    flex: 1 1 150px;
+.crew-lists {
+    flex: 1 1 200px;
     min-width: 0;
 }
 
-.team-list {
+.crew-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -329,59 +336,59 @@
     gap: 4px 6px;
 }
 
-.team-boosts {
+.crew-boosts {
     margin-top: 6px;
     padding-top: 6px;
     border-top: 1px solid var(--border-color);
 }
 
-.team-boost-count {
+.crew-boost-count {
     color: #2e9e4f;
 }
 
-.team-boost-count.has-unused {
+.crew-boost-count.has-unused {
     color: #c98a00;
 }
 
-.team-boost {
+.crew-boost {
     gap: 4px 10px;
     padding: 3px 0;
 }
 
-.team-boost > span {
+.crew-boost > span {
     display: inline-flex;
     align-items: center;
     gap: 3px;
 }
 
-.team-boost .game-icon {
+.crew-boost .game-icon {
     height: 28px;
     margin: 0;
 }
 
-.team-boost a + span .game-icon {
+.crew-boost a + span .game-icon {
     height: 20px;
 }
 
-.team-boost .material-icons {
+.crew-boost .material-icons {
     font-size: 18px;
 }
 
-.team-list > button {
+.crew-list > button {
     min-height: 34px;
     padding: 0 10px;
 }
 
-.team-outline {
+.crew-outline {
     border: 1px solid var(--border-color);
 }
 
-.team-result .unit-tag {
+.crew-result .unit-tag {
     font-size: 13px;
     line-height: 22px;
 }
 
-#teamPanel .team-search {
+#crewPanel .crew-search {
     display: grid;
     place-items: center;
     width: 40px;
@@ -389,15 +396,15 @@
     padding: 0;
 }
 
-.team-search .material-icons {
+.crew-search .material-icons {
     font-size: 22px;
 }
 
-#tabulator-table .team-add {
+#tabulator-table .crew-add {
     padding: 0;
 }
 
-.team-add button {
+.crew-add button {
     display: grid;
     place-items: center;
     width: 100%;
@@ -407,39 +414,39 @@
     background: none;
 }
 
-.team-add .game-icon {
+.crew-add .game-icon {
     height: 32px;
     margin: 0;
     transition: transform 0.1s;
 }
 
-.team-add button:hover .game-icon {
+.crew-add button:hover .game-icon {
     transform: scale(1.15);
 }
 
 @media (pointer: coarse) {
-    #teamPanel .team-search, #teamPanel .team-why, .team-head button, .team-hint button, .team-list > button {
+    #crewPanel .crew-search, #crewPanel .crew-why, .crew-head button, .crew-hint button, .crew-list > button {
         min-width: 44px;
         min-height: 40px;
     }
 
     /* The cross stays small, a finger also hits next to it. */
-    .team-remove::after {
+    .crew-remove::after {
         content: "";
         position: absolute;
         inset: -6px;
     }
 
-    .team-head {
+    .crew-head {
         gap: 4px;
     }
 
-    .team-head > .unit-tag {
+    .crew-head > .unit-tag {
         padding-inline: 5px;
         font-size: 11px;
     }
 
-    .team-head > .team-close {
+    .crew-head > .crew-close {
         min-width: 36px;
     }
 }

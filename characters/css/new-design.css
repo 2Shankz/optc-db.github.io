@@ -146,7 +146,7 @@
         opacity: 0;
     }
 
-    #queryContainer > #teamToggle.tool {
+    #queryContainer > #crewToggle.tool {
         grid-area: 3 / 8 / auto / span 3;
         display: flex;
         flex-direction: row;
@@ -157,7 +157,7 @@
     }
 
     @media (max-width: 359px) {
-        #teamToggle > .material-icons {
+        #crewToggle > .crew-icon {
             display: none;
         }
     }

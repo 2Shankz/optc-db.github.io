@@ -20,9 +20,9 @@ window.angular = globalThis.angular = { module: () => app }
 globalThis.Utils = window.Utils
 window.UnitVariants.augment()
 window.Utils.parseUnits()
-require("../../characters/js/team-check")
+require("../../characters/js/crew-check")
 
-const { TeamCheck } = window
+const { CrewCheck } = window
 
 // Units with only the traits that the conditions ask for.
 const addUnit = (id, unit) => {
@@ -44,14 +44,14 @@ const NAMI = addUnit(80005, { class: ["Driven"], families: ["Nami"] })
 const NAMI2 = addUnit(80006, { class: ["Driven"], families: ["Nami"] })
 const ZORO = addUnit(80007, { class: ["Slasher"], families: ["Roronoa Zoro"] })
 
-const check = (details, team, slot = 0) => {
-    const [condition] = TeamCheck.getConditions(addDetails(details))
-    return condition && TeamCheck.evaluate(condition, team, slot)
+const check = (details, crew, slot = 0) => {
+    const [condition] = CrewCheck.getConditions(addDetails(details))
+    return condition && CrewCheck.evaluate(condition, crew, slot)
 }
 const CREW = "This character must be captain and your crew must consist of any "
 const LIST = " of the following, excluding Supports and counting only 1 per unit: "
 
-describe("Team check", () => {
+describe("Crew check", () => {
     test("counts every class of a list, not only the first", () => {
         const details = { captain: "If your crew has 3+ Fighter, Slasher or Shooter characters, boosts ATK by 5x" }
         expect(check(details, [FIGHTER, SLASHER, SHOOTER])).toMatchObject({ status: "met", groups: [{ have: 3 }] })
@@ -71,7 +71,7 @@ describe("Team check", () => {
         expect(check(details, [FIGHTER, SLASHER]).status).toBe("missing")
     })
 
-    test("is unsure about what the team does not tell", () => {
+    test("is unsure about what the crew does not tell", () => {
         const details = { captain: "If your crew has 1+ Fighter characters and field has Territory: [STR], boosts ATK" }
         expect(check(details, [FIGHTER]).status).toBe("unsure")
         expect(check(details, [SLASHER]).status).toBe("missing")
@@ -80,7 +80,7 @@ describe("Team check", () => {
     })
 
     test("keeps what else a condition asks for", () => {
-        const [condition] = TeamCheck.getConditions(addDetails({
+        const [condition] = CrewCheck.getConditions(addDetails({
             special: "If your crew has 4+ [Navy] characters or your crew has Portgas D. Ace, boosts ATK. Boosts HP."
         }))
         expect(condition).toMatchObject({ other: "your crew has Portgas D. Ace", needsOther: false })
@@ -131,18 +131,18 @@ describe("Team check", () => {
 
     test("buffs: a special does not bring its own condition", () => {
         const id = addDetails({ special: "If your crew has ATK UP when the special is activated, boosts ATK of all characters by 2x" })
-        const [condition] = TeamCheck.getConditions(id)
-        expect(TeamCheck.evaluate(condition, [id], 0).status).toBe("unsure")
-        expect(TeamCheck.evaluate(condition, [id, id], 0).status).toBe("likely")
+        const [condition] = CrewCheck.getConditions(id)
+        expect(CrewCheck.evaluate(condition, [id], 0).status).toBe("unsure")
+        expect(CrewCheck.evaluate(condition, [id, id], 0).status).toBe("likely")
     })
 
     test("supports bring buffs, but only for a special that triggers them", () => {
-        const [condition] = TeamCheck.getConditions(addDetails({ superSpecialCriteria: "This character must be captain. If your crew has an ATK Up buff with an effect of 5x or more" }))
+        const [condition] = CrewCheck.getConditions(addDetails({ superSpecialCriteria: "This character must be captain. If your crew has an ATK Up buff with an effect of 5x or more" }))
         const atk = addDetails({ special: "Boosts ATK of Fighter characters by 4.5x for 1 turn" })
         const orbs = addDetails({ special: "Boosts Orb Effects of Fighter characters by 2x for 1 turn" })
         const addSupport = text => addDetails({ support: [{ Characters: "All characters", description: ["weaker", text] }] })
         const enhancer = addSupport("Once per adventure, when the supported character uses an ATK Up special, increases boost effects of ATK Up buffs by 1.2x (up to 5x).")
-        const evaluate = (team, supports) => TeamCheck.evaluate(condition, team, 0, supports)
+        const evaluate = (crew, supports) => CrewCheck.evaluate(condition, crew, 0, supports)
         expect(evaluate([FIGHTER, null, atk], [null, null, enhancer])).toMatchObject({ status: "likely", buffs: [{ value: 5, by: [atk, enhancer] }] })
         expect(evaluate([FIGHTER, null, atk, orbs], [null, null, null, enhancer])).toMatchObject({ status: "unsure", buffs: [{ value: 4.5 }] })
         const reaction = addSupport("Once per adventure, when an enemy inflicts you with Bind, boosts ATK of all characters by 5x for 1 turn.")
@@ -150,39 +150,39 @@ describe("Team check", () => {
     })
 
     test("supports activate the Super Effect", () => {
-        const [condition] = TeamCheck.getConditions(addDetails({ superSpecialCriteria: CREW + "2" + LIST + "Nami, Roronoa Zoro" }))
-        const result = TeamCheck.evaluate(condition, [FIGHTER], 0, [2938])
+        const [condition] = CrewCheck.getConditions(addDetails({ superSpecialCriteria: CREW + "2" + LIST + "Nami, Roronoa Zoro" }))
+        const result = CrewCheck.evaluate(condition, [FIGHTER], 0, [2938])
         expect(result).toMatchObject({ status: "likely", activation: "when you reach the 1st stage" })
-        expect(TeamCheck.evaluate(condition, [null, null, FIGHTER], 2, [null, null, 2938]).status).toBe("unsure")
-        expect(TeamCheck.evaluate(condition, [NAMI, ZORO], 0, [2938])).toMatchObject({ status: "met", activation: null })
-        expect(TeamCheck.canSupport(2938, NAMI)).toBe(true)
-        expect(TeamCheck.canSupport(2938, 2938)).toBe(false)
+        expect(CrewCheck.evaluate(condition, [null, null, FIGHTER], 2, [null, null, 2938]).status).toBe("unsure")
+        expect(CrewCheck.evaluate(condition, [NAMI, ZORO], 0, [2938])).toMatchObject({ status: "met", activation: null })
+        expect(CrewCheck.canSupport(2938, NAMI)).toBe(true)
+        expect(CrewCheck.canSupport(2938, 2938)).toBe(false)
     })
 
     test("lists the same condition of several abilities once, captain abilities only for captains", () => {
         const text = "If your crew has 2+ Slasher characters, boosts ATK"
         const id = addDetails({ captain: text, special: text })
-        const [captain, crew] = TeamCheck.check([id, id, id, SLASHER, null, null]).filter(member => member.id === id)
+        const [captain, crew] = CrewCheck.check([id, id, id, SLASHER, null, null]).filter(member => member.id === id)
             .map(member => member.conditions.map(c => c.sections.map(section => section.name)))
         expect(captain).toEqual([["Captain", "Special"]])
         expect(crew).toEqual([["Special"]])
-        expect(TeamCheck.check([id, id], [2938]).length).toBe(2)
+        expect(CrewCheck.check([id, id], [2938]).length).toBe(2)
     })
 
     test("search links find the characters that count", () => {
         const kinds = {}
         for (const id of Object.keys(window.details).filter(id => id < 80000))
-            for (const condition of TeamCheck.getConditions(id))
+            for (const condition of CrewCheck.getConditions(id))
                 for (const kind of condition.groups.flatMap(group => group.kinds)) kinds[kind.field + kind.value] = kind
         const ids = Object.keys(window.units).filter(id => /^\d+$/.test(id) && id < 80000 && window.units[id].name)
         const wrong = Object.values(kinds).filter(kind => {
-            const [search] = TeamCheck.getSearches({ kinds: [kind] })
+            const [search] = CrewCheck.getSearches({ kinds: [kind] })
             const parameters = window.Utils.generateSearchParameters(search.query)
             const condition = { groups: [{ count: 1, kinds: [kind], unknown: [] }] }
             return ids.some(id => {
                 const found = [id, id + "-1", id + "-2"].some(key => window.units[key] && window.units[key].class &&
                     window.Utils.checkUnitMatchSearchParameters(window.units[key], parameters))
-                return found !== (TeamCheck.evaluate(condition, [id], 0).status === "met")
+                return found !== (CrewCheck.evaluate(condition, [id], 0).status === "met")
             })
         })
         expect(Object.keys(kinds).length).toBeGreaterThan(200)
@@ -191,20 +191,20 @@ describe("Team check", () => {
 
     test("missing buffs have a filter in the sidebar", () => {
         // Imu: "or if your crew has an ATK Up or Orb Amplification buff with an effect of 8x or more"
-        const [imu] = TeamCheck.getConditions(4571)
-        const getMissing = team => TeamCheck.evaluate(imu, team, 0).buffs.filter(buff => buff.isMissing).map(buff => buff.name)
+        const [imu] = CrewCheck.getConditions(4571)
+        const getMissing = crew => CrewCheck.evaluate(imu, crew, 0).buffs.filter(buff => buff.isMissing).map(buff => buff.name)
         expect(getMissing([4571])).toEqual(["ATK UP", "Orb Amplification"])
         expect(getMissing([4571, 4563])).toEqual([])
-        expect(TeamCheck.getBuffFilter("ATK UP", 8)).toMatchObject({ matcher: "ATK Boost", multiplier: ">=8" })
+        expect(CrewCheck.getBuffFilter("ATK UP", 8)).toMatchObject({ matcher: "ATK Boost", multiplier: ">=8" })
         for (const name of ["ATK UP", "Orb Amplification", "Color Affinity", "HP Overfill"]) {
-            const { target, group, matcher } = TeamCheck.getBuffFilter(name)
+            const { target, group, matcher } = CrewCheck.getBuffFilter(name)
             const { submatchers } = window.matchers[target][group][matcher]
             expect(name === "HP Overfill" || submatchers.some(submatcher => submatcher.description === "Multiplier:")).toBe(true)
         }
     })
 
     test("boosts of the same kind do not add up, unless one is stackable", () => {
-        const find = (team, name) => TeamCheck.getBoosts(team).find(boost => boost.name === name)
+        const find = (crew, name) => CrewCheck.getBoosts(crew).find(boost => boost.name === name)
         const orbs = find([4557, null, 4440, 4691], "Orb Effect: Boost")
         expect(orbs).toMatchObject({ stackable: false, unused: 2, label: "" })
         expect(orbs.members.map(member => [member.id, member.value])).toEqual([[4557, 8], [4440, 5], [4691, 4]])
@@ -215,7 +215,7 @@ describe("Team check", () => {
         expect(find([4303, 4563], "ATK Boost").members.map(member => member.override)).toEqual([true, false])
         // Shares its icon with the ATK boosts.
         expect(find([4691], "Base ATK Boost").label).toBe("Base ATK Boost")
-        expect(TeamCheck.getBoosts([null, null])).toEqual([])
+        expect(CrewCheck.getBoosts([null, null])).toEqual([])
     })
 
     test("supports only bring their support ability, not their special", () => {
@@ -223,15 +223,15 @@ describe("Team check", () => {
             special: "Boosts ATK of all characters by 2x for 1 turn.",
             support: [{ Characters: "All characters", description: ["weaker", "Once per adventure, when the supported character uses their special, boosts Orb Effects of all characters by 1.75x for 1 turn."] }]
         })
-        expect(TeamCheck.getBoosts([FIGHTER], [support])).toMatchObject([{ name: "Orb Effect: Boost", members: [{ id: support, isSupport: true, value: 1.75 }] }])
-        expect(TeamCheck.getBoosts([4557], [support]).find(boost => boost.name === "Orb Effect: Boost").unused).toBe(1)
+        expect(CrewCheck.getBoosts([FIGHTER], [support])).toMatchObject([{ name: "Orb Effect: Boost", members: [{ id: support, isSupport: true, value: 1.75 }] }])
+        expect(CrewCheck.getBoosts([4557], [support]).find(boost => boost.name === "Orb Effect: Boost").unused).toBe(1)
     })
 
     test("conditions about the support", () => {
         const LUFFY = addUnit(80008, { families: ["Monkey D. Luffy"], type: "DEX" })
-        const check = (text, team, supports) => {
+        const check = (text, crew, supports) => {
             const id = addDetails({ special: text })
-            return TeamCheck.evaluate(TeamCheck.getConditions(id)[0], [id, ...team], 0, supports)
+            return CrewCheck.evaluate(CrewCheck.getConditions(id)[0], [id, ...crew], 0, supports)
         }
         const either = "If your crew has Monkey D. Luffy as a member or supporting this character, boosts ATK by 2x."
         expect(check(either, [FIGHTER], []).status).toBe("missing")
@@ -250,12 +250,12 @@ describe("Team check", () => {
         expect(check(both, [SLASHER, ZORO], []).status).toBe("missing")
         expect(check(both, [SLASHER], [LUFFY]).status).toBe("missing")
         // The same crew, once alone, once with a [DEX] and once with an [INT] support.
-        expect(TeamCheck.getConditions(4627).filter(condition => condition.section === "Special").map(condition => condition.required.length)).toEqual([0, 1, 1])
+        expect(CrewCheck.getConditions(4627).filter(condition => condition.section === "Special").map(condition => condition.required.length)).toEqual([0, 1, 1])
     })
 
-    test("boosts with a condition only count if the team meets it", () => {
+    test("boosts with a condition only count if the crew meets it", () => {
         const LUFFY = addUnit(80009, { families: ["Monkey D. Luffy"] })
-        const getBoost = (id, name, supports) => TeamCheck.getBoosts([id], supports).find(boost => boost.name === name)
+        const getBoost = (id, name, supports) => CrewCheck.getBoosts([id], supports).find(boost => boost.name === name)
         // "If your crew has Monkey D. Luffy as a member or supporting this character, boosts Orb Effects ... for 3 turns. Then ... for 1 turn."
         expect(getBoost(4679, "Orb Effect: Boost").members).toMatchObject([{ value: 3, turns: 1 }])
         expect(getBoost(4679, "Orb Effect: Boost", [LUFFY]).members).toMatchObject([{ value: 3, turns: 3 }])
@@ -265,11 +265,11 @@ describe("Team check", () => {
 
     test("real characters", () => {
         // "you need 3 Scientists"
-        expect(TeamCheck.getConditions(4487).map(c => [c.section, c.groups[0].count, c.groups[0].kinds[0].value]))
+        expect(CrewCheck.getConditions(4487).map(c => [c.section, c.groups[0].count, c.groups[0].kinds[0].value]))
             .toEqual([["Super", 3, "Scientist"], ["Captain", 3, "Scientist"], ["Special", 3, "Scientist"]])
         // Most of the Super criteria have to stay readable.
         const all = Object.keys(window.details).filter(id => id < 80000 && window.details[id].superSpecialCriteria)
-            .flatMap(id => TeamCheck.getConditions(id).filter(c => c.section === "Super" && c.groups.length))
+            .flatMap(id => CrewCheck.getConditions(id).filter(c => c.section === "Super" && c.groups.length))
         const unknown = all.filter(c => c.groups.some(group => group.unknown.length))
         expect(all.length).toBeGreaterThan(300)
         expect(unknown.length / all.length).toBeLessThan(0.1)

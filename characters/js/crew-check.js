@@ -1,9 +1,9 @@
 (function() {
 
-var TeamCheck = { };
+var CrewCheck = { };
 
 // The first one is the own captain, the only one that "your Captain is a ..." means.
-TeamCheck.SLOTS = [ 'Captain', 'Friend Captain', 'Crew 1', 'Crew 2', 'Crew 3', 'Crew 4' ];
+CrewCheck.SLOTS = [ 'Captain', 'Friend Captain', 'Crew 1', 'Crew 2', 'Crew 3', 'Crew 4' ];
 
 var normalize = function(name) { return Utils.normalizeText(name).toLowerCase().trim(); };
 
@@ -59,7 +59,7 @@ var parseKind = function(term) {
 var parseGroup = function(count, list) {
     var group = { count: parseInt(count, 10), kinds: [ ], unknown: [ ] };
     list = list.replace(/^characters? with (.+) classes$/i, '$1');
-    // "6 [TND] orbs" or "5+ turns of ATK UP": nothing that the team tells.
+    // "6 [TND] orbs" or "5+ turns of ATK UP": nothing that the crew tells.
     if (/\b(orbs?|buffs?|turns|fewer|more of)\b/i.test(list)) return Object.assign(group, { fight: true });
     if (/^(characters? )?of the same Type$/i.test(list.trim())) return Object.assign(group, { sameType: true });
     list.replace(/,? excluding supports/i, '').replace(/[.;]\s*$/, '').replace(/\bcharacters?\b/gi, '').split(/\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+/).forEach(function(term) {
@@ -164,7 +164,7 @@ var BUFF_FILTERS = {
 };
 
 /** @returns {Object} Entry for `FilterSearch.apply` that finds the specials with a buff */
-TeamCheck.getBuffFilter = function(name, min) {
+CrewCheck.getBuffFilter = function(name, min) {
     var groups = window.matchers.special, matcher = BUFF_FILTERS[name];
     return {
         target: 'special',
@@ -236,28 +236,28 @@ var getStrength = function(text, matcher) {
     }).sort(function(a, b) { return b.value - a.value || b.turns - a.turns; })[0];
 };
 
-// The special without the sentences whose condition the team does not meet.
-var getActiveSpecial = function(team, slot, supports) {
-    var special = (window.details[team[slot]] || { }).special;
+// The special without the sentences whose condition the crew does not meet.
+var getActiveSpecial = function(crew, slot, supports) {
+    var special = (window.details[crew[slot]] || { }).special;
     return parseAbility('Special', special, false).filter(function(condition) {
         // "If ..., boosts ATK by 2x, by 1.5x otherwise" does something in any case.
         return /^If/.test(condition.text) && !/\botherwise\b/i.test(condition.text) &&
-            TeamCheck.evaluate(condition, team, slot, supports).status === 'missing';
+            CrewCheck.evaluate(condition, crew, slot, supports).status === 'missing';
     }).reduce(function(text, condition) { return text.replace(condition.text, ''); }, getTexts(special).join('\n'));
 };
 
 /**
- * Boosts that the specials of a team bring. Only one of each kind is active at a time: the first one stays.
- * @param {Array.<?number>} team IDs in the order of `TeamCheck.SLOTS`
+ * Boosts that the specials of a crew bring. Only one of each kind is active at a time: the first one stays.
+ * @param {Array.<?number>} crew IDs in the order of `CrewCheck.SLOTS`
  * @param {Array.<?number>} [supports] IDs of the supports in the same order
  * @returns {Object[]} {name, icon, label, members, stackable, unused} per kind, those with the most unused boosts first. `label` is
  *      empty if the icon alone is clear. `members` have `id`, `isSupport`, `value`, `turns` and `override` if they replace the first one.
  */
-TeamCheck.getBoosts = function(team, supports) {
-    var sources = flatten(team.map(function(id, slot) {
+CrewCheck.getBoosts = function(crew, supports) {
+    var sources = flatten(crew.map(function(id, slot) {
         var support = id && supports && supports[slot];
         // Supports only bring their support ability, not their special.
-        return (id ? [ { id: id, isSupport: false, text: getActiveSpecial(team, slot, supports) } ] : [ ])
+        return (id ? [ { id: id, isSupport: false, text: getActiveSpecial(crew, slot, supports) } ] : [ ])
             .concat(support ? { id: support, isSupport: true, text: getActiveSupport(support, id) } : [ ]);
     }));
     var icons = { };
@@ -325,7 +325,7 @@ var getBestBuff = function(sources, name) {
 };
 
 /** @returns {boolean} true if the first unit can be the support of the second, also for one character of dual and VS units */
-TeamCheck.canSupport = function(id, supported) {
+CrewCheck.canSupport = function(id, supported) {
     return [ supported, supported + '-1', supported + '-2' ].some(function(key) { return Utils.canSupportUnit(key, id); });
 };
 
@@ -372,14 +372,14 @@ var parseAbility = function(section, value, captainOnly) {
 };
 
 /**
- * Conditions about the team in the texts of a unit.
+ * Conditions about the crew in the texts of a unit.
  * @param {number} id 1-based unit ID number
  * @returns {Object[]} `groups` are alternatives, each asks for `count` units of any of its `kinds`, or with `each` for one of
  * every kind. `support` is "only" if the support has to be one of them and "too" if it also counts. `unknown` are names that are
  * not in the data. All groups in `required` are needed in addition. `other` is what
- * else the text asks for and the team does not tell, `needsOther` is false if it is an alternative.
+ * else the text asks for and the crew does not tell, `needsOther` is false if it is an alternative.
  */
-TeamCheck.getConditions = function(id) {
+CrewCheck.getConditions = function(id) {
     var details = window.details[id] || { };
     var tandem = details.superTandem || { };
     var conditions = getTexts(details.superSpecialCriteria).map(function(text) { return parseCriteria('Super', text); })
@@ -398,7 +398,7 @@ var isKind = function(id, kind) {
     return getTraits(id)[kind.field].includes(kind.field === 'family' ? normalize(kind.value) : kind.value);
 };
 
-// How many units of the team count for a group. `repeated`: it would be enough if the same character counted twice.
+// How many units of the crew count for a group. `repeated`: it would be enough if the same character counted twice.
 var count = function(group, members) {
     if (group.sameType) {
         return { have: Math.max.apply(null, [ 'STR', 'DEX', 'QCK', 'PSY', 'INT' ].map(function(type) {
@@ -423,16 +423,16 @@ var count = function(group, members) {
 
 /**
  * @param {Object} condition from `getConditions`
- * @param {Array.<?number>} team IDs in the order of `TeamCheck.SLOTS`
+ * @param {Array.<?number>} crew IDs in the order of `CrewCheck.SLOTS`
  * @param {number} slot of the unit that has the condition
  * @param {Array.<?number>} [supports] IDs of the supports in the same order
  * @returns {{status: string, groups: Object[], required: Object[], buffs: Object[], activation: ?string}} "met", "missing",
- *      "unsure" or "likely" if specials or supports of the team bring it. Each group has `have`, each buff the result of
+ *      "unsure" or "likely" if specials or supports of the crew bring it. Each group has `have`, each buff the result of
  *      `getBestBuff` and `isMissing`. `activation` is when the support activates the Super Effect.
  */
-TeamCheck.evaluate = function(condition, team, slot, supports) {
+CrewCheck.evaluate = function(condition, crew, slot, supports) {
     supports = supports || [ ];
-    var members = (condition.ownCaptain ? team.slice(0, 1) : team).filter(Boolean);
+    var members = (condition.ownCaptain ? crew.slice(0, 1) : crew).filter(Boolean);
     var countGroup = function(group) {
         var support = [ supports[slot] ].filter(Boolean);
         return Object.assign({ }, group, count(group, !group.support ? members : group.support === 'only' ? support : members.concat(support)));
@@ -442,7 +442,7 @@ TeamCheck.evaluate = function(condition, team, slot, supports) {
     var isUnclear = function(group) { return group.unknown.length || group.repeated; };
     var isMet = groups.some(isComplete) && required.every(isComplete);
     var parsed = condition.other && parseBuffs(condition.other);
-    var sources = flatten(team.map(function(id, i) {
+    var sources = flatten(crew.map(function(id, i) {
         // A special cannot use the buff that it brings itself.
         if (!id || condition.section === 'Special' && i === slot) return [ ];
         return [ { id: id, effects: getSpecialEffects(id) } ]
@@ -473,7 +473,7 @@ TeamCheck.evaluate = function(condition, team, slot, supports) {
  * Search queries for the units that a group asks for, one per operator as the search combines operators with "and".
  * @returns {Object[]} {label, query}
  */
-TeamCheck.getSearches = function(group) {
+CrewCheck.getSearches = function(group) {
     return [ 'type', 'class', 'tag', 'family' ].map(function(field) {
         var values = group.kinds.filter(function(kind) { return kind.field === field; }).map(function(kind) { return kind.value; });
         // A dot for everything that the search or its regular expression would take for an operator.
@@ -489,20 +489,20 @@ TeamCheck.getSearches = function(group) {
 };
 
 /**
- * All conditions of a team. The same condition in several abilities of a unit is listed once.
- * @param {Array.<?number>} team IDs in the order of `TeamCheck.SLOTS`
+ * All conditions of a crew. The same condition in several abilities of a unit is listed once.
+ * @param {Array.<?number>} crew IDs in the order of `CrewCheck.SLOTS`
  * @param {Array.<?number>} [supports] IDs of the supports in the same order
  * @returns {Object[]} {id, slot, conditions} for each unit, a condition has `sections`, `status`, `groups` and `required`
  */
-TeamCheck.check = function(team, supports) {
-    return team.map(function(id, slot) {
+CrewCheck.check = function(crew, supports) {
+    return crew.map(function(id, slot) {
         // Often the captain and the friend captain are the same. Only the first one can have a support.
-        if (!id || slot === 1 && team[0] === id && !(supports && supports[0])) return null;
+        if (!id || slot === 1 && crew[0] === id && !(supports && supports[0])) return null;
         var rows = { };
-        TeamCheck.getConditions(id).forEach(function(condition) {
+        CrewCheck.getConditions(id).forEach(function(condition) {
             // The captain ability of the crew has no effect.
             if (condition.section === 'Captain' && slot > 1) return;
-            var result = TeamCheck.evaluate(condition, team, slot, supports);
+            var result = CrewCheck.evaluate(condition, crew, slot, supports);
             var key = JSON.stringify([ result.status, !!condition.ownCaptain, condition.other, result.activation, result.buffs, result.groups.concat(result.required)
                 .map(function(group) { return [ group.count, group.have, group.kinds, group.unknown, group.support ]; }) ]);
             var row = rows[key] = rows[key] || Object.assign({ }, condition, result, {
@@ -515,42 +515,42 @@ TeamCheck.check = function(team, supports) {
     }).filter(Boolean);
 };
 
-window.TeamCheck = TeamCheck;
+window.CrewCheck = CrewCheck;
 
 window.angular.module('optc').run(function($rootScope, $state, $storage) {
     if ($rootScope.classic) return;
 
-    var stored = $storage.get('team', [ ]);
-    var team = $rootScope.team = {
-        open: $storage.get('teamOpen', true),
+    var stored = $storage.get('crew', [ ]);
+    var crew = $rootScope.crew = {
+        open: $storage.get('crewOpen', true),
         picking: null, // index of the slot that takes the next unit
         picksSupport: false, // ... as its support
-        names: TeamCheck.SLOTS,
+        names: CrewCheck.SLOTS,
         order: [ 1, 0, 2, 3, 4, 5 ], // on the screen, as in the game: the friend captain on the left
-        slots: TeamCheck.SLOTS.map(function(name, i) { return window.units[stored[i]] ? stored[i] : null; }),
+        slots: CrewCheck.SLOTS.map(function(name, i) { return window.units[stored[i]] ? stored[i] : null; }),
         sectionIcons: { Captain: 'section-captain', Special: 'SCD', Super: 'filter-super', 'Super Tandem': 'orb-TND' },
         statuses: {
             met: { icon: 'check_circle', label: 'Met' },
             missing: { icon: 'cancel', label: 'Not met' },
-            likely: { icon: 'check_circle_outline', label: 'Probably met, a special or support of the team brings it' },
+            likely: { icon: 'check_circle_outline', label: 'Probably met, a special or support of the crew brings it' },
             unsure: { icon: 'help', label: 'Depends on the fight or is not certain' }
         }
     };
 
-    team.supports = $storage.get('teamSupports', [ ]);
-    team.getName = function(id) { return window.units[id].name; };
+    crew.supports = $storage.get('crewSupports', [ ]);
+    crew.getName = function(id) { return window.units[id].name; };
 
     var update = function() {
         // The friend captain comes without a support.
-        team.supports = team.slots.map(function(id, slot) {
-            var support = team.supports[slot];
-            return id && slot !== 1 && window.units[support] && TeamCheck.canSupport(support, id) ? support : null;
+        crew.supports = crew.slots.map(function(id, slot) {
+            var support = crew.supports[slot];
+            return id && slot !== 1 && window.units[support] && CrewCheck.canSupport(support, id) ? support : null;
         });
-        team.members = TeamCheck.check(team.slots, team.supports).map(function(member) {
+        crew.members = CrewCheck.check(crew.slots, crew.supports).map(function(member) {
             member.name = Utils.splitUnitName(window.units[member.id].name)[0];
             member.conditions.forEach(function(condition) {
-                condition.support = condition.activation && team.supports[member.slot];
-                condition.tip = [ team.statuses[condition.status].label + '.' ].concat(condition.sections.map(function(section) {
+                condition.support = condition.activation && crew.supports[member.slot];
+                condition.tip = [ crew.statuses[condition.status].label + '.' ].concat(condition.sections.map(function(section) {
                     return section.name + ': ' + section.text;
                 })).join('\n\n');
                 if (condition.wrongSlot) {
@@ -565,7 +565,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
                 condition.lists = condition.groups.map(function(group, i) { return Object.assign(group, { word: i && 'or' }); })
                     .concat(condition.required.map(function(group) { return Object.assign(group, { word: 'and' }); }));
                 condition.lists.forEach(function(group) {
-                    group.searches = TeamCheck.getSearches(group);
+                    group.searches = CrewCheck.getSearches(group);
                     group.kinds.forEach(function(kind) {
                         kind.icon = kind.field === 'type' || kind.field === 'class' ? kind.field + '-' + kind.value : '';
                         kind.tagClass = kind.field === 'tag' ? Utils.getTagClass(kind.value) : '';
@@ -574,22 +574,22 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
             });
             return member;
         }).filter(function(member) { return member.conditions.length; });
-        team.problem = '';
-        team.size = team.slots.filter(Boolean).length;
-        team.boosts = TeamCheck.getBoosts(team.slots, team.supports);
-        team.boosts.forEach(function(boost) {
+        crew.problem = '';
+        crew.size = crew.slots.filter(Boolean).length;
+        crew.boosts = CrewCheck.getBoosts(crew.slots, crew.supports);
+        crew.boosts.forEach(function(boost) {
             boost.note = boost.stackable ? (boost.unused ? 'Only two count, one is stackable.' : 'Both count, one is stackable.') :
                 boost.members.some(function(member) { return member.override; }) ? 'Only one counts, the marked ones can replace it.' :
                 'Only the first one that you use counts.';
             boost.members.forEach(function(member) {
                 member.strength = [ member.value ? member.value + 'x' : '', member.turns > 1 ? '(' + member.turns + ' turns)' : '' ].join(' ').trim();
-                member.tip = team.getName(member.id) + (member.isSupport ? ' (support)' : '') + '\n' + boost.name + ' ' + member.strength +
+                member.tip = crew.getName(member.id) + (member.isSupport ? ' (support)' : '') + '\n' + boost.name + ' ' + member.strength +
                     (member.override ? '\nCan replace the active boost.' : '');
             });
         });
-        team.unused = team.boosts.reduce(function(sum, boost) { return sum + boost.unused; }, 0);
-        $storage.set('team', team.slots);
-        $storage.set('teamSupports', team.supports);
+        crew.unused = crew.boosts.reduce(function(sum, boost) { return sum + boost.unused; }, 0);
+        $storage.set('crew', crew.slots);
+        $storage.set('crewSupports', crew.supports);
     };
 
     // Without events, they would build the table again. The search box follows the URL.
@@ -597,81 +597,81 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
 
     var queryBefore = '';
     var pick = function(slot, support) {
-        if (team.picksSupport && /^supports:/.test($state.params.query)) setQuery(queryBefore);
-        team.picking = slot;
-        team.picksSupport = !!support;
-        team.problem = '';
+        if (crew.picksSupport && /^supports:/.test($state.params.query)) setQuery(queryBefore);
+        crew.picking = slot;
+        crew.picksSupport = !!support;
+        crew.problem = '';
     };
 
-    team.toggle = function() {
-        team.open = !team.open;
-        $storage.set('teamOpen', team.open);
+    crew.toggle = function() {
+        crew.open = !crew.open;
+        $storage.set('crewOpen', crew.open);
         pick(null);
     };
-    team.select = function(slot) { pick(team.picking === slot && !team.picksSupport ? null : slot); };
+    crew.select = function(slot) { pick(crew.picking === slot && !crew.picksSupport ? null : slot); };
     // With a filter it searches for a support that a condition asks for.
-    team.selectSupport = function(slot, filter) {
-        if (!filter && team.picking === slot && team.picksSupport) return pick(null);
+    crew.selectSupport = function(slot, filter) {
+        if (!filter && crew.picking === slot && crew.picksSupport) return pick(null);
         // From one slot to the next, the query is already the one for supports.
-        if (!team.picksSupport) queryBefore = $state.params.query || '';
+        if (!crew.picksSupport) queryBefore = $state.params.query || '';
         pick(slot, true);
-        setQuery('supports:' + team.slots[slot] + (filter ? ' ' + filter : ''));
+        setQuery('supports:' + crew.slots[slot] + (filter ? ' ' + filter : ''));
     };
-    team.put = function(id, slot) {
-        team.slots[slot] = id;
+    crew.put = function(id, slot) {
+        crew.slots[slot] = id;
         pick(null);
         update();
     };
     // Into the selected slot, otherwise into the next empty one.
-    team.add = function(id) {
-        if (!team.open) team.toggle();
-        var slot = team.picking === null ? team.slots.indexOf(null) : team.picking;
+    crew.add = function(id) {
+        if (!crew.open) crew.toggle();
+        var slot = crew.picking === null ? crew.slots.indexOf(null) : crew.picking;
         if (slot < 0) {
-            team.problem = 'The team is full. Remove a character first.';
-        } else if (!team.picksSupport) {
-            team.put(id, slot);
-        } else if (TeamCheck.canSupport(id, team.slots[slot])) {
-            team.supports[slot] = id;
+            crew.problem = 'The crew is full. Remove a character first.';
+        } else if (!crew.picksSupport) {
+            crew.put(id, slot);
+        } else if (CrewCheck.canSupport(id, crew.slots[slot])) {
+            crew.supports[slot] = id;
             pick(null);
             update();
         } else {
-            team.problem = team.getName(id) + ' cannot support this character.';
+            crew.problem = crew.getName(id) + ' cannot support this character.';
         }
     };
-    team.remove = function(slot) {
-        team.slots[slot] = null;
+    crew.remove = function(slot) {
+        crew.slots[slot] = null;
         pick(null);
         update();
     };
-    team.removeSupport = function(slot) {
-        team.supports[slot] = null;
+    crew.removeSupport = function(slot) {
+        crew.supports[slot] = null;
         pick(null);
         update();
     };
-    team.clear = function() {
-        team.slots = team.slots.map(function() { return null; });
+    crew.clear = function() {
+        crew.slots = crew.slots.map(function() { return null; });
         pick(null);
         update();
     };
     // A search replaces the one before, all filters together would find nothing.
     var clearBuffFilters = function() {
         Object.keys(BUFF_FILTERS).forEach(function(name) {
-            var filter = TeamCheck.getBuffFilter(name);
+            var filter = CrewCheck.getBuffFilter(name);
             $rootScope.filters.custom.special[filter.group].matchers[filter.matcher].enabled = false;
         });
     };
-    team.search = function(query) {
+    crew.search = function(query) {
         clearBuffFilters();
         setQuery(query);
     };
-    team.searchBuff = function(buff) {
+    crew.searchBuff = function(buff) {
         clearBuffFilters();
-        $rootScope.applySuggestion([ TeamCheck.getBuffFilter(buff.name, buff.min) ]);
+        $rootScope.applySuggestion([ CrewCheck.getBuffFilter(buff.name, buff.min) ]);
     };
     update();
 
     // The text of an icon: at once under the mouse, after a click or tap until the next one.
-    var tip = $('<div id="teamTip" role="status">').appendTo(document.body), pinned = null;
+    var tip = $('<div id="crewTip" role="status">').appendTo(document.body), pinned = null;
     var hideTip = function() {
         pinned = null;
         tip.hide();
@@ -684,13 +684,13 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
             top: above < 8 ? box.bottom + 6 : above
         });
     };
-    $(document).on('pointerover pointerout', '#teamPanel [data-tip]', function(e) {
+    $(document).on('pointerover pointerout', '#crewPanel [data-tip]', function(e) {
         // A finger also "hovers", right before its click.
         if (pinned || e.originalEvent.pointerType !== 'mouse') return;
         if (e.type === 'pointerover') showTip(this);
         else hideTip();
     }).on('click', function(e) {
-        var element = $(e.target).closest('#teamPanel [data-tip]')[0], isSame = element === pinned;
+        var element = $(e.target).closest('#crewPanel [data-tip]')[0], isSame = element === pinned;
         hideTip();
         // Pictures open the character.
         if (!element || isSame || $(e.target).closest('a').length) return;
@@ -703,44 +703,44 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
 
     // The rows of the table and the slots are created later.
     var dragged = null;
-    var getSlot = function(element) { return parseInt(element.getAttribute('data-team-slot'), 10); };
-    $(document).on('dragstart', '#tabulator-table .tabulator-row, [data-team-slot]', function(e) {
-        if (!team.open) return;
-        var isSlot = this.hasAttribute('data-team-slot');
-        dragged = isSlot ? { slot: getSlot(this), id: team.slots[getSlot(this)] } :
+    var getSlot = function(element) { return parseInt(element.getAttribute('data-crew-slot'), 10); };
+    $(document).on('dragstart', '#tabulator-table .tabulator-row, [data-crew-slot]', function(e) {
+        if (!crew.open) return;
+        var isSlot = this.hasAttribute('data-crew-slot');
+        dragged = isSlot ? { slot: getSlot(this), id: crew.slots[getSlot(this)] } :
             { id: parseInt(window.charTable.getRow(this).getData().col0, 10) };
         // Firefox only starts to drag with data.
         e.originalEvent.dataTransfer.setData('text/plain', String(dragged.id));
     }).on('dragend', function() {
         dragged = null;
-    }).on('dragenter dragover', '[data-team-slot]', function(e) {
+    }).on('dragenter dragover', '[data-crew-slot]', function(e) {
         if (dragged) e.preventDefault();
-    }).on('drop', '[data-team-slot]', function(e) {
+    }).on('drop', '[data-crew-slot]', function(e) {
         if (!dragged) return;
         e.preventDefault();
         var target = getSlot(this), source = dragged;
         dragged = null;
         $rootScope.$apply(function() {
             if (source.slot !== undefined) {
-                team.slots[source.slot] = team.slots[target];
-                var support = team.supports[source.slot];
-                team.supports[source.slot] = team.supports[target];
-                team.supports[target] = support;
+                crew.slots[source.slot] = crew.slots[target];
+                var support = crew.supports[source.slot];
+                crew.supports[source.slot] = crew.supports[target];
+                crew.supports[target] = support;
             }
-            team.put(source.id, target);
+            crew.put(source.id, target);
         });
     });
-}).directive('teamResize', function($storage) {
+}).directive('crewResize', function($storage) {
     // The panel sits at the bottom right, so its handle is at the top left. On phones only the height counts.
     return function(scope, element) {
         var handle = element[0], panel = handle.parentNode, start = null;
-        var size = $storage.get('teamSize', { });
+        var size = $storage.get('crewSize', { });
 
         // On the root, the list needs the height as well. The stylesheet has the limits.
         var show = function() {
             [ 'width', 'height' ].forEach(function(side) {
-                if (size[side]) document.documentElement.style.setProperty('--team-' + side, size[side] + 'px');
-                else document.documentElement.style.removeProperty('--team-' + side);
+                if (size[side]) document.documentElement.style.setProperty('--crew-' + side, size[side] + 'px');
+                else document.documentElement.style.removeProperty('--crew-' + side);
             });
         };
         var resize = function(from, byX, byY) {
@@ -751,8 +751,8 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
             // What is left after the limits, otherwise the next drag starts with a dead zone.
             var box = panel.getBoundingClientRect();
             // The full width of a phone is not a choice.
-            size = { width: handle.offsetLeft < 0 ? box.width : $storage.get('teamSize', { }).width, height: box.height };
-            $storage.set('teamSize', size);
+            size = { width: handle.offsetLeft < 0 ? box.width : $storage.get('crewSize', { }).width, height: box.height };
+            $storage.set('crewSize', size);
             show();
         };
 
@@ -779,7 +779,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
         });
         handle.addEventListener('dblclick', function() {
             size = { };
-            $storage.set('teamSize', size);
+            $storage.set('crewSize', size);
             show();
         });
         show();
