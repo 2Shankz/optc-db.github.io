@@ -500,6 +500,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
     };
     // Into the selected slot, otherwise into the next empty one.
     team.add = function(id) {
+        if (!team.open) team.toggle();
         var slot = team.picking === null ? team.slots.indexOf(null) : team.picking;
         if (slot < 0) {
             team.problem = 'The team is full. Select the slot that you want to replace.';

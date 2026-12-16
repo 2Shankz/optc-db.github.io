@@ -503,17 +503,6 @@ CharUtils.hasMatchingUnit = function (ability, target) {
     });
 };
 
-/**
- * How many units each filter of `target` finds.
- * @returns {Map} Filter (an entry of `window.matchers`) to number of units.
- */
-CharUtils.countUnits = function (target) {
-    var ids = Object.keys(window.details).map(Number).filter(function (id) { return window.units[id] && window.units[id].name; });
-    return new Map(Object.values(window.matchers[target]).flatMap(Object.values).map(function (matcher) {
-        return [matcher, ids.filter(function (id) { return CharUtils.checkMatcher(matcher, id); }).length];
-    }));
-};
-
 /** Columns of the Rumble view, see `getRumbleStats` for their values. */
 CharUtils.rumbleColumns = [
     { title: 'Style', field: 'style' },
@@ -537,8 +526,10 @@ CharUtils.getRumbleStats = function (id) {
 /** Choices of the sort menu on phones, where the table has no header to tap. */
 CharUtils.getSortOptions = function (columns) {
     var options = [];
+    var icons = { ID: 'schedule', Name: 'sort_by_alpha', Cost: 'monetization_on', Stars: 'star', HP: 'favorite', ATK: 'sports_mma', RCV: 'healing', SPD: 'speed', DEF: 'security' };
+    var addOption = function (title, label, field, dir) { options.push({ label: label, icon: icons[title] || 'sort', field: field, dir: dir }); };
     columns.forEach(function (column, i) {
-        var add = function (label, dir) { options.push({ label: label, field: 'col' + i, dir: dir }); };
+        var add = function (label, dir) { addOption(column.title, label, 'col' + i, dir); };
         if (column.title === 'ID') {
             add('Newest first', 'desc');
             add('Oldest first', 'asc');
@@ -550,8 +541,8 @@ CharUtils.getSortOptions = function (columns) {
         }
     });
     CharUtils.rumbleColumns.slice(1).forEach(function (column) {
-        options.push({ label: 'Highest Rumble ' + column.title, field: column.field, dir: 'desc' });
-        options.push({ label: 'Lowest Rumble ' + column.title, field: column.field, dir: 'asc' });
+        addOption(column.title, 'Highest Rumble ' + column.title, column.field, 'desc');
+        addOption(column.title, 'Lowest Rumble ' + column.title, column.field, 'asc');
     });
     return options;
 };
@@ -582,6 +573,21 @@ CharUtils.groupByLetter = function (items) {
         (groups[letter] = groups[letter] || { letter: letter, items: [] }).items.push(item);
     });
     return Object.values(groups);
+};
+
+/**
+ * Groups the tags by color, in the order of the game (`window.tagOrder`).
+ * @returns {Object[]} One {category, items} per color
+ */
+CharUtils.groupByColor = function (tags) {
+    var getPlace = function (tag) { return (window.tagOrder.indexOf(tag.name) + 1) || Infinity; };
+    return [1, 2, 3, 4].map(function (category) {
+        return {
+            category: category,
+            items: tags.filter(function (tag) { return tag.category === category; })
+                .sort(function (a, b) { return getPlace(a) - getPlace(b) || 0; })
+        };
+    });
 };
 
 // Mutates the filters object in place so all scopes keep their reference.

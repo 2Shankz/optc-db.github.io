@@ -264,7 +264,7 @@
 							getAbilityColumn('Captain', iconsPerLine, function(id) { return Utils.getAbilityIcons(id, 'captain'); })
 						);
 					}
-					if ($rootScope.team.open) columns.unshift({
+					columns.unshift({
 						title: 'To Team',
 						field: 'teamAdd',
 						width: showsCards() ? 48 : 76,
@@ -384,9 +384,6 @@
 				};
 
 				if (!classic) {
-					$rootScope.$watch('team.open', function(isOpen, wasOpen) {
-						if (isOpen !== wasOpen) rebuildColumns();
-					});
 					[phone, window.matchMedia('(orientation: portrait)')].forEach(function(query) {
 						query.addEventListener('change', rebuildColumns);
 					});
@@ -531,8 +528,8 @@
 			restrict: "A",
 			link: function (scope, element) {
 				var rail = element[0];
+				var list = rail.nextElementSibling;
 				var jump = function (letter) {
-					var list = rail.nextElementSibling;
 					var group = list.querySelector('[data-group="' + letter + '"]');
 					list.scrollTop += group.getBoundingClientRect().top - list.getBoundingClientRect().top;
 				};
@@ -541,9 +538,9 @@
 				});
 				// The section is far down in the sidebar, so the opened list would be out of view.
 				if (!scope.$root.classic) $(rail).closest(".collapse, .collapsing").on("shown.bs.collapse", function (e) {
-					if (e.target !== this || !rail.offsetParent) return;
+					if (e.target !== this) return;
 					var phone = window.matchMedia("(max-width: 768px)").matches;
-					$(this).closest(".filter-container, .ability-rows")[0].scrollIntoView({ block: phone ? "start" : "nearest" });
+					$(this).closest(".filter-container")[0].scrollIntoView({ block: phone ? "start" : "nearest" });
 				});
 				rail.addEventListener("pointermove", function (e) {
 					if (!e.buttons) return;
@@ -620,6 +617,9 @@ directives.animateCollapse = function ($timeout, $document, $rootScope) {
 			templateUrl: "views/custom-filters.html",
 			scope: { target: "@", filterData: "=", filters: "=" },
 			link: function (scope, element, attrs) {
+				// Some options show only an icon. There are thousands of them, so no binding for the tooltip.
+				element.on("mouseover", ".submatcher-option", function () { this.title = this.textContent.trim(); });
+
 				// turns off all other options in a radio group
 				scope.toggleRadioGroup = function (
 					matcher,
@@ -659,43 +659,6 @@ directives.animateCollapse = function ($timeout, $document, $rootScope) {
 						$(panel).collapse(matcherObj.enabled ? "show" : "hide");
 				};
 				scope.filterIcon = Utils.getFilterIcon;
-				scope.hasGroups = Object.keys(scope.filterData[scope.target]).length > 1;
-
-				// The tiles start with the effects most characters have and leave out those nobody has.
-				// Counting takes a moment, so it waits until the tiles of this ability are opened.
-				var counted = false;
-				var countUnits = function () {
-					if (!scope.$root.tileFilters || counted) return;
-					counted = true;
-					CharUtils.countUnits(scope.target).forEach(function (count, filter) {
-						var id = ["custom", scope.target, filter.group, filter.name].join("-");
-						element.find('[data-filter-id="' + id + '"]').attr("style", count ? "--order: " + -count : "--tile: none");
-					});
-				};
-				var section = element.closest(".ability-row > *");
-				section.on("show.bs.collapse", function (e) {
-					if (e.target === this) countUnits();
-				});
-				section.on("shown.bs.collapse", function (e) {
-					if (!scope.$root.tileFilters || !$(e.target).is(".filter > *")) return;
-					// The options of a tile at the end of the list open out of view. Scroll to them,
-					// but keep the tile itself below the sticky heading.
-					var list = e.target.closest(".filter-list");
-					var box = list.getBoundingClientRect();
-					var hidden = e.target.getBoundingClientRect().bottom - box.bottom;
-					var above = e.target.previousElementSibling.getBoundingClientRect().top - box.top - 34;
-					if (hidden > 0) list.scrollBy({ top: Math.min(hidden, above), behavior: "smooth" });
-					this.parentElement.parentElement.scrollIntoView({ block: "nearest", behavior: "smooth" });
-				});
-				scope.$watch("$root.tileFilters", function (tiles) {
-					if (!tiles) return;
-					// Starts with the first ability open. Not with collapse("show"), which would scroll to it.
-					if (section.parent().is(":first-child") && !section.closest(".ability-rows").find("> * > .in").length) {
-						section.addClass("in");
-						section.prev().find(".material-icons-chevron-right").addClass("material-icons-chevron-rotated");
-					}
-					if (section.hasClass("in")) $timeout(countUnits, 0, false); // after the filters are rendered
-				});
 				// Enabled matchers in one group, for that group's header badge.
 				scope.groupFilterCount = function (group) {
 					var filterGroup = scope.filters.custom[scope.target][group];

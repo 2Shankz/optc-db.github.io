@@ -59,7 +59,7 @@ window.filterIcons = {
     "Ability Requirements": { icon: "effect-requirement" },
     "Survivability": { icon: "DRED" },
     "Slot": { icon: "ORB" },
-    "Slot Change": { icon: "AFF" },
+    "Slot Change": { icon: "effect-orb-change" },
     "Beneficial Team Effects": { icon: "effect-special-charge" },
     "Bad Team Effects": { icon: "effect-half-stats" },
     "Reduce Status Effects": { icon: "BND" },
@@ -178,3 +178,36 @@ window.textIcons = {
     "Chain Tap Timing Bonus": "effect-chain-timing", "HP Overfill": "effect-overheal",
     "Silence": "effect-special-bind", "Toxic": "effect-toxic", "VS Gauge": "filter-vs"
 };
+
+// The tags in the order of the game, by color. Only what the tags of the units show is certain, the others are by name.
+// A tag that is missing here comes last in its color.
+window.tagOrder = [
+    "Straw Hat Pirates", "Rocks Pirates", "Alvida Pirates", "A.O. Pirates", "Alabasta Kingdom", "Arlong Pirates",
+    "Bandits", "Baratie", "Barto Club", "Beautiful Pirates", "Big Mom Pirates", "Bluejam Pirates", "Bonney Pirates",
+    "Caribou Pirates", "CP0", "CP8", "CP9", "Drake Pirates", "Dressrosa Kingdom", "Drum Kingdom", "Elegia Kingdom",
+    "Evil Black Drum Kingdom", "Fallen Monk Pirates", "Firetank Pirates", "Flying Pirates", "Former / Baroque Works",
+    "Foxy Pirates", "Galley-La Company", "Germa 66", "Giant Pirate Crew", "Golden Lion Pirates", "Gran Tesoro",
+    "Hawkins Pirates", "Holy Knights", "House of Lambs", "Impostor Straw Hat Pirates", "Jaya", "Kamabakka Queendom",
+    "Kami's Army", "Kid Pirates", "Krieg Pirates", "Kuja Pirates", "Kurozumi Clan", "New Fish-Man Pirates",
+    "New Giant Pirate Crew", "Ohara", "On-Air Pirates", "Red-Haired Pirates", "Former / Roger Pirates",
+    "Buggy Pirates", "Buggy's Delivery", "Kozuki Clan", "Akazaya Nine", "Mokomo Dukedom", "Rolling Pirates",
+    "Rumbar Pirates", "Ryugu Kingdom", "Spade Pirates", "Sun Pirates", "SWORD", "Former / Navy",
+    "Animal Kingdom Pirates", "Blackbeard Pirates", "Donquixote Pirates", "Former / Whitebeard Pirates",
+    "Neo Marines", "Revolutionary Army", "Impel Down", "Thriller Bark Pirates", "Tontatta Kingdom", "Happosui Army",
+    "Usopp Pirates", "Windmill Village", "World Economic Journal", "World Government", "Heart Pirates",
+    "World Pirates",
+
+    "Ancient Giant", "Celestial Dragon", "Five Elders", "Four Emperors", "Homies", "Lead Performer", "Mink",
+    "Navy Admiral", "Navy Fleet Admiral", "Navy Vice Admiral", "Seraphim", "Shandian Warrior", "Supernova",
+    "Sweet 3 General", "Vegapunk", "Scientist", "Worst Generation", "Former / Seven Warlords of the Sea",
+    "Cross Guild", "Longarm Tribe", "Tobi Roppo", "Fish-Man", "Former / Royalty", "Giant", "Child", "Domi Reversi",
+    "Tontatta", "Merfolk",
+
+    "Ancient Zoan-type / Devil Fruit User", "Logia-type / Devil Fruit User", "Mythical Zoan-type / Devil Fruit User",
+    "Paramythia-type / Devil Fruit User", "Zoan-type / Devil Fruit User",
+
+    "Alabasta Arc", "Amazon Lily Arc", "Davy Back Fight Arc", "Dressrosa Arc", "East Blue Arc", "Egghead Arc",
+    "Elbaph Arc", "Enies Lobby Arc", "Fish-Man Island Arc", "Great Prison Impel Down Arc", "Land of Wano Arc",
+    "Marineford Paramount War Arc", "Punk Hazard Arc", "Reverie Arc", "Sabaody Archipelago Arc", "Skypiea Arc",
+    "Thriller Bark Arc", "Water Seven Arc", "Whole Cake Island Arc", "Zou Arc"
+];

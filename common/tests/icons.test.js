@@ -1,4 +1,4 @@
-import { existsSync } from "fs"
+import { existsSync, readFileSync } from "fs"
 import { resolve } from "path"
 import { DButils } from "./DBLoader"
 import "../../characters/js/utils"
@@ -34,6 +34,16 @@ describe('Game icons', () => {
         expect(unknown).toEqual([])
     })
 
+    it('only maps existing filter options to existing icon files', () => {
+        const css = readFileSync(resolve(__dirname, "../../characters/css/new-design.css"), "utf8")
+        const rules = [...css.matchAll(/\.option-(\S+) \{ --icon: url\("\.\.\/\.\.\/(.+?)"\)/g)]
+        const options = new Set(Object.values(window.matchers).flatMap(groups => Object.values(groups)).flatMap(group => Object.values(group))
+            .flatMap(filter => filter.submatchers || []).map(submatcher => (submatcher.description || "").replace(/ /g, "-")))
+
+        expect(rules.length).toBeGreaterThan(50)
+        expect(rules.filter(([, name, file]) => !options.has(name) || !existsSync(resolve(__dirname, "../..", file))).map(rule => rule[1])).toEqual([])
+    })
+
     it('has an icon for every group of ability filters', () => {
         const groups = new Set(Object.values(window.matchers).flatMap(target => Object.keys(target)))
         groups.delete("Uncategorized")
@@ -42,13 +52,12 @@ describe('Game icons', () => {
     })
 })
 
-describe('Filter tiles', () => {
-    it('counts the units of a filter without changing their details', () => {
+describe('Filter matchers', () => {
+    it('leave the details of the units as they are', () => {
         const before = JSON.stringify(window.details)
-        const counts = window.CharUtils.countUnits("potential")
+        const rush = window.matchers.potential.Uncategorized.Rush
 
-        expect(counts.get(window.matchers.potential.Uncategorized.Rush)).toBeGreaterThan(0)
-        expect(counts.size).toBe(Object.values(window.matchers.potential).flatMap(Object.values).length)
+        expect(Object.keys(window.details).filter(id => window.CharUtils.checkMatcher(rush, id))).not.toEqual([])
         expect(JSON.stringify(window.details) === before).toBe(true) // toBe(before) would print all of it
     })
 })

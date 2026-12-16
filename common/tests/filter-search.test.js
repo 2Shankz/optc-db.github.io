@@ -5,6 +5,7 @@ import "../data/availableTags"
 import "../data/filterOptions"
 import "../data/matchers"
 import "../data/rumble"
+import "../data/tags"
 
 window.Utils = globalThis.Utils = DButils
 window.Fuse = require("../libs/js/fuse.min.js")
@@ -177,6 +178,7 @@ describe("CharUtils.getSortOptions", () => {
             "Highest Rumble DEF | def | desc",
             "Lowest Rumble DEF | def | asc",
         ])
+        expect(window.CharUtils.getSortOptions(columns).filter(o => !o.icon)).toEqual([])
     })
 })
 
@@ -185,6 +187,24 @@ describe("CharUtils.groupByLetter", () => {
         const groups = window.CharUtils.groupByLetter([{ name: "CP9" }, { name: "bandits" }, { name: "Child" }, { name: "Baratie" }])
         expect(groups.map(group => group.letter + ": " + group.items.map(item => item.name).join())).toEqual(["B: bandits,Baratie", "C: Child,CP9"])
         expect(window.CharUtils.groupByLetter(window.availableTags).flatMap(group => group.items)).toHaveLength(window.availableTags.length)
+    })
+})
+
+describe("CharUtils.groupByColor", () => {
+    const groups = window.CharUtils.groupByColor(window.availableTags)
+    const names = groups.flatMap(group => group.items).map(tag => tag.name)
+
+    it("keeps every tag and starts like the game", () => {
+        expect(groups.map(group => group.category)).toEqual([1, 2, 3, 4])
+        expect([...names].sort()).toEqual(window.availableTags.map(tag => tag.name).sort())
+        expect(names.slice(0, 3)).toEqual(["Straw Hat Pirates", "Rocks Pirates", "Alvida Pirates"])
+        expect(window.tagOrder.filter(name => !names.includes(name))).toEqual([])
+    })
+
+    it("has the tags in the same order as every unit", () => {
+        const lists = Object.values(window.tags).flatMap(tags => Array.isArray(tags?.[0]) ? tags : [tags || []])
+        const isSorted = tags => tags.every((tag, i) => !i || names.indexOf(tags[i - 1]) <= names.indexOf(tag))
+        expect(lists.filter(tags => !isSorted(tags))).toEqual([])
     })
 })
 

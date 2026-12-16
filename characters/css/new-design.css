@@ -101,7 +101,7 @@
         border-top: 1px solid var(--border-color);
     }
 
-    #queryContainer > button, #queryContainer > a, #queryContainer > select {
+    #queryContainer > button, #queryContainer > a {
         grid-area: 3 / span 2;
         min-height: 44px;
         margin: 0;
@@ -117,20 +117,53 @@
         background: var(--filter-option-active-bg);
     }
 
-    #queryContainer > #sortSelect {
-        grid-column: span 5;
-        /* Safari ignores the height of a native select. */
-        -webkit-appearance: none;
-        appearance: none;
-        height: 44px;
-        padding: 0 28px 0 12px;
-        text-overflow: ellipsis;
+    #queryContainer > #sortButton {
+        grid-area: 3 / span 2;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
         border: 1px solid var(--border-color);
         border-radius: 4px;
         color: var(--text-primary);
-        background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 16px) / 5px 5px no-repeat,
-            linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - 11px) / 5px 5px no-repeat,
-            var(--bg-secondary);
+        background: var(--bg-secondary);
+    }
+
+    #sortButton > .material-icons:nth-child(2) {
+        font-size: 16px;
+    }
+
+    #sortButton:focus-within {
+        outline: 2px solid var(--accent);
+    }
+
+    #sortSelect {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+    }
+
+    #queryContainer > #teamToggle.tool {
+        grid-area: 3 / 8 / auto / span 3;
+        display: flex;
+        flex-direction: row;
+        height: 44px;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+    }
+
+    @media (max-width: 359px) {
+        #teamToggle > .material-icons {
+            display: none;
+        }
+    }
+
+    #queryContainer > #toolsToggle {
+        grid-column: 11 / span 2;
     }
 
     /* Safari zooms into fields with a font below 16px. */
@@ -364,7 +397,6 @@
     min-height: 0;
     padding: 0;
     border: none;
-    background: none;
     color: var(--accent-blue);
     font-size: 11px;
     font-weight: bold;
@@ -395,6 +427,56 @@
     color: var(--text-secondary);
     font-weight: bold;
     text-align: center;
+}
+
+.tag-browser:not(.by-color) .tag-letters > button {
+    background: none;
+}
+
+/* By color, in two columns as in the game. */
+.by-color .tag-letters {
+    gap: 4px;
+}
+
+.by-color .tag-letters > button {
+    margin-right: 6px;
+    border-radius: 6px;
+}
+
+.by-color .tag-letters > button:hover {
+    transform: none;
+    filter: brightness(1.2);
+}
+
+.by-color .tag-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.by-color .tags > span {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.tag-order {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+}
+
+.tag-order > button {
+    flex: 1;
+    min-height: 32px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+.tag-order > button[aria-pressed="true"] {
+    background: var(--filter-option-active-bg);
+    color: var(--filter-option-active-text);
 }
 
 #leftContainer .tag-list .tags {
@@ -743,5 +825,139 @@
         gap: 6px 12px;
         padding-block: 8px;
         min-height: 44px;
+    }
+}
+
+/* The options of a filter. */
+#leftContainer {
+    .ability-row .filter .submatchers {
+        gap: 4px;
+        padding: 8px;
+        border-radius: 9px;
+    }
+
+    .ability-row .submatcher {
+        flex: none;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .ability-row .submatcher:has(> .submatcher-separator, label) {
+        flex: 1 0 100%;
+    }
+
+    .submatcher > .submatcher-separator {
+        min-height: 0;
+        font-size: 11px;
+        text-align: left;
+    }
+
+    .submatcher input {
+        padding: 4px 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+    }
+
+    .submatcher > .submatcher-option {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: auto;
+        min-width: 38px;
+        min-height: 32px;
+        font-size: 12px;
+    }
+
+    .submatcher:is(.option-STR, .option-DEX, .option-QCK, .option-PSY, .option-INT, .option-Fighter, .option-Shooter, .option-Slasher, .option-Striker, .option-Free-Spirit, .option-Cerebral, .option-Powerhouse, .option-Driven, .option-RCV, .option-TND, .option-SEMLA, .option-BOMB, .option-SUPERBOMB, .option-RAINBOW, .option-WANO, .option-G, .option-EMPTY, .option-BLOCK, .option-SUPERBLOCK, .option-ATK, .option-Base-ATK, .option-Status-ATK, .option-Orb, .option-Color-Affinity, .option-Chain-Lock, .option-Chain-Addition, .option-Chain-Multiplication, .option-Chain-Tap-Timing, .option-Crew-Damage-Reduction-to-ATK, .option-STND-Expansion, .option-Percent-Damage-Reduction, .option-Threshold-Damage-Reduction, .option-Damage-Nullification, .option-Resilience, .option-Increased-Defense, .option-Barrier, .option-Enrage, .option-Increase-Damage-Taken, .option-Defense-Reduction, .option-Delay, .option-Poison, .option-Toxic, .option-Paralysis, .option-Burn, .option-Negative, .option-Bind, .option-Special-Bind, .option-Despair, .option-EOT-Damage, .option-End-of-Turn-Damage, .option-EOT-Healing, .option-End-of-Turn-Heal, .option-End-of-Turn-Healing) > .submatcher-option::before {
+        content: "";
+        flex: none;
+        width: 22px;
+        height: 22px;
+        background: var(--icon) center / contain no-repeat;
+    }
+
+    /* Types, classes and orbs need no name. It stays for screen readers and as a tooltip (addCustomFilters). */
+    .submatcher:is(.option-STR, .option-DEX, .option-QCK, .option-PSY, .option-INT, .option-Fighter, .option-Shooter, .option-Slasher, .option-Striker, .option-Free-Spirit, .option-Cerebral, .option-Powerhouse, .option-Driven, .option-RCV, .option-TND, .option-SEMLA, .option-BOMB, .option-SUPERBOMB, .option-RAINBOW, .option-WANO, .option-G, .option-EMPTY, .option-BLOCK, .option-SUPERBLOCK) > .submatcher-option {
+        gap: 0;
+        min-width: 35px; /* all eight classes fit in a line */
+        padding-inline: 5px;
+        font-size: 0;
+    }
+
+    .option-STR { --icon: url("../../api/images/common/icons/type-STR.png"); }
+    .option-DEX { --icon: url("../../api/images/common/icons/type-DEX.png"); }
+    .option-QCK { --icon: url("../../api/images/common/icons/type-QCK.png"); }
+    .option-PSY { --icon: url("../../api/images/common/icons/type-PSY.png"); }
+    .option-INT { --icon: url("../../api/images/common/icons/type-INT.png"); }
+    .option-Fighter { --icon: url("../../api/images/common/icons/class-Fighter.png"); }
+    .option-Shooter { --icon: url("../../api/images/common/icons/class-Shooter.png"); }
+    .option-Slasher { --icon: url("../../api/images/common/icons/class-Slasher.png"); }
+    .option-Striker { --icon: url("../../api/images/common/icons/class-Striker.png"); }
+    .option-Free-Spirit { --icon: url("../../api/images/common/icons/class-Free_Spirit.png"); }
+    .option-Cerebral { --icon: url("../../api/images/common/icons/class-Cerebral.png"); }
+    .option-Powerhouse { --icon: url("../../api/images/common/icons/class-Powerhouse.png"); }
+    .option-Driven { --icon: url("../../api/images/common/icons/class-Driven.png"); }
+    .option-RCV { --icon: url("../../api/images/common/icons/orb-RCV.png"); }
+    .option-TND { --icon: url("../../api/images/common/icons/orb-TND.png"); }
+    .option-SEMLA { --icon: url("../../api/images/common/icons/orb-SEMLA.png"); }
+    .option-BOMB { --icon: url("../../api/images/common/icons/orb-BOMB.png"); }
+    .option-SUPERBOMB { --icon: url("../../api/images/common/icons/orb-SUPERBOMB.png"); }
+    .option-RAINBOW { --icon: url("../../api/images/common/icons/orb-RAINBOW.png"); }
+    .option-WANO { --icon: url("../../api/images/common/icons/orb-WANO.png"); }
+    .option-G { --icon: url("../../api/images/common/icons/orb-G.png"); }
+    .option-EMPTY { --icon: url("../../api/images/common/icons/orb-EMPTY.png"); }
+    .option-BLOCK { --icon: url("../../api/images/common/icons/orb-BLOCK.png"); }
+    .option-SUPERBLOCK { --icon: url("../../api/images/common/icons/orb-SUPERBLOCK.png"); }
+
+    /* Effects keep their name, as some of them share an icon. */
+    .option-ATK { --icon: url("../../api/images/common/icons/ATK.png"); }
+    .option-Base-ATK { --icon: url("../../api/images/common/icons/ATK.png"); }
+    .option-Status-ATK { --icon: url("../../api/images/common/icons/STS.png"); }
+    .option-Orb { --icon: url("../../api/images/common/icons/ORB.png"); }
+    .option-Color-Affinity { --icon: url("../../api/images/common/icons/AFF.png"); }
+    .option-Chain-Lock { --icon: url("../../api/images/common/icons/effect-chain-limit.png"); }
+    .option-Chain-Addition { --icon: url("../../api/images/common/icons/effect-chain-add.png"); }
+    .option-Chain-Multiplication { --icon: url("../../api/images/common/icons/effect-chain-mult.png"); }
+    .option-Chain-Tap-Timing { --icon: url("../../api/images/common/icons/effect-chain-timing.png"); }
+    .option-Crew-Damage-Reduction-to-ATK { --icon: url("../../api/images/common/icons/effect-damage-to-atk.png"); }
+    .option-STND-Expansion { --icon: url("../../api/images/common/icons/STND.png"); }
+    .option-Percent-Damage-Reduction { --icon: url("../../api/images/common/icons/DRED.png"); }
+    .option-Threshold-Damage-Reduction { --icon: url("../../api/images/common/icons/TDRED.png"); }
+    .option-Damage-Nullification { --icon: url("../../api/images/common/icons/effect-damage-nullification.png"); }
+    .option-Resilience { --icon: url("../../api/images/common/icons/RES.png"); }
+    .option-Increased-Defense { --icon: url("../../api/images/common/icons/DEF.png"); }
+    .option-Barrier { --icon: url("../../api/images/common/icons/effect-barrier.png"); }
+    .option-Enrage { --icon: url("../../api/images/common/icons/ENR.png"); }
+    .option-Increase-Damage-Taken { --icon: url("../../api/images/common/icons/IDT.png"); }
+    .option-Defense-Reduction { --icon: url("../../api/images/common/icons/effect-def-down.png"); }
+    .option-Delay { --icon: url("../../api/images/common/icons/effect-delay.png"); }
+    .option-Poison { --icon: url("../../api/images/common/icons/effect-poison.png"); }
+    .option-Toxic { --icon: url("../../api/images/common/icons/effect-toxic.png"); }
+    .option-Paralysis { --icon: url("../../api/images/common/icons/effect-paralysis.png"); }
+    .option-Burn { --icon: url("../../api/images/common/icons/effect-burn.png"); }
+    .option-Negative { --icon: url("../../api/images/common/icons/NEG.png"); }
+    .option-Bind { --icon: url("../../api/images/common/icons/BND.png"); }
+    .option-Special-Bind { --icon: url("../../api/images/common/icons/effect-special-bind.png"); }
+    .option-Despair { --icon: url("../../api/images/common/icons/DSP.png"); }
+    .option-EOT-Damage { --icon: url("../../api/images/common/icons/DOT.png"); }
+    .option-End-of-Turn-Damage { --icon: url("../../api/images/common/icons/DOT.png"); }
+    .option-EOT-Healing { --icon: url("../../api/images/common/icons/HOT.png"); }
+    .option-End-of-Turn-Heal { --icon: url("../../api/images/common/icons/HOT.png"); }
+    .option-End-of-Turn-Healing { --icon: url("../../api/images/common/icons/HOT.png"); }
+}
+
+@media (pointer: coarse) {
+    #leftContainer .submatcher > .submatcher-option {
+        min-height: 36px;
+    }
+}
+
+/* Stats, not orbs or buffs. */
+#rumble-filters .submatcher:is(.option-ATK, .option-RCV) > .submatcher-option {
+    font-size: 12px !important;
+
+    &::before {
+        display: none;
     }
 }

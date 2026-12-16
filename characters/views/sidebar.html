@@ -17,10 +17,6 @@
 <div style="display: flex;">
     <div id="clear-button" class="filter-header" style="flex: 1;" ng-click="clearFilters()">Clear All</div>
     <div id="toggle-button" class="filter-header" style="flex: 1;" ng-click="toggleFilters()">Toggle All</div>
-    <div id="filter-view" role="group" aria-label="Filter design" ng-if="::!$root.classic">
-        <button type="button" title="Filters as a list" aria-pressed="{{!$root.tileFilters}}" ng-click="showTiles(false)"><i class="material-icons">view_list</i></button>
-        <button type="button" title="Filters as icon tiles" aria-pressed="{{!!$root.tileFilters}}" ng-click="showTiles(true)"><i class="material-icons">apps</i></button>
-    </div>
 </div>
 
 <!-- Event Boosters -->
@@ -135,13 +131,19 @@
             Match all selected tags
         </label>
 
-        <div class="tag-browser">
+        <div class="tag-order" role="group" aria-label="Order of the tags" ng-if="::!$root.classic">
+            <button type="button" aria-pressed="{{!tagsByColor}}" ng-click="sortTags(false)">A to Z</button>
+            <button type="button" aria-pressed="{{!!tagsByColor}}" ng-click="sortTags(true)">By color</button>
+        </div>
+
+        <div class="tag-browser" ng-class="{ 'by-color': tagsByColor }">
             <div class="tag-letters" letter-index>
-                <button type="button" ng-repeat="group in ::tagGroups" data-letter="{{::group.letter}}" aria-label="Tags with {{::group.letter}}">{{::group.letter}}</button>
+                <button type="button" ng-repeat="group in tagGroups" data-letter="{{::group.letter || group.category}}" ng-class="::group.category && 'tag-category-' + group.category"
+                    aria-label="{{::group.letter ? 'Tags with ' + group.letter : 'Tags of color ' + group.category}}">{{::group.letter}}</button>
             </div>
             <div class="tag-list" style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
-                <div ng-repeat="group in ::tagGroups" class="tag-group" data-group="{{::group.letter}}">
-                    <span class="tag-letter" aria-hidden="true">{{::group.letter}}</span>
+                <div ng-repeat="group in tagGroups" class="tag-group" data-group="{{::group.letter || group.category}}">
+                    <span class="tag-letter" aria-hidden="true" ng-if="::group.letter">{{::group.letter}}</span>
                     <span ng-repeat="tags in ::group.items" class="filter width-12 tags exc" data-filter-id="{{'tag-' + tags.name}}" ng-click="onTagsClick($event,tags)"
                         ng-class="{ active: filters.tags.indexOf(tags) > -1 }"><span ng-class="::$root.classic ? '' : 'tag-category-' + tags.category">{{::tags.name}}</span></span>
                 </div>

@@ -1,7 +1,7 @@
 <input type="checkbox" id="burgerMenuState" ng-model="$root.filtersOpen" />
 
 <!-- On phones a sheet that slides up from behind the toolbar. -->
-<div id="leftContainer" ng-class="{ open: $root.filtersOpen, 'more-open': $root.moreFilters, 'tile-filters': $root.tileFilters }">
+<div id="leftContainer" ng-class="{ open: $root.filtersOpen, 'more-open': $root.moreFilters }">
     <button type="button" class="sheet-handle phone-only" sheet-handle ng-click="$root.filtersOpen = false"
         aria-label="Close filters"></button>
     <ng-include src="'views/sidebar.html'" ng-controller="SidebarCtrl"></ng-include>
@@ -20,8 +20,12 @@
         <span class="filter-section-badge" ng-if="activeFilters.length">{{activeFilters.length}}</span>
     </button>
 
-    <select id="sortSelect" class="phone-only" aria-label="Sort by" ng-model="sort.by"
-        ng-options="option as option.label for option in sortOptions" ng-change="sortTable()"></select>
+    <!-- The symbols of the chosen order, the native menu lies over them. -->
+    <div id="sortButton" class="phone-only">
+        <i class="material-icons" aria-hidden="true">{{sort.by.icon}}</i><i class="material-icons" aria-hidden="true">{{sort.by.dir === 'asc' ? 'arrow_upward' : 'arrow_downward'}}</i>
+        <select id="sortSelect" aria-label="Sort by" ng-model="sort.by"
+            ng-options="option as option.label for option in sortOptions" ng-change="sortTable()"></select>
+    </div>
 
     <button type="button" id="toolsToggle" class="phone-only" ng-click="toolsOpen = !toolsOpen" title="More tools"
         aria-expanded="{{!!toolsOpen}}">
@@ -61,9 +65,10 @@
 
     <a class="btn btn-icon tool" title="Discord" target="_blank" href="https://discord.gg/xhKT87vKX7" style="background-image: url('https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d80db9971f10a9757c99_Symbol.svg'); background-repeat: no-repeat; background-position: center; background-size: 70%;"><span class="phone-only">Discord</span></a>
 
-    <button type="button" class="tool" ng-if="::!$root.classic" ng-class="{ active: $root.team.open }" ng-click="$root.team.toggle()"
+    <button type="button" id="teamToggle" class="tool" ng-if="::!$root.classic" ng-class="{ active: $root.team.open }" ng-click="$root.team.toggle()"
         aria-expanded="{{$root.team.open}}" title="Team check (experimental)">
         <i class="material-icons">groups</i><span>Team</span>
+        <span class="filter-section-badge" ng-if="$root.team.size" title="Characters in the team">{{$root.team.size}}</span>
     </button>
 
     <button type="button" id="designToggle" class="tool" ng-click="toggleDesign()"
