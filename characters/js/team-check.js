@@ -103,11 +103,16 @@ var parseFollowing = function(text) {
     return groups;
 };
 
-// "any 2 of the following: Nami, Usopp or Sanji. 1 of the following is required: Sanji" has to meet both lists.
+// "any 2 of the following: Nami, Usopp or Sanji. 1 of the following is required: Sanji" has to meet both lists,
+// "any 2 of the following: Nami, Usopp or Sanji or any 3 of the following: ..." only one of them.
 var parseLists = function(text) {
-    var lists = (text.match(/(?:\d(?: or \d)?|all) of the following.*?(?=(?:any )?\d(?: or \d)? of the following|$)/gi) || [ ])
-        .map(function(list) { return parseFollowing(list.replace(/[\s.;,]*(and )?(\wour crew must consist of )?$/i, '')); });
-    return { groups: lists[0] || [ ], required: flatten(lists.slice(1)), other: '' };
+    var result = { groups: [ ], required: [ ], other: '' }, isRequired = false;
+    (text.match(/(?:\d(?: or \d)?|all) of the following.*?(?=(?:any )?\d(?: or \d)? of the following|$)/gi) || [ ]).forEach(function(list) {
+        var groups = parseFollowing(list.replace(/[\s.;,]*((and|or) )?(\wour crew must consist of )?$/i, ''));
+        result[isRequired ? 'required' : 'groups'] = result[isRequired ? 'required' : 'groups'].concat(groups);
+        isRequired = !/ or $/i.test(list);
+    });
+    return result;
 };
 
 // "This character must be captain and HP must be below 50% or your crew must consist of any 4 of the following, ..."
@@ -211,6 +216,69 @@ var parseEffects = function(text) {
     return result;
 };
 
+var BOOSTS = 'Boost Damage and Stats';
+
+// What lets a second boost of the same kind count.
+var STACKABLE = {
+    'ATK Boost': 'Stackable: ATK Boost',
+    'Orb Effect: Boost': 'Stackable: Orb Boost',
+    'Color Affinity Boost': 'Stackable: Color Affinity'
+};
+
+// The strongest boost that the filter finds in a text, 0 for what the filter does not read.
+var getStrength = function(text, matcher) {
+    var getNumber = function(match, description) {
+        var number = (matcher.submatchers || [ ]).find(function(submatcher) { return submatcher.description === description; });
+        return Math.max.apply(null, (number ? number.groups : [ ]).map(function(group) { return parseFloat(match[group]) || 0; }).concat(0));
+    };
+    return Array.from(text.matchAll(new RegExp(matcher.regex, 'gi'))).map(function(match) {
+        return { value: getNumber(match, 'Multiplier:'), turns: getNumber(match, 'Turns:'), override: /allowing override/i.test(match[0]) };
+    }).sort(function(a, b) { return b.value - a.value || b.turns - a.turns; })[0];
+};
+
+// The special without the sentences whose condition the team does not meet.
+var getActiveSpecial = function(team, slot, supports) {
+    var special = (window.details[team[slot]] || { }).special;
+    return parseAbility('Special', special, false).filter(function(condition) {
+        // "If ..., boosts ATK by 2x, by 1.5x otherwise" does something in any case.
+        return /^If/.test(condition.text) && !/\botherwise\b/i.test(condition.text) &&
+            TeamCheck.evaluate(condition, team, slot, supports).status === 'missing';
+    }).reduce(function(text, condition) { return text.replace(condition.text, ''); }, getTexts(special).join('\n'));
+};
+
+/**
+ * Boosts that the specials of a team bring. Only one of each kind is active at a time: the first one stays.
+ * @param {Array.<?number>} team IDs in the order of `TeamCheck.SLOTS`
+ * @param {Array.<?number>} [supports] IDs of the supports in the same order
+ * @returns {Object[]} {name, icon, label, members, stackable, unused} per kind, those with the most unused boosts first. `label` is
+ *      empty if the icon alone is clear. `members` have `id`, `isSupport`, `value`, `turns` and `override` if they replace the first one.
+ */
+TeamCheck.getBoosts = function(team, supports) {
+    var sources = flatten(team.map(function(id, slot) {
+        var support = id && supports && supports[slot];
+        // Supports only bring their support ability, not their special.
+        return (id ? [ { id: id, isSupport: false, text: getActiveSpecial(team, slot, supports) } ] : [ ])
+            .concat(support ? { id: support, isSupport: true, text: getActiveSupport(support, id) } : [ ]);
+    }));
+    var icons = { };
+    return Object.keys(window.matchers.special[BOOSTS]).filter(function(name) {
+        // "Status ATK Boost" has all of its kinds. A territory belongs to the field.
+        return !/^(Status ATK Boost: |Territory$)/.test(name);
+    }).map(function(name) {
+        var icon = Utils.getFilterIcon(BOOSTS, name), isClear = icon && !icons[icon];
+        icons[icon] = true;
+        var matcher = window.matchers.special[BOOSTS][name];
+        var members = sources.filter(function(source) { return matcher.regex.test(source.text); }).map(function(source) {
+            return Object.assign({ id: source.id, isSupport: source.isSupport }, getStrength(source.text, matcher));
+        });
+        var stackable = !!STACKABLE[name] && sources.some(function(source) {
+            return window.matchers.special['Modify Buff'][STACKABLE[name]].regex.test(source.text);
+        });
+        return { name: name, icon: icon, label: isClear ? '' : name, members: members, stackable: stackable,
+            unused: Math.max(members.length - (stackable ? 2 : 1), 0) };
+    }).filter(function(boost) { return boost.members.length; }).sort(function(a, b) { return b.unused - a.unused; });
+};
+
 var specials = { };
 
 var getSpecialEffects = function(id) {
@@ -223,13 +291,13 @@ var getSupportText = function(id) {
 };
 
 // Without what an enemy has to trigger, and without "uses an ATK Up special" if the special of the supported unit has none.
-var getSupportEffects = function(id, supported) {
-    return parseEffects(getSupportText(id).split(/\.\s|<b>/).filter(function(sentence) {
+var getActiveSupport = function(id, supported) {
+    return getSupportText(id).split(/\.\s|<b>/).filter(function(sentence) {
         if (/when an enemy/i.test(sentence)) return false;
         var trigger = sentence.match(/uses (?:an?|any) ([^.]*?) special/i);
         var buffs = trigger ? getBuffs(trigger[1]) : [ undefined ];
         return buffs.includes(undefined) || buffs.some(function(name) { return getSpecialEffects(supported).boosts[name]; });
-    }).join('\n'));
+    }).join('\n');
 };
 
 /**
@@ -261,17 +329,34 @@ TeamCheck.canSupport = function(id, supported) {
     return [ supported, supported + '-1', supported + '-2' ].some(function(key) { return Utils.canSupportUnit(key, id); });
 };
 
+// "Sanji as a member or supporting this character" and "5+ [Navy] characters and a [STR] or [QCK] character is supporting this character"
+var parseSupport = function(text) {
+    var only = text.match(/^(?:(.+) and )?(?:an? )?((?:(?! and |:).)+) characters? is supporting this character$/i);
+    var crew = only ? only[1] || '' : text;
+    var too = crew.match(/^(.+?) (?:as a member )?or supporting this character$/i);
+    return {
+        crew: too ? '' : crew,
+        groups: [
+            too && Object.assign(parseGroup(1, too[1]), { support: 'too' }),
+            only && Object.assign(parseGroup(1, only[2]), { support: 'only' })
+        ].filter(Boolean)
+    };
+};
+
 // "If your crew has 4+ [Giant] characters, boosts ...", "If your Captain is a Slasher character, adds ..." and
-// "If there is a [STR], [DEX] and [QCK] character in your crew, boosts ..."
+// "If there is a [STR], [DEX] and [QCK] character in your crew, boosts ..." and "If a [DEX] character is supporting this character, ..."
 var parseAbility = function(section, value, captainOnly) {
     // Case-sensitive: an effect starts in lower case after the comma, a class in upper case.
-    var pattern = /\b[Ii]f (your crew has|your [Cc]aptain is an?|there(?: is|'s) an?(?=[^.;]* characters? (?:in|on) your crew)) ((?:D\. |.)+?)(?: when the special is activated)?(?=, (?!or |and )[a-z]|[.;](?:\s|$)|$)/g;
+    var pattern = /\b[Ii]f (your crew has|your [Cc]aptain is an?|there(?: is|'s) an?(?=[^.;]* characters? (?:in|on) your crew)|an?(?=[^.;:]* characters? is supporting this character)) ((?:D\. |.)+?)(?: when the special is activated)?(?=, (?!or |and )[a-z]|[.;](?:\s|$)|$)/g;
     return flatten(getTexts(value).map(function(text) {
         return Array.from(text.matchAll(pattern)).map(function(match) {
             var ownCaptain = /captain/i.test(match[1]);
             var parts = match[2].match(/^(.+?) characters? (?:in|on) your crew(?: and )?(.*)$/);
+            var support = parseSupport(match[2]);
             var condition = /^there/i.test(match[1]) ? { groups: [ parseEach(parts[1]) ], other: parts[2], needsOther: true } :
-                parseCounts(ownCaptain ? '1 ' + match[2] : match[2]);
+                !support.crew ? { groups: support.groups.splice(0, 1), other: '', needsOther: true } :
+                parseCounts(ownCaptain ? '1 ' + support.crew : support.crew);
+            condition.required = support.groups;
             // Without a number it is about buffs, e.g. "has ATK UP".
             if (!condition.groups.length) condition.other = 'your crew has ' + condition.other;
             condition.section = section;
@@ -290,7 +375,8 @@ var parseAbility = function(section, value, captainOnly) {
  * Conditions about the team in the texts of a unit.
  * @param {number} id 1-based unit ID number
  * @returns {Object[]} `groups` are alternatives, each asks for `count` units of any of its `kinds`, or with `each` for one of
- * every kind. `unknown` are names that are not in the data. All groups in `required` are needed in addition. `other` is what
+ * every kind. `support` is "only" if the support has to be one of them and "too" if it also counts. `unknown` are names that are
+ * not in the data. All groups in `required` are needed in addition. `other` is what
  * else the text asks for and the team does not tell, `needsOther` is false if it is an alternative.
  */
 TeamCheck.getConditions = function(id) {
@@ -303,7 +389,7 @@ TeamCheck.getConditions = function(id) {
     // Dual units repeat conditions in the texts of both characters.
     var seen = { };
     return conditions.filter(function(condition) {
-        var key = JSON.stringify([ condition.section, condition.groups, condition.other ]);
+        var key = JSON.stringify([ condition.section, condition.groups, condition.required, condition.other ]);
         return seen[key] ? false : seen[key] = true;
     });
 };
@@ -348,7 +434,8 @@ TeamCheck.evaluate = function(condition, team, slot, supports) {
     supports = supports || [ ];
     var members = (condition.ownCaptain ? team.slice(0, 1) : team).filter(Boolean);
     var countGroup = function(group) {
-        return Object.assign({ }, group, count(group, members));
+        var support = [ supports[slot] ].filter(Boolean);
+        return Object.assign({ }, group, count(group, !group.support ? members : group.support === 'only' ? support : members.concat(support)));
     };
     var groups = condition.groups.map(countGroup), required = (condition.required || [ ]).map(countGroup);
     var isComplete = function(group) { return group.have >= group.count; };
@@ -359,7 +446,7 @@ TeamCheck.evaluate = function(condition, team, slot, supports) {
         // A special cannot use the buff that it brings itself.
         if (!id || condition.section === 'Special' && i === slot) return [ ];
         return [ { id: id, effects: getSpecialEffects(id) } ]
-            .concat(supports[i] ? { id: supports[i], effects: getSupportEffects(supports[i], id) } : [ ]);
+            .concat(supports[i] ? { id: supports[i], effects: parseEffects(getActiveSupport(supports[i], id)) } : [ ]);
     }));
     var buffs = parsed ? parsed.options.map(function(option) {
         var buff = Object.assign({ }, option, getBestBuff(sources, option.name));
@@ -417,7 +504,7 @@ TeamCheck.check = function(team, supports) {
             if (condition.section === 'Captain' && slot > 1) return;
             var result = TeamCheck.evaluate(condition, team, slot, supports);
             var key = JSON.stringify([ result.status, !!condition.ownCaptain, condition.other, result.activation, result.buffs, result.groups.concat(result.required)
-                .map(function(group) { return [ group.count, group.have, group.kinds, group.unknown ]; }) ]);
+                .map(function(group) { return [ group.count, group.have, group.kinds, group.unknown, group.support ]; }) ]);
             var row = rows[key] = rows[key] || Object.assign({ }, condition, result, {
                 sections: [ ],
                 wrongSlot: condition.captainOnly && slot > 1
@@ -451,6 +538,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
     };
 
     team.supports = $storage.get('teamSupports', [ ]);
+    team.getName = function(id) { return window.units[id].name; };
 
     var update = function() {
         // The friend captain comes without a support.
@@ -462,6 +550,9 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
             member.name = Utils.splitUnitName(window.units[member.id].name)[0];
             member.conditions.forEach(function(condition) {
                 condition.support = condition.activation && team.supports[member.slot];
+                condition.tip = [ team.statuses[condition.status].label + '.' ].concat(condition.sections.map(function(section) {
+                    return section.name + ': ' + section.text;
+                })).join('\n\n');
                 if (condition.wrongSlot) {
                     condition.note = 'Only works as captain.';
                     return;
@@ -485,6 +576,18 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
         }).filter(function(member) { return member.conditions.length; });
         team.problem = '';
         team.size = team.slots.filter(Boolean).length;
+        team.boosts = TeamCheck.getBoosts(team.slots, team.supports);
+        team.boosts.forEach(function(boost) {
+            boost.note = boost.stackable ? (boost.unused ? 'Only two count, one is stackable.' : 'Both count, one is stackable.') :
+                boost.members.some(function(member) { return member.override; }) ? 'Only one counts, the marked ones can replace it.' :
+                'Only the first one that you use counts.';
+            boost.members.forEach(function(member) {
+                member.strength = [ member.value ? member.value + 'x' : '', member.turns > 1 ? '(' + member.turns + ' turns)' : '' ].join(' ').trim();
+                member.tip = team.getName(member.id) + (member.isSupport ? ' (support)' : '') + '\n' + boost.name + ' ' + member.strength +
+                    (member.override ? '\nCan replace the active boost.' : '');
+            });
+        });
+        team.unused = team.boosts.reduce(function(sum, boost) { return sum + boost.unused; }, 0);
         $storage.set('team', team.slots);
         $storage.set('teamSupports', team.supports);
     };
@@ -500,18 +603,19 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
         team.problem = '';
     };
 
-    team.getName = function(id) { return window.units[id].name; };
     team.toggle = function() {
         team.open = !team.open;
         $storage.set('teamOpen', team.open);
         pick(null);
     };
     team.select = function(slot) { pick(team.picking === slot && !team.picksSupport ? null : slot); };
-    team.selectSupport = function(slot) {
-        if (team.picking === slot && team.picksSupport) return pick(null);
+    // With a filter it searches for a support that a condition asks for.
+    team.selectSupport = function(slot, filter) {
+        if (!filter && team.picking === slot && team.picksSupport) return pick(null);
+        // From one slot to the next, the query is already the one for supports.
+        if (!team.picksSupport) queryBefore = $state.params.query || '';
         pick(slot, true);
-        queryBefore = $state.params.query || '';
-        setQuery('supports:' + team.slots[slot]);
+        setQuery('supports:' + team.slots[slot] + (filter ? ' ' + filter : ''));
     };
     team.put = function(id, slot) {
         team.slots[slot] = id;
@@ -523,7 +627,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
         if (!team.open) team.toggle();
         var slot = team.picking === null ? team.slots.indexOf(null) : team.picking;
         if (slot < 0) {
-            team.problem = 'The team is full. Select the slot that you want to replace.';
+            team.problem = 'The team is full. Remove a character first.';
         } else if (!team.picksSupport) {
             team.put(id, slot);
         } else if (TeamCheck.canSupport(id, team.slots[slot])) {
@@ -565,6 +669,37 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
         $rootScope.applySuggestion([ TeamCheck.getBuffFilter(buff.name, buff.min) ]);
     };
     update();
+
+    // The text of an icon: at once under the mouse, after a click or tap until the next one.
+    var tip = $('<div id="teamTip" role="status">').appendTo(document.body), pinned = null;
+    var hideTip = function() {
+        pinned = null;
+        tip.hide();
+    };
+    var showTip = function(element) {
+        tip.text(element.getAttribute('data-tip')).show();
+        var box = element.getBoundingClientRect(), above = box.top - tip.outerHeight() - 6;
+        tip.css({
+            left: Math.max(8, Math.min(box.left, window.innerWidth - tip.outerWidth() - 8)),
+            top: above < 8 ? box.bottom + 6 : above
+        });
+    };
+    $(document).on('pointerover pointerout', '#teamPanel [data-tip]', function(e) {
+        // A finger also "hovers", right before its click.
+        if (pinned || e.originalEvent.pointerType !== 'mouse') return;
+        if (e.type === 'pointerover') showTip(this);
+        else hideTip();
+    }).on('click', function(e) {
+        var element = $(e.target).closest('#teamPanel [data-tip]')[0], isSame = element === pinned;
+        hideTip();
+        // Pictures open the character.
+        if (!element || isSame || $(e.target).closest('a').length) return;
+        showTip(element);
+        pinned = element;
+    }).on('keydown', function(e) {
+        if (e.key === 'Escape') hideTip();
+    });
+    document.addEventListener('scroll', hideTip, true);
 
     // The rows of the table and the slots are created later.
     var dragged = null;

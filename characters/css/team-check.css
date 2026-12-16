@@ -22,6 +22,7 @@
 
 #teamPanel {
     grid-area: team;
+    --slot: 58px;
     display: flex;
     gap: 12px;
     height: clamp(90px, var(--team-height, 222px), 70vh);
@@ -38,11 +39,12 @@
 
     /* Floats over the list, left of the Character Log and the button with the links. */
     #teamPanel {
+        --slot: 64px;
         position: fixed;
         right: 64px;
         bottom: 0;
         z-index: 2;
-        width: clamp(300px, var(--team-width, 460px), 100vw - 80px);
+        width: clamp(300px, var(--team-width, 540px), 100vw - 80px);
         height: var(--team-height, auto);
         min-height: 90px;
         max-height: min(var(--team-height, 50vh), 100vh - 70px);
@@ -58,7 +60,7 @@
     }
 }
 
-#teamPanel button {
+#teamPanel button, #teamPanel a.team-pick {
     border: 1px solid var(--border-color);
     border-radius: 4px;
     background: var(--bg-secondary);
@@ -107,7 +109,7 @@
 .team-slots {
     flex: none;
     display: grid;
-    grid-template: 68px repeat(2, 54px) / repeat(2, 54px);
+    grid-template: calc(var(--slot) + 14px) repeat(2, var(--slot)) / repeat(2, var(--slot));
     gap: 6px;
     margin: -4px -4px 0 0;
     padding: 4px 4px 0 0;
@@ -123,8 +125,8 @@
 #teamPanel .team-pick {
     display: grid;
     place-items: center;
-    width: 54px;
-    height: 54px;
+    width: var(--slot);
+    height: var(--slot);
     padding: 0;
     overflow: hidden;
 }
@@ -151,20 +153,20 @@
     right: -4px;
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     padding: 0;
     border-radius: 50%;
 }
 
 #teamPanel .team-support {
     position: absolute;
-    top: 30px;
+    top: calc(var(--slot) - 26px);
     right: -4px;
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     overflow: hidden;
     border-radius: 50%;
@@ -177,7 +179,7 @@
 }
 
 .team-remove .material-icons {
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .team-result {
@@ -189,6 +191,7 @@
 
 .team-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
@@ -225,8 +228,8 @@
 }
 
 .team-name img, .team-helper {
-    width: 24px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
 }
 
 .team-note {
@@ -235,40 +238,86 @@
 
 .team-condition {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
+    gap: 8px;
+    padding: 4px 0;
+    line-height: 24px;
+}
+
+#teamPanel .team-why {
+    display: flex;
+    align-items: center;
     gap: 4px;
-    padding: 3px 0;
-    line-height: 22px;
+    min-height: 34px;
+    padding: 2px 6px;
 }
 
-.team-condition > .material-icons {
-    font-size: 20px;
-    line-height: 22px;
+.team-why > .material-icons {
+    font-size: 24px;
 }
 
-.team-condition.met > .material-icons {
-    color: #2e9e4f;
-}
-
-.team-condition.likely > .material-icons {
-    color: #3f97b5;
-}
-
-.team-condition.missing > .material-icons {
-    color: #d9433b;
-}
-
-.team-condition.unsure > .material-icons {
-    color: #c98a00;
-}
-
-.team-section .game-icon, .team-kind-icon .game-icon {
-    height: 20px;
+.team-why .game-icon {
+    display: block;
+    height: 26px;
     margin: 0;
 }
 
+[data-tip] {
+    cursor: help;
+}
+
+#teamPanel a {
+    cursor: pointer;
+}
+
+#teamPanel .team-why:hover, #teamPanel .team-search:hover {
+    border-color: var(--accent-blue);
+}
+
+/* Outside of the panel, which would cut it off. */
+#teamTip {
+    position: fixed;
+    z-index: 1060;
+    display: none;
+    width: max-content;
+    max-width: min(360px, 100vw - 16px);
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--popover-bg);
+    color: var(--text-primary);
+    box-shadow: var(--elevation-2);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: pre-line;
+    pointer-events: none;
+}
+
+.team-condition.met .team-why > .material-icons {
+    color: #2e9e4f;
+}
+
+.team-condition.likely .team-why > .material-icons {
+    color: #3f97b5;
+}
+
+.team-condition.missing .team-why > .material-icons {
+    color: #d9433b;
+}
+
+.team-condition.unsure .team-why > .material-icons {
+    color: #c98a00;
+}
+
+.team-kind-icon .game-icon {
+    height: 26px;
+    margin: 0;
+}
+
+/* Below the icons if there is not enough room next to them. */
 .team-lists {
-    flex: 1;
+    flex: 1 1 150px;
     min-width: 0;
 }
 
@@ -276,7 +325,51 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 3px 4px;
+    min-height: 34px;
+    gap: 4px 6px;
+}
+
+.team-boosts {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-color);
+}
+
+.team-boost-count {
+    color: #2e9e4f;
+}
+
+.team-boost-count.has-unused {
+    color: #c98a00;
+}
+
+.team-boost {
+    gap: 4px 10px;
+    padding: 3px 0;
+}
+
+.team-boost > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.team-boost .game-icon {
+    height: 28px;
+    margin: 0;
+}
+
+.team-boost a + span .game-icon {
+    height: 20px;
+}
+
+.team-boost .material-icons {
+    font-size: 18px;
+}
+
+.team-list > button {
+    min-height: 34px;
+    padding: 0 10px;
 }
 
 .team-outline {
@@ -284,20 +377,20 @@
 }
 
 .team-result .unit-tag {
-    font-size: 12px;
-    line-height: 18px;
+    font-size: 13px;
+    line-height: 22px;
 }
 
 #teamPanel .team-search {
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 24px;
+    width: 40px;
+    height: 34px;
     padding: 0;
 }
 
 .team-search .material-icons {
-    font-size: 18px;
+    font-size: 22px;
 }
 
 #tabulator-table .team-add {
@@ -325,13 +418,25 @@
 }
 
 @media (pointer: coarse) {
-    #teamPanel .team-search, .team-head button, .team-hint button, .team-list > button {
+    #teamPanel .team-search, #teamPanel .team-why, .team-head button, .team-hint button, .team-list > button {
         min-width: 44px;
-        min-height: 32px;
+        min-height: 40px;
+    }
+
+    /* The cross stays small, a finger also hits next to it. */
+    .team-remove::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
     }
 
     .team-head {
         gap: 4px;
+    }
+
+    .team-head > .unit-tag {
+        padding-inline: 5px;
+        font-size: 11px;
     }
 
     .team-head > .team-close {

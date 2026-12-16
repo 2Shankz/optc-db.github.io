@@ -5,12 +5,14 @@ import "../data/details"
 import "../data/evolutions"
 import "../data/families"
 import "../data/flags"
+import "../data/filterOptions"
 import "../data/matchers"
 import "../data/tags"
 import "../data/availableClasses"
 import "../data/availableTags"
 import "../js/utils"
 import "../js/unitVariants"
+import "../../characters/js/utils"
 
 // The file also registers itself in the page, which is not part of these tests.
 const app = { run: () => app, directive: () => app }
@@ -96,6 +98,13 @@ describe("Team check", () => {
         const hp = { superSpecialCriteria: "This character must be captain and HP must be below 50% or your crew must consist of any 1" + LIST + "Nami" }
         expect(check(hp, [NAMI]).status).toBe("met")
         expect(check(hp, [ZORO]).status).toBe("unsure")
+    })
+
+    test("one of two lists is enough if they are joined by or", () => {
+        const details = { superSpecialCriteria: CREW + "2" + LIST + "Nami, Roronoa Zoro or any 3 of the following: Fighter, Shooter characters" }
+        expect(check(details, [NAMI, ZORO])).toMatchObject({ status: "met", groups: [{ have: 2, unknown: [] }, { have: 0 }], required: [] })
+        expect(check(details, [FIGHTER, SHOOTER, FIGHTER]).status).toBe("met")
+        expect(check(details, [NAMI, FIGHTER, SHOOTER]).status).toBe("missing")
     })
 
     test("needs the required characters as well", () => {
@@ -192,6 +201,66 @@ describe("Team check", () => {
             const { submatchers } = window.matchers[target][group][matcher]
             expect(name === "HP Overfill" || submatchers.some(submatcher => submatcher.description === "Multiplier:")).toBe(true)
         }
+    })
+
+    test("boosts of the same kind do not add up, unless one is stackable", () => {
+        const find = (team, name) => TeamCheck.getBoosts(team).find(boost => boost.name === name)
+        const orbs = find([4557, null, 4440, 4691], "Orb Effect: Boost")
+        expect(orbs).toMatchObject({ stackable: false, unused: 2, label: "" })
+        expect(orbs.members.map(member => [member.id, member.value])).toEqual([[4557, 8], [4440, 5], [4691, 4]])
+        // 4663 converts Orb Boost into a Stackable Orb Boost.
+        expect(find([4557, 4663], "Orb Effect: Boost")).toMatchObject({ stackable: true, unused: 0 })
+        expect(find([4557, 4663, 4440], "Orb Effect: Boost").unused).toBe(1)
+        // "allowing override"
+        expect(find([4303, 4563], "ATK Boost").members.map(member => member.override)).toEqual([true, false])
+        // Shares its icon with the ATK boosts.
+        expect(find([4691], "Base ATK Boost").label).toBe("Base ATK Boost")
+        expect(TeamCheck.getBoosts([null, null])).toEqual([])
+    })
+
+    test("supports only bring their support ability, not their special", () => {
+        const support = addDetails({
+            special: "Boosts ATK of all characters by 2x for 1 turn.",
+            support: [{ Characters: "All characters", description: ["weaker", "Once per adventure, when the supported character uses their special, boosts Orb Effects of all characters by 1.75x for 1 turn."] }]
+        })
+        expect(TeamCheck.getBoosts([FIGHTER], [support])).toMatchObject([{ name: "Orb Effect: Boost", members: [{ id: support, isSupport: true, value: 1.75 }] }])
+        expect(TeamCheck.getBoosts([4557], [support]).find(boost => boost.name === "Orb Effect: Boost").unused).toBe(1)
+    })
+
+    test("conditions about the support", () => {
+        const LUFFY = addUnit(80008, { families: ["Monkey D. Luffy"], type: "DEX" })
+        const check = (text, team, supports) => {
+            const id = addDetails({ special: text })
+            return TeamCheck.evaluate(TeamCheck.getConditions(id)[0], [id, ...team], 0, supports)
+        }
+        const either = "If your crew has Monkey D. Luffy as a member or supporting this character, boosts ATK by 2x."
+        expect(check(either, [FIGHTER], []).status).toBe("missing")
+        expect(check(either, [LUFFY], []).status).toBe("met")
+        expect(check(either, [FIGHTER], [LUFFY]).status).toBe("met")
+        // The support of somebody else.
+        expect(check(either, [FIGHTER], [null, LUFFY]).status).toBe("missing")
+
+        const only = "If a [DEX] or [INT] character is supporting this character, boosts ATK by 2x."
+        expect(check(only, [LUFFY], []).status).toBe("missing")
+        expect(check(only, [], [LUFFY]).status).toBe("met")
+        expect(check(only, [], [FIGHTER]).status).toBe("missing")
+
+        const both = "If your crew has 2+ Slasher characters and a [DEX] character is supporting this character, boosts ATK by 2x."
+        expect(check(both, [SLASHER, ZORO], [LUFFY])).toMatchObject({ status: "met", groups: [{ have: 2 }], required: [{ have: 1 }] })
+        expect(check(both, [SLASHER, ZORO], []).status).toBe("missing")
+        expect(check(both, [SLASHER], [LUFFY]).status).toBe("missing")
+        // The same crew, once alone, once with a [DEX] and once with an [INT] support.
+        expect(TeamCheck.getConditions(4627).filter(condition => condition.section === "Special").map(condition => condition.required.length)).toEqual([0, 1, 1])
+    })
+
+    test("boosts with a condition only count if the team meets it", () => {
+        const LUFFY = addUnit(80009, { families: ["Monkey D. Luffy"] })
+        const getBoost = (id, name, supports) => TeamCheck.getBoosts([id], supports).find(boost => boost.name === name)
+        // "If your crew has Monkey D. Luffy as a member or supporting this character, boosts Orb Effects ... for 3 turns. Then ... for 1 turn."
+        expect(getBoost(4679, "Orb Effect: Boost").members).toMatchObject([{ value: 3, turns: 1 }])
+        expect(getBoost(4679, "Orb Effect: Boost", [LUFFY]).members).toMatchObject([{ value: 3, turns: 3 }])
+        // Needs 3+ of some tags.
+        expect(getBoost(4679, "Base ATK Boost")).toBe(undefined)
     })
 
     test("real characters", () => {
