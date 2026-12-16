@@ -1,0 +1,84 @@
+import { DButils } from "./DBLoader"
+import "../../characters/js/utils"
+import "../data/availableClasses"
+import "../data/availableTags"
+import "../data/filterOptions"
+import "../data/matchers"
+import "../data/tags"
+
+// `CharUtils.checkMatcher` assigns `match` without declaring it, which throws in strict mode.
+globalThis.match = null
+
+describe('Utils.splitUnitName', () => {
+    it.each([
+        ["Monkey D. Luffy", "Monkey D. Luffy", ""],
+        ["Monkey D. Luffy - Kung Fu Training", "Monkey D. Luffy", "Kung Fu Training"],
+        ["Sergeant Helmeppo: Extra", "Sergeant Helmeppo", "Extra"],
+        ["Coby: Extra - Navy Petty Officer", "Coby", "Extra - Navy Petty Officer"],
+        ["Portgas D. Ace - Age of Pirates: High Seas' Pirate", "Portgas D. Ace", "Age of Pirates: High Seas' Pirate"],
+        ["Flame-Flame Fruit", "Flame-Flame Fruit", ""],
+    ])('splits "%s"', (name, main, subtitle) => {
+        expect(DButils.splitUnitName(name)).toEqual([main, subtitle])
+    })
+})
+
+describe('Tags in the name column', () => {
+    it('merges the tags of both characters of a dual unit', () => {
+        expect(DButils.getUnitTags(4521)).toEqual(["Former / Navy", "Navy Vice Admiral", "Egghead Arc", "SWORD"])
+    })
+
+    it('handles single characters with and without tags', () => {
+        expect(DButils.getUnitTags(2964)).toEqual(window.tags[2964])
+        expect(DButils.getUnitTags(1)).toEqual([])
+    })
+
+    it('has a color for every tag in use', () => {
+        const tags = new Set(Object.keys(window.tags).flatMap(DButils.getUnitTags))
+
+        expect([...tags].filter(tag => !/^tag-category-[1-4]$/.test(DButils.getTagClass(tag)))).toEqual([])
+    })
+})
+
+describe('Icons of the ability columns', () => {
+    const names = (id, target) => DButils.getAbilityEffects(id, target).flatMap(effect => effect.names)
+
+    it('reads the boosted types and classes of both dual characters', () => {
+        expect(DButils.getCaptainBoosts(4631)).toEqual(["DEX", "INT", "Slasher", "Striker"])
+    })
+
+    it('reads the boosted classes of both VS characters', () => {
+        expect(DButils.getCaptainBoosts(3253)).toEqual(["Shooter", "Free Spirit", "Powerhouse", "Driven"])
+    })
+
+    it('sums up a boost for all characters', () => {
+        expect(DButils.getCaptainBoosts(5014)).toEqual(["Universal"])
+    })
+
+    it('finds the effects of a special, one entry per icon', () => {
+        const icons = DButils.getAbilityEffects(5014, "special").map(effect => effect.icon)
+
+        expect(new Set(icons).size).toBe(icons.length)
+        expect(names(5014, "special")).toEqual([
+            "Damage: Damage Dealer: Instant",
+            "Boost Damage and Stats: ATK Boost",
+            "Survivability: Damage Reduction: Threshold",
+            "Slot Change: Orb Control: Change",
+            "Beneficial Team Effects: PERFECT Assist",
+        ])
+    })
+
+    // `CharUtils.generateSearchParameters` leaves the chosen options in `window.matchers`.
+    it('ignores options left over from a search', () => {
+        const before = names(3253, "captain")
+        const { submatchers } = window.matchers.captain["Boost Damage and Stats"]["Passive ATK Boost"]
+        const index = submatchers.findIndex(submatcher => submatcher.description === "Cerebral")
+        const original = submatchers[index]
+        submatchers[index] = { ...original, param: true }
+        const after = names(3253, "captain")
+        const boosts = DButils.getCaptainBoosts(3253)
+        submatchers[index] = original
+
+        expect(after).toEqual(before)
+        expect(boosts).toContain("Shooter")
+    })
+})

@@ -1,3 +1,19 @@
+<!-- An ability section as in the Character Details of the game, with the icons of its active filters -->
+<script id="ability-row.html" type="text/ng-template">
+    <animate-collapse class="filter-header {{::section.tab === 'pve-filters' ? 'filter-header-pve' : 'filter-header-pvp'}}">
+        <img class="game-icon" alt="" ng-src="../api/images/common/icons/{{::section.icon}}.png">
+        <span class="ability-label">{{::section.label}}</span>
+        <span class="ability-slot">
+            <span class="ability-filter" ng-repeat="filter in sectionFilters(section.id) track by filter.id" title="{{filter.label}}"><img class="game-icon" alt="{{::filter.name}}" ng-if="::filterIcon(filter.group, filter.name)" ng-src="../api/images/common/icons/{{::filterIcon(filter.group, filter.name)}}.png"><span ng-if="::!filterIcon(filter.group, filter.name)">{{::filter.name}}</span></span>
+            <span class="ability-hint">{{missingAbility(section) || (sectionFilterCount(section.id) ? '' : 'Any')}}</span>
+        </span>
+        <span class="filter-section-badge" ng-if="sectionFilterCount(section.id)">{{sectionFilterCount(section.id)}}</span>
+    </animate-collapse>
+    <div class="collapse">
+        <add-custom-filters ng-repeat="target in ::section.custom" target="{{::target}}" filter-data="filterData" filters="filters"></add-custom-filters>
+    </div>
+</script>
+
 <div style="display: flex;">
     <div id="clear-button" class="filter-header" style="flex: 1;" ng-click="clearFilters()">Clear All</div>
     <div id="toggle-button" class="filter-header" style="flex: 1;" ng-click="toggleFilters()">Toggle All</div>
@@ -22,11 +38,11 @@
 <div class="filter-container" id="type-filter">
     <animate-collapse class="filter-header">Type <span class="filter-section-badge" ng-if="sectionFilterCount('type-filter')">{{sectionFilterCount('type-filter')}}</span></animate-collapse>
     <div class="collapse in">
-        <span class="type-buttons">
-            <span ng-model="filters.type" ng-repeat="(n,type) in [ 'STR', 'DEX', 'QCK', 'PSY', 'INT' ]" data-filter-id="{{'type-' + type}}"
-                class="filter type {{::type}}"
-                ng-class="{ active: filters.types.indexOf(type) > -1 }" ng-click="onTypeClick($event,type)">{{::type}}</span>
-        </span>
+        <div class="{{::$root.classic ? 'type-buttons' : 'icon-filters icons-only'}}">
+            <span ng-repeat="type in [ 'STR', 'DEX', 'QCK', 'PSY', 'INT' ]" data-filter-id="{{'type-' + type}}" title="{{::type}}"
+                class="filter {{::$root.classic ? 'type ' + type : 'class'}}" ng-class="{ active: filters.types.indexOf(type) > -1 }" ng-click="onTypeClick($event,type)"><span
+                ng-bind-html="::('type-' + type | icon)"></span><span class="icon-name">{{::type}}</span></span>
+        </div>
     </div>
 </div>
 
@@ -57,21 +73,16 @@
 <div class="filter-container" id="class-filter">
     <animate-collapse class="filter-header">Class <span class="filter-section-badge" ng-if="sectionFilterCount('class-filter')">{{sectionFilterCount('class-filter')}}</span></animate-collapse>
     <div class="collapse in">
-        <span ng-repeat="class in availableClasses" class="filter width-6 class" data-filter-id="{{'class-' + class}}" ng-click="onClassClick($event,class)"
-            ng-class="{ active: filters.classes.indexOf(class) > -1 }">{{::class}}</span>
-            <div style="display: flex; width: 100%;">
-                <span class="filter exc" style="flex: 1; text-align: center;" 
-                ng-model="filters.dualUnits" 
-                ng-class="{ active: filters.dualUnits }"
-                ng-click="filters.dualUnits = !filters.dualUnits">Dual</span>
-                <span class="filter exc" style="flex: 1; text-align: center;"
-                ng-model="filters.vsUnits" 
-                ng-class="{ active: filters.vsUnits }"    
-                ng-click="filters.vsUnits = !filters.vsUnits">VS</span>
-                <span class="filter exc" style="flex: 3; text-align: center;"
-                ng-class="{ active: filters.superTypeUnits }"    
-                ng-click="filters.superTypeUnits = !filters.superTypeUnits">Super Class/Type</span>
-            </div>
+        <div class="icon-filters icons-only">
+            <span ng-repeat="class in availableClasses" class="filter width-6 class" data-filter-id="{{'class-' + class}}" title="{{::class}}"
+                ng-click="onClassClick($event,class)" ng-class="{ active: filters.classes.indexOf(class) > -1 }" ng-bind-html="::(class | classLabels)"></span>
+            <span class="filter width-3 exc" title="Dual" ng-model="filters.dualUnits" ng-class="{ active: filters.dualUnits }"
+                ng-click="filters.dualUnits = !filters.dualUnits"><img class="game-icon" alt="" src="../api/images/common/icons/filter-dual.png"><span class="icon-name">Dual</span></span>
+            <span class="filter width-3 exc" title="VS" ng-model="filters.vsUnits" ng-class="{ active: filters.vsUnits }"
+                ng-click="filters.vsUnits = !filters.vsUnits"><img class="game-icon" alt="" src="../api/images/common/icons/filter-vs.png"><span class="icon-name">VS</span></span>
+            <span class="filter width-5 exc" title="Super Class/Type" ng-model="filters.superTypeUnits" ng-class="{ active: filters.superTypeUnits }"
+                ng-click="filters.superTypeUnits = !filters.superTypeUnits"><img class="game-icon" alt="" src="../api/images/common/icons/filter-super.png"><span class="icon-name">Super Class/Type</span></span>
+        </div>
         <span class="filter width-12 exc" ng-class="{ active: filters.classInclusive === true }"
             ng-model="filters.classInclusive" ng-click="filters.classInclusive = !filters.classInclusive">Exclude Characters
             with other Classes</span>
@@ -104,9 +115,9 @@
             Match all selected tags
         </label>
 
-        <div style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
-            <span ng-repeat="tags in availableTags" class="filter width-12 tags exc" data-filter-id="{{'tag-' + tags.name}}" ng-click="onTagsClick($event,tags)"
-                ng-class="{ active: filters.tags.indexOf(tags) > -1 }">{{::tags.name}}</span>
+        <div class="tag-list" style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
+            <span ng-repeat="tags in availableTags | orderBy: ($root.classic ? 'name' : ['category', 'name'])" class="filter width-12 tags exc" data-filter-id="{{'tag-' + tags.name}}" ng-click="onTagsClick($event,tags)"
+                ng-class="{ active: filters.tags.indexOf(tags) > -1 }"><span ng-class="::$root.classic ? '' : 'tag-category-' + tags.category">{{::tags.name}}</span></span>
         </div>
     </div>
 </div>
@@ -190,9 +201,15 @@
 
 <!-- Limit Break -->
 <div class="filter-container" id="limit-container">
-    <animate-collapse class="filter-header">Limit Break <span class="filter-section-badge" ng-if="sectionFilterCount('limit-container')">{{sectionFilterCount('limit-container')}}</span></animate-collapse>
+    <animate-collapse class="filter-header"><img class="game-icon" alt="" src="../api/images/common/icons/section-limit.png"> Limit Break <span class="filter-section-badge" ng-if="sectionFilterCount('limit-container')">{{sectionFilterCount('limit-container')}}</span></animate-collapse>
     <add-custom-filters target="limit" filter-data="filterData" filters="filters" class="collapse"></add-custom-filters>
 </div>
+
+<!-- PvE and Rumble filters, one of them open at a time -->
+<div class="filter-tabs filter-tabs-2">
+    <div class="filter-tab">
+        <animate-collapse class="filter-header filter-header-pve"><img class="game-icon" alt="" src="../api/images/common/icons/section-pve.png"> PvE <span class="filter-section-badge" ng-if="tabFilterCount('pve-filters')">{{tabFilterCount('pve-filters')}}</span></animate-collapse>
+        <div class="collapse in" id="pve-filters">
 
 <!-- Cost -->
 <div class="filter-container" id="cost-container">
@@ -207,7 +224,7 @@
 
 <!-- Specific Captain -->
 <div class="filter-container" id="specCapt-filter">
-    <animate-collapse class="filter-header filter-header-pve">Specific Captain <span class="filter-section-badge" ng-if="sectionFilterCount('specCapt-filter')">{{sectionFilterCount('specCapt-filter')}}</span></animate-collapse>
+    <animate-collapse class="filter-header filter-header-pve"><img class="game-icon" alt="" src="../api/images/common/icons/section-captain.png"> Specific Captain <span class="filter-section-badge" ng-if="sectionFilterCount('specCapt-filter')">{{sectionFilterCount('specCapt-filter')}}</span></animate-collapse>
     <div class="collapse">
         <span class="filter width-6 exc" ng-model="filters.katakuri" ng-class="{ active: filters.katakuri }"
             ng-click="filters.katakuri = !filters.katakuri">Double Boosted Katakuri Units</span><!--
@@ -258,68 +275,32 @@
     </div>
 </div>
 
-<div class="filter-container" id="captain-container">
-    <animate-collapse class="filter-header filter-header-pve">Captain Ability <span class="filter-section-badge" ng-if="sectionFilterCount('captain-container')">{{sectionFilterCount('captain-container')}}</span></animate-collapse>
-    <add-custom-filters id="captainFilters" target="captain" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
+<div class="ability-rows">
+    <div class="filter-tab ability-row" ng-repeat="section in ::abilitySections | filter: { tab: 'pve-filters' }" id="{{::section.id}}"
+        ng-class="{ unavailable: missingAbility(section) }" ng-include="'ability-row.html'"></div>
 </div>
 
-<div class="filter-container" id="special-container">
-    <animate-collapse class="filter-header filter-header-pve">Special Ability <span class="filter-section-badge" ng-if="sectionFilterCount('special-container')">{{sectionFilterCount('special-container')}}</span></animate-collapse>
-    <add-custom-filters target="special" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="super-criteria-container">
-    <animate-collapse class="filter-header filter-header-pve">VS/Super Special Criteria <span class="filter-section-badge" ng-if="sectionFilterCount('super-criteria-container')">{{sectionFilterCount('super-criteria-container')}}</span></animate-collapse>
-    <add-custom-filters target="superSpecialCriteria" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="super-container">
-    <animate-collapse class="filter-header filter-header-pve">VS/Super Special Ability <span class="filter-section-badge" ng-if="sectionFilterCount('super-container')">{{sectionFilterCount('super-container')}}</span></animate-collapse>
-    <add-custom-filters target="superSpecial" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="swap-container">
-    <animate-collapse class="filter-header filter-header-pve">Swap Ability <span class="filter-section-badge" ng-if="sectionFilterCount('swap-container')">{{sectionFilterCount('swap-container')}}</span></animate-collapse>
-    <add-custom-filters target="swap" filter-data="filterData" filters="filters" class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="sailor-container">
-    <animate-collapse class="filter-header filter-header-pve">Sailor Ability <span class="filter-section-badge" ng-if="sectionFilterCount('sailor-container')">{{sectionFilterCount('sailor-container')}}</span></animate-collapse>
-    <add-custom-filters target="sailor" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="potential-container">
-    <animate-collapse class="filter-header filter-header-pve">Potential Ability <span class="filter-section-badge" ng-if="sectionFilterCount('potential-container')">{{sectionFilterCount('potential-container')}}</span></animate-collapse>
-    <add-custom-filters target="potential" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="support-container">
-    <animate-collapse class="filter-header filter-header-pve">Support Ability <span class="filter-section-badge" ng-if="sectionFilterCount('support-container')">{{sectionFilterCount('support-container')}}</span></animate-collapse>
-    <add-custom-filters target="support" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
+        </div>
+    </div>
+    <div class="filter-tab">
+        <animate-collapse class="filter-header filter-header-pvp"><img class="game-icon" alt="" src="../api/images/common/icons/style-ATK.png"> Rumble <span class="filter-section-badge" ng-if="tabFilterCount('rumble-filters')">{{tabFilterCount('rumble-filters')}}</span></animate-collapse>
+        <div class="collapse" id="rumble-filters">
 
 <!-- Rumble Style -->
 <div class="filter-container" id="rumble-style-filter">
-    <animate-collapse class="filter-header filter-header-pvp">Rumble Style <span class="filter-section-badge" ng-if="sectionFilterCount('rumble-style-filter')">{{sectionFilterCount('rumble-style-filter')}}</span></animate-collapse>
+    <animate-collapse class="filter-header filter-header-pvp"><img class="game-icon" alt="" src="../api/images/common/icons/style-ATK.png"> Rumble Style <span class="filter-section-badge" ng-if="sectionFilterCount('rumble-style-filter')">{{sectionFilterCount('rumble-style-filter')}}</span></animate-collapse>
     <div class="collapse">
         <div style="display: flex;">
             <span class="filter exc" style="flex: 1;" ng-model="filters.styleATK" ng-class="{ active: filters.styleATK }"
-                ng-click="filters.styleATK = !filters.styleATK">ATK</span>
+                ng-click="filters.styleATK = !filters.styleATK"><img class="game-icon" alt="" src="../api/images/common/icons/style-ATK.png"> ATK</span>
             <span class="filter exc" style="flex: 1;" ng-model="filters.styleDEF" ng-class="{ active: filters.styleDEF }"
-                ng-click="filters.styleDEF = !filters.styleDEF">DEF</span>
+                ng-click="filters.styleDEF = !filters.styleDEF"><img class="game-icon" alt="" src="../api/images/common/icons/style-DEF.png"> DEF</span>
             <span class="filter exc" style="flex: 1;" ng-model="filters.styleRCV" ng-class="{ active: filters.styleRCV }"
-                ng-click="filters.styleRCV = !filters.styleRCV">RCV</span>
+                ng-click="filters.styleRCV = !filters.styleRCV"><img class="game-icon" alt="" src="../api/images/common/icons/style-RCV.png"> RCV</span>
             <span class="filter exc" style="flex: 1;" ng-model="filters.styleSPT" ng-class="{ active: filters.styleSPT }"
-                ng-click="filters.styleSPT = !filters.styleSPT">SPT</span>
+                ng-click="filters.styleSPT = !filters.styleSPT"><img class="game-icon" alt="" src="../api/images/common/icons/style-SPT.png"> SPT</span>
             <span class="filter exc" style="flex: 1;" ng-model="filters.styleDBF" ng-class="{ active: filters.styleDBF }"
-                ng-click="filters.styleDBF = !filters.styleDBF">DBF</span>
+                ng-click="filters.styleDBF = !filters.styleDBF"><img class="game-icon" alt="" src="../api/images/common/icons/style-DBF.png"> DBF</span>
             <span class="filter exc" style="flex: 1;" ng-model="filters.styleBAL" ng-class="{ active: filters.styleBAL }"
                 ng-click="filters.styleBAL = !filters.styleBAL">BAL</span>
         </div>
@@ -337,34 +318,13 @@
     </div>
 </div>
 
-<div class="filter-container" id="rumble-ability-container">
-    <animate-collapse class="filter-header filter-header-pvp">Rumble Ability <span class="filter-section-badge" ng-if="sectionFilterCount('rumble-ability-container')">{{sectionFilterCount('rumble-ability-container')}}</span></animate-collapse>
-    <add-custom-filters target="rumbleAbility" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
+<div class="ability-rows">
+    <div class="filter-tab ability-row" ng-repeat="section in ::abilitySections | filter: { tab: 'rumble-filters' }" id="{{::section.id}}"
+        ng-class="{ unavailable: missingAbility(section) }" ng-include="'ability-row.html'"></div>
 </div>
 
-<div class="filter-container" id="rumble-special-container">
-    <animate-collapse class="filter-header filter-header-pvp">Rumble Special <span class="filter-section-badge" ng-if="sectionFilterCount('rumble-special-container')">{{sectionFilterCount('rumble-special-container')}}</span></animate-collapse>
-    <add-custom-filters target="rumbleSpecial" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="rumble-resistance-container">
-    <animate-collapse class="filter-header filter-header-pvp">Rumble Resistance <span class="filter-section-badge" ng-if="sectionFilterCount('rumble-resistance-container')">{{sectionFilterCount('rumble-resistance-container')}}</span></animate-collapse>
-    <add-custom-filters target="rumbleResistance" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="gp-ability-container">
-    <animate-collapse class="filter-header filter-header-pvp">Grand Party Leader <span class="filter-section-badge" ng-if="sectionFilterCount('gp-ability-container')">{{sectionFilterCount('gp-ability-container')}}</span></animate-collapse>
-    <add-custom-filters target="gpAbility" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
-</div>
-
-<div class="filter-container" id="gp-special-container">
-    <animate-collapse class="filter-header filter-header-pvp">Grand Party Burst <span class="filter-section-badge" ng-if="sectionFilterCount('gp-special-container')">{{sectionFilterCount('gp-special-container')}}</span></animate-collapse>
-    <add-custom-filters target="gpSpecial" filter-data="filterData" filters="filters"
-        class="collapse"></add-custom-filters>
+        </div>
+    </div>
 </div>
 
 <div class="filter-container" id="charLog-container" ng-if="showLogFilters">

@@ -1,0 +1,74 @@
+/* Suggestions of uib-typeahead below the search box. */
+.filter-suggestions {
+    display: block;
+    max-width: calc(100vw - 16px);
+    padding: 4px 0;
+    overflow: hidden;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-tertiary);
+    box-shadow: var(--elevation-2);
+}
+
+.filter-suggestions > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.filter-suggestions > .active {
+    color: var(--filter-option-active-text);
+    background: var(--filter-option-active-bg);
+}
+
+/* Keeps the names lined up when a suggestion has no icon. */
+.filter-suggestions .filter-icon:not(:has(img)) {
+    display: block;
+}
+
+.suggestion-area {
+    flex: 0 0 8em;
+    font-weight: bold;
+    white-space: normal;
+}
+
+.suggestion-name {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.suggestion-group {
+    padding-left: 16px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.filter-suggestions > .active > .suggestion-group {
+    color: inherit;
+}
+
+/* Sits in the middle of the empty table, below the open suggestions. */
+.no-characters {
+    position: absolute;
+    top: 55%;
+    left: 0;
+    right: 0;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .suggestion-area {
+        flex-basis: 5em;
+    }
+
+    .suggestion-group {
+        display: none;
+    }
+}

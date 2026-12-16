@@ -80,21 +80,24 @@ filters.decorate = function() {
         if (!input) return 'None';
         if (Array.isArray(input)) { input = input[0]; }
         if (input.constructor != String) return 'N/A';
-        return input
-            .replace(/\[?(STR|DEX|QCK|PSY|INT)\]?/g,'<span class="badge $1">$1</span>')
-            .replace(/\[RCV\]/g,'<span class="badge RCV">RCV</span>')
-            .replace(/\[TND\]/g,'<span class="badge TND"><i class="tnd-icon"></i>TND</span>')
-            .replace(/\[EMPTY\]/g,'<span class="badge EMPTY"><span class="material-symbols-outlined empty">circle</span>EMPTY</span>')
-            .replace(/\[BLOCK\]/g,'<span class="badge BLOCK"><i class="block-icon"></i>BLOCK</span>')
-            .replace(/\[SUPERBLOCK\]/g,'<span class="badge SUPERBLOCK"><i class="block-icon"></i>SUPERBLOCK</span>')
-            .replace(/\[BOMB\]/g,'<span class="badge BOMB"><span class="material-symbols-outlined">bomb</span>BOMB</span>')
-            .replace(/\[SUPERBOMB\]/g,'<span class="badge SUPERBOMB"><span class="material-symbols-outlined">bomb</span>SUPERBOMB</span>')
-            .replace(/\[PARALYSIS\]/g,'<span class="badge PARALYSIS"></i>PARALYSIS</span>')
-            .replace(/\[RAINBOW\]/g,'<span class="badge RAINBOW"></i>RAINBOW</span>')
-            .replace(/\[SEMLA\]/g,'<span class="badge SEMLA"></i>SEMLA</span>')
-            .replace(/\[WANO\]/g,'<span class="badge WANO"></i>WANO</span>')
-            .replace(/\[G\]/g,'<span class="badge G">G</span>');
+        return Utils.addTextIcons(input)
+            .replace(/\[?(STR|DEX|QCK|PSY|INT)\]?/g, '<span class="badge text-icon $1" title="$1">' + Utils.getIcon('type-$1') + '<span class="icon-name">$1</span></span>')
+            .replace(/\[(RCV|TND|EMPTY|BLOCK|SUPERBLOCK|BOMB|SUPERBOMB|PARALYSIS|RAINBOW|SEMLA|WANO|G)\]/g,
+                '<span class="badge text-icon $1" title="$1">' + Utils.getIcon('orb-$1') + '<span class="icon-name">$1</span></span>')
+            // Between two icons without words, e.g. "[STR] and [DEX]". "or" makes a difference and stays.
+            .replace(/(<\/span><\/span>)(, and |, | and )(?=<span class="[^"]*text-icon[^>]*><img[^>]*><span)/g,
+                '$1<span class="icon-separator">$2</span>');
     };
+};
+
+filters.classLabels = function() {
+    return function(input) {
+        return input ? Utils.getClassLabels(input) : '';
+    };
+};
+
+filters.icon = function() {
+    return Utils.getIcon;
 };
 
 filters.range = function() {

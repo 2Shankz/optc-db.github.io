@@ -324,7 +324,7 @@ CharUtils.checkMatcher = function(matcher, id) {
         // make sure that all code that use the regex with the global flag
         // set the `lastIndex` of the regex object to 0 after all operations.
         var regex = new RegExp(matcher.regex, 'ig');
-        var matchIndex = -1;
+        var match, matchIndex = -1;
         while ((match = regex.exec(targetString)) !== null) {
             matchIndex += 1;
 
@@ -492,6 +492,60 @@ CharUtils.getFilteredUnitIds = function () {
     }
     return [];
 }
+
+/**
+ * Whether any filter of `target` finds a unit that has `ability` (a key in `window.details`).
+ * Not for target "potential": `checkMatcher` appends to those details.
+ */
+CharUtils.hasMatchingUnit = function (ability, target) {
+    var matchers = Object.values(window.matchers[target]).flatMap(function (group) { return Object.values(group); });
+    return Object.keys(window.details).some(function (id) {
+        return window.details[id].hasOwnProperty(ability) &&
+            matchers.some(function (matcher) { return CharUtils.checkMatcher(matcher, Number(id)); });
+    });
+};
+
+/** Columns of the Rumble view, see `getRumbleStats` for their values. */
+CharUtils.rumbleColumns = [
+    { title: 'Style', field: 'style' },
+    { title: 'Cost', field: 'rumbleCost' },
+    { title: 'SPD', field: 'spd' },
+    { title: 'DEF', field: 'def' },
+];
+
+/** VS units have the stats of their first character, like in the cost filter. */
+CharUtils.getRumbleStats = function (id) {
+    var rumble = window.rumble[id] && (window.rumble[id].character1 || window.rumble[id]);
+    if (!rumble || !rumble.festStats) return {};
+    return {
+        style: rumble.festStats.style,
+        rumbleCost: rumble.festCost,
+        spd: rumble.festStats.spd,
+        def: rumble.festStats.def,
+    };
+};
+
+/** Choices of the sort menu on phones, where the table has no header to tap. */
+CharUtils.getSortOptions = function (columns) {
+    var options = [];
+    columns.forEach(function (column, i) {
+        var add = function (label, dir) { options.push({ label: label, field: 'col' + i, dir: dir }); };
+        if (column.title === 'ID') {
+            add('Newest first', 'desc');
+            add('Oldest first', 'asc');
+        } else if (column.title === 'Name') {
+            add('Name', 'asc');
+        } else if (!['Type', 'Class', 'CL'].includes(column.title)) {
+            add('Highest ' + column.title, 'desc');
+            add('Lowest ' + column.title, 'asc');
+        }
+    });
+    CharUtils.rumbleColumns.slice(1).forEach(function (column) {
+        options.push({ label: 'Highest Rumble ' + column.title, field: column.field, dir: 'desc' });
+        options.push({ label: 'Lowest Rumble ' + column.title, field: column.field, dir: 'asc' });
+    });
+    return options;
+};
 
 // Mutates the filters object in place so all scopes keep their reference.
 CharUtils.resetFilters = function (filters) {

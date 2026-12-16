@@ -600,6 +600,158 @@
 		return utils.getReverseFamilyMap()[family] || null;
 	};
 
+	/* * * * * Game icons * * * * */
+
+	/**
+	 * @param {string} name File name in api/images/common/icons, e.g. "type-STR" or "class-Free Spirit".
+	 * @returns {string} Decorative image; always render the readable name next to it.
+	 */
+	utils.getIcon = function (name) {
+		return '<img class="game-icon" alt="" src="../api/images/common/icons/' + name.replace(/ /g, "_") + '.png">';
+	};
+
+	/**
+	 * Icon name (for `getIcon`) of an ability filter group, or of one filter in it.
+	 * @returns {string} Empty if there is no icon for it, see `window.filterIcons`.
+	 */
+	utils.getFilterIcon = function (group, name) {
+		var icons = window.filterIcons[group] || {};
+		return (name ? icons[name] || window.filterIcons.any[name] : icons.icon) || "";
+	};
+
+	var textIcons = null;
+	var textIconPattern = null;
+	var mainNames = {};
+
+	/**
+	 * Puts the icon in front of effect and class names in an ability text, e.g.
+	 * "reduces Despair duration" or "Fighter characters". The names come from
+	 * `window.filterIcons`, `window.textIcons` and `window.availableClasses`.
+	 * Case-sensitive, so that words like "bind" or "rush" in a sentence stay as they are.
+	 * The first name listed for an icon is its main one: the new design shows only the icon for it
+	 * (see `.icon-name`). Other names keep their words, as the icon alone would be ambiguous.
+	 */
+	utils.addTextIcons = function (text) {
+		if (!window.filterIcons) return text; // pages that do not load the icon data
+		if (!textIcons) {
+			textIcons = Object.assign({}, window.textIcons, window.filterIcons.any);
+			window.availableClasses.forEach(function (name) {
+				textIcons[name] = "class-" + name;
+			});
+			var names = Object.keys(textIcons).filter(function (name) {
+				return /^[\w /]+$/.test(name);
+			});
+			names.forEach(function (name) {
+				mainNames[textIcons[name]] = mainNames[textIcons[name]] || name.toLowerCase();
+			});
+			// longest first: "Slot Bind" before "Bind"
+			names.sort(function (a, b) { return b.length - a.length; });
+			textIconPattern = new RegExp("\\b(?:" + names.join("|") + ")\\b", "g");
+		}
+		return text.replace(textIconPattern, function (name) {
+			var isMain = mainNames[textIcons[name]] === name.toLowerCase();
+			return '<span class="text-icon" title="' + name + '">' + utils.getIcon(textIcons[name]) +
+				(isMain ? '<span class="icon-name">' + name + "</span>" : name) + "</span>";
+		});
+	};
+
+	/**
+	 * @param {string|string[]} classes One class or a list of classes.
+	 * @returns {string} HTML with icon and name for each class.
+	 */
+	utils.getClassLabels = function (classes) {
+		return [].concat(classes).map(function (name) {
+			return '<span class="class-label">' + utils.getIcon("class-" + name) +
+				'<span class="class-name">' + name + "</span></span>";
+		}).join(" ");
+	};
+
+	/* * * * * Table cells * * * * */
+
+	/**
+	 * Splits "Monkey D. Luffy - Kung Fu Training" at the first " - " or ": ".
+	 * @returns {string[]} Main name and subtitle, which is empty if there is none.
+	 */
+	utils.splitUnitName = function (name) {
+		var parts = name.match(/^(.+?)(?: - |: )(.+)$/);
+		return parts ? [parts[1], parts[2]] : [name, ""];
+	};
+
+	/** @returns {string[]} Tags of a unit, for dual and VS units those of both characters. */
+	utils.getUnitTags = function (id) {
+		return Array.from(new Set([].concat.apply([], window.tags[id] || [])));
+	};
+
+	/** @returns {string} CSS class with the color of the tag's category. */
+	utils.getTagClass = function (tag) {
+		var match = window.availableTags.find(function (t) { return t.name === tag; });
+		return match ? "tag-category-" + match.category : "";
+	};
+
+	// `window.matchers` keeps the options of the last search, so only the given one may stay on.
+	var withOption = function (matcher, option) {
+		return Object.assign({}, matcher, {
+			submatchers: matcher.submatchers && matcher.submatchers.map(function (submatcher) {
+				return Object.assign({}, submatcher, { param: !!option && submatcher.description === option });
+			}),
+		});
+	};
+
+	/**
+	 * Effects of an ability according to the filters in `window.matchers`.
+	 * @param {number} id 1-based unit ID number
+	 * @param {string} target e.g. "captain" or "special"
+	 * @returns {Object[]} One {icon, names} per icon. Filters without one are left out: the icon of
+	 *      their group would claim a wrong effect, e.g. Poison for Weaken.
+	 */
+	utils.getAbilityEffects = function (id, target) {
+		var effects = {};
+		Object.keys(window.matchers[target]).forEach(function (group) {
+			// Conditions, not effects. Nearly every captain has one.
+			if (group === "Ability Requirements") return;
+			Object.keys(window.matchers[target][group]).forEach(function (name) {
+				var icon = utils.getFilterIcon(group, name);
+				if (!icon) return;
+				if (!window.CharUtils.checkMatcher(withOption(window.matchers[target][group][name]), id)) return;
+				effects[icon] = effects[icon] || { icon: icon, names: [] };
+				effects[icon].names.push(group + ": " + name);
+			});
+		});
+		return Object.values(effects);
+	};
+
+	/**
+	 * Types and classes whose ATK a captain boosts.
+	 * @param {number} id 1-based unit ID number
+	 * @returns {string[]} ["Universal"] if it boosts everyone.
+	 */
+	utils.getCaptainBoosts = function (id) {
+		var matcher = window.matchers.captain["Boost Damage and Stats"]["Passive ATK Boost"];
+		var boosts = function (option) {
+			return window.CharUtils.checkMatcher(withOption(matcher, option), id);
+		};
+		if (boosts("Universal")) return ["Universal"];
+		return matcher.submatchers.map(function (submatcher) {
+			return submatcher.description;
+		}).filter(function (option) {
+			return (/^(STR|DEX|QCK|PSY|INT)$/.test(option) || window.availableClasses.includes(option)) && boosts(option);
+		});
+	};
+
+	/**
+	 * Icons that sum up an ability: for captains first whom they boost, then the effects.
+	 * @returns {Object[]} {icon, title} or {text, title}
+	 */
+	utils.getAbilityIcons = function (id, target) {
+		var boosts = target !== "captain" ? [] : utils.getCaptainBoosts(id).map(function (name) {
+			if (name === "Universal") return { text: "All", title: "Boosts ATK of all characters" };
+			return { icon: (window.availableClasses.includes(name) ? "class-" : "type-") + name, title: "Boosts ATK: " + name };
+		});
+		return boosts.concat(utils.getAbilityEffects(id, target).map(function (effect) {
+			return { icon: effect.icon, title: effect.names.join("\n") };
+		}));
+	};
+
 	/* * * * * Thumbnail control * * * * */
 
 	/**

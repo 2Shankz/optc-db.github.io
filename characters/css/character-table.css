@@ -1,0 +1,135 @@
+/* Name: main part first, the rest small below it. */
+.unit-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    line-height: 1.2;
+    white-space: normal;
+}
+
+.unit-name .slot.small {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+}
+
+.unit-name > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.unit-name-main,
+.unit-name-sub {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.unit-name-main:not(:last-child) {
+    -webkit-line-clamp: 1;
+}
+
+.unit-name-sub {
+    font-size: 12px;
+    line-height: 1.15;
+    color: var(--text-secondary);
+}
+
+/* Keeps rows with tags below 66px. */
+.unit-name-sub:not(:last-child) {
+    -webkit-line-clamp: 1;
+}
+
+.unit-tags {
+    display: flex;
+    gap: 3px;
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.unit-tag {
+    overflow: hidden;
+    padding: 0 5px;
+    border-radius: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Special and Captain: effect icons on two lines at most. */
+.ability-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 3px;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.ability-icons > span {
+    min-width: 22px;
+    text-align: center;
+}
+
+.ability-icons .game-icon {
+    display: block;
+    width: 22px;
+    height: 20px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .unit-name {
+        width: 100%;
+        gap: 10px;
+        font-size: 16px;
+    }
+
+    .unit-name .slot.small {
+        width: 60px;
+        height: 60px;
+    }
+
+    .unit-name .unit-name-main {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .unit-name-sub {
+        font-size: 13px;
+    }
+
+    .unit-id, .unit-facts {
+        font-size: 12px;
+        color: var(--text-secondary);
+    }
+
+    .unit-facts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 8px;
+        margin-top: 3px;
+    }
+
+    #tabulator-table .tabulator-cell:last-child {
+        padding: 0;
+    }
+
+    .checkbox-cl {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+    }
+
+    .checkbox-cl input {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+    }
+}

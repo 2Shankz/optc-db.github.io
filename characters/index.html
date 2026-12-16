@@ -65,6 +65,17 @@
         <link rel="stylesheet" type="text/css" href="../common/css/orb-colors.css" />
         <link rel="stylesheet" type="text/css" href="../common/libs/css/nouislider.min.css" />
         <link rel="stylesheet" type="text/css" href="css/index.css" />
+        <link rel="stylesheet" type="text/css" href="css/new-design.css" class="new-design" />
+        <link rel="stylesheet" type="text/css" href="css/character-table.css" class="new-design" />
+        <link rel="stylesheet" type="text/css" href="css/details.css" class="new-design" />
+        <link rel="stylesheet" type="text/css" href="css/filter-search.css" />
+        <script>
+            // The button "Old design" sets this, see also $rootScope.classic.
+            if (localStorage.getItem('optc-design') === '"classic"') {
+                document.documentElement.classList.add('classic');
+                document.querySelectorAll('link.new-design').forEach(function (link) { link.disabled = true; });
+            }
+        </script>
 
         <script src="../common/libs/js/jquery.min.js"></script>
         <script src="../common/libs/js/angular.min.js"></script>
@@ -104,6 +115,7 @@
         <script src="js/states.js"></script>
         <script src="js/controllers.js"></script>
         <script src="js/directives.js"></script>
+        <script src="js/filter-search.js"></script>
         <script src="js/table.js"></script>
         <script src="js/utils.js"></script>
 
