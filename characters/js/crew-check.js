@@ -147,54 +147,84 @@ var getTexts = function(value) {
     return flatten((limitBreak.length ? limitBreak : keys).map(function(key) { return getTexts(value[key]); }));
 };
 
-// Buffs with the names that texts use for them.
+// Buffs: the names that texts use for them and the filter of the sidebar that finds the specials with them.
 var BUFFS = {
-    'ATK UP': /^ATK( UP| Boost(ing)?)?$/i,
-    'Orb Amplification': /^Orb (Amplification|Boost(ing)?|Effects?)$/i,
-    'Color Affinity': /^(the )?Color Affinity$/i,
-    'HP Overfill': /^HP Overfill$/i
+    'ATK UP': { names: /^ATK( UP| Boost(ing)?)?$/i, filter: 'ATK Boost' },
+    'Orb Amplification': { names: /^Orb (Amplification|Ampiflication|Boost(ing)?|Effects?)$/i, filter: 'Orb Effect: Boost' },
+    'Color Affinity': { names: /^(the )?Color Affinity( Boost)?$/i, filter: 'Color Affinity Boost' },
+    'HP Overfill': { names: /^HP Overfill$/i, filter: 'HP Overfill Enablers' },
+    'Base ATK Boost': { names: /^Base ATK (UP|Boost(ing)?)$/i, filter: 'Base ATK Boost' },
+    'Status ATK Boost': { names: /^Status ATK Boost$/i, filter: 'Status ATK Boost' },
+    'Delay Status ATK Boost': { names: /^Delay Status ATK Boost$/i, filter: 'Status ATK Boost: Delay' },
+    'Additional Damage': { names: /^Additional Damage$/i, filter: 'Additional Damage' },
+    'Advantageous Class Effect': { names: /^Advantageous Class Effect$/i, filter: 'Advantageous Class Effect' },
+    'Chain Lock': { names: /^Chain Lock$/i, filter: 'Chain Limit: Lock' },
+    'Chain Boundary': { names: /^Chain (Boundary|Limit)$/i, filter: 'Chain Limit: Boundary' },
+    'Chain Addition': { names: /^Chain Addition$/i, filter: 'Chain Boost: Additive' },
+    'Chain Multiplication': { names: /^Chain Multiplication$/i, filter: 'Chain Boost: Multiplicative' },
+    'Chain Tap Timing Bonus': { names: /^Chain Tap Timing Bonus$/i, filter: 'Chain Boost: Tap Timing' },
+    'End of Turn Healing': { names: /^End of Turn Healing$/i, filter: 'Healer: End-of-Turn' },
+    'HP Guard': { names: /^HP Guard$/i, filter: 'HP Guard' },
+    'Percent Damage Reduction': { names: /^Percent Damage Reduction$/i, filter: 'Damage Reduction: Percentage' },
+    'Threshold Damage Reduction': { names: /^Threshold Damage Reduction$/i, filter: 'Damage Reduction: Threshold' }
 };
 
-// The filters of the sidebar that find specials with these buffs.
-var BUFF_FILTERS = {
-    'ATK UP': 'ATK Boost',
-    'Orb Amplification': 'Orb Effect: Boost',
-    'Color Affinity': 'Color Affinity Boost',
-    'HP Overfill': 'HP Overfill Enablers'
+var getMatcher = function(name) {
+    var groups = window.matchers.special;
+    var group = Object.keys(groups).find(function(group) { return groups[group][name]; });
+    return { group: group, matcher: groups[group][name] };
 };
 
-/** @returns {Object} Entry for `FilterSearch.apply` that finds the specials with a buff */
+/** @returns {Object} Entry for `FilterSearch.apply` that finds the specials with a buff or "Territory: [INT]" */
 CrewCheck.getBuffFilter = function(name, min) {
-    var groups = window.matchers.special, matcher = BUFF_FILTERS[name];
+    var territory = (name.match(/^Territory: \[?(.+?)\]?$/) || [ ])[1];
+    var filter = territory ? 'Territory' : BUFFS[name].filter, found = getMatcher(filter);
+    var getOption = function(description) {
+        var index = (found.matcher.submatchers || [ ]).findIndex(function(submatcher) { return submatcher.description === description; });
+        return index < 0 ? undefined : index;
+    };
     return {
         target: 'special',
-        group: Object.keys(groups).find(function(group) { return groups[group][matcher]; }),
-        matcher: matcher,
-        multiplier: min ? '>=' + min : undefined
+        group: found.group,
+        matcher: filter,
+        option: territory && getOption(territory === 'Crew' ? 'Universal' : territory),
+        // "Status ATK Boost" cannot search for one.
+        multiplier: min && getOption('Multiplier:') !== undefined ? '>=' + min : undefined
     };
 };
 
 // "ATK Up, Orb Amplification and the Color Affinity"
 var getBuffs = function(list) {
     var terms = list.split(/\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+/).map(function(term) {
-        return term.replace(/^(both )?(an? )?/i, '').replace(/ buffs?$/i, '').trim();
+        return term.replace(/^(both )?(an? )?/i, '').replace(/ (buffs?|status)$/i, '').trim();
     });
     return terms.map(function(term) {
-        return Object.keys(BUFFS).find(function(name) { return BUFFS[name].test(term); });
+        return Object.keys(BUFFS).find(function(name) { return BUFFS[name].names.test(term); });
     });
 };
 
-// "If your crew has an ATK Up or Orb Amplification buff with an effect of 8x or more", null if there is anything else.
+// "field has Territory: [STR] and Cerebral or Territory: Crew"
+var parseTerritories = function(text) {
+    var match = text.match(/^(?:if )?field has (Territory: [^.;]+?)(?: when the special is activated)?$/i);
+    return match && match[1].split(/\s*,\s*(?:or\s+)?|\s+or\s+/).map(function(both) {
+        return both.split(/\s+and\s+/).map(function(name) { return { name: 'Territory: ' + name.replace(/^Territory: /i, ''), min: null }; });
+    });
+};
+
+/**
+ * "If your crew has an ATK Up or Orb Amplification buff with an effect of 8x or more"
+ * @returns {?Array.<Object[]>} Alternatives, each with all of the buffs that it needs. null if there is anything else in the text.
+ */
 var parseBuffs = function(text) {
-    var match = text.match(/^(?:if )?your crew has ([^.;]+?)(?: applied)?(?: with an? (?:effect|multiplier) of ([\d.]+)x or more)?(?: when the special is activated)?$/i);
+    var territories = parseTerritories(text);
+    if (territories) return territories;
+    var match = text.match(/^(?:(?:if|when) )?(?:your (?:crew|team)|you) (?:has|must have) ([^.;]+?)(?: applied)?(?: with an? (?:effect|multiplier) of ([\d.]+)x or more)?(?: when the special is activated)?$/i);
     var buffs = match ? getBuffs(match[1]) : [ undefined ];
     if (buffs.includes(undefined)) return null;
-    return {
-        all: / and /.test(match[1]),
-        options: buffs.map(function(name) {
-            return { name: name, min: match[2] && name !== 'HP Overfill' ? parseFloat(match[2]) : null };
-        })
-    };
+    var options = buffs.map(function(name) {
+        return { name: name, min: match[2] && name !== 'HP Overfill' ? parseFloat(match[2]) : null };
+    });
+    return / and /.test(match[1]) ? [ options ] : options.map(function(option) { return [ option ]; });
 };
 
 // Boosts in a text and what it does to the boosts of others, always at their highest value.
@@ -212,6 +242,16 @@ var parseEffects = function(text) {
             result.enhances.push({ name: name, adds: !!match[2], by: parseFloat(match[3]), max: parseFloat(match[4]) || Infinity,
                 own: /including effects activated in the same/i.test(match[5]) });
         });
+    });
+    Array.from(text.matchAll(/applies (Territory: [^.;,]+?) to the field/gi)).forEach(function(match) { result.boosts[match[1]] = 1; });
+    Object.keys(BUFFS).forEach(function(name) {
+        if (result.boosts[name]) return;
+        // Only the filters for the kinds of Status ATK Boost read the multiplier.
+        var filters = name !== 'Status ATK Boost' ? [ BUFFS[name].filter ] : Object.keys(window.matchers.special[BOOSTS])
+            .filter(function(filter) { return /^Status ATK Boost/.test(filter); });
+        var found = filters.map(function(filter) { return getStrength(text, getMatcher(filter).matcher); }).filter(Boolean);
+        // 1 if the multiplier is not known.
+        if (found.length) result.boosts[name] = Math.max.apply(null, found.map(function(strength) { return strength.value || 1; }));
     });
     return result;
 };
@@ -347,7 +387,7 @@ var parseSupport = function(text) {
 // "If there is a [STR], [DEX] and [QCK] character in your crew, boosts ..." and "If a [DEX] character is supporting this character, ..."
 var parseAbility = function(section, value, captainOnly) {
     // Case-sensitive: an effect starts in lower case after the comma, a class in upper case.
-    var pattern = /\b[Ii]f (your crew has|your [Cc]aptain is an?|there(?: is|'s) an?(?=[^.;]* characters? (?:in|on) your crew)|an?(?=[^.;:]* characters? is supporting this character)) ((?:D\. |.)+?)(?: when the special is activated)?(?=, (?!or |and )[a-z]|[.;](?:\s|$)|$)/g;
+    var pattern = /\b[Ii]f (your crew has|field has(?= Territory)|enemies have(?=[^.;:]* characters? is supporting this character)|your [Cc]aptain is an?|there(?: is|'s) an?(?=[^.;]* characters? (?:in|on) your crew)|an?(?=[^.;:]* characters? is supporting this character)) ((?:D\. |.)+?)(?: when the special is activated)?(?=, (?!or |and )[a-z]|[.;](?:\s|$)|$)/g;
     return flatten(getTexts(value).map(function(text) {
         return Array.from(text.matchAll(pattern)).map(function(match) {
             var ownCaptain = /captain/i.test(match[1]);
@@ -356,9 +396,11 @@ var parseAbility = function(section, value, captainOnly) {
             var condition = /^there/i.test(match[1]) ? { groups: [ parseEach(parts[1]) ], other: parts[2], needsOther: true } :
                 !support.crew ? { groups: support.groups.splice(0, 1), other: '', needsOther: true } :
                 parseCounts(ownCaptain ? '1 ' + support.crew : support.crew);
-            condition.required = support.groups;
             // Without a number it is about buffs, e.g. "has ATK UP".
-            if (!condition.groups.length) condition.other = 'your crew has ' + condition.other;
+            if (!condition.groups.length && condition.other) condition.other = match[1] + ' ' + condition.other;
+            // "enemies have Barrier and a [QCK] character is supporting this character": only the support is about the crew.
+            if (!condition.groups.length) condition.groups = support.groups.splice(0, 1);
+            condition.required = support.groups;
             condition.section = section;
             condition.text = text.slice(match.index).match(/^(?:D\. |.)+?(?=\.\s|\.?$)/)[0];
             condition.captainOnly = captainOnly;
@@ -369,6 +411,21 @@ var parseAbility = function(section, value, captainOnly) {
         if (!condition.groups.length) return parseBuffs(condition.other);
         return !condition.groups.some(function(group) { return group.fight; });
     });
+};
+
+// "1 of the following: ..." and then "your crew must have 2+ Slasher or Striker characters": the rest is also a number of characters.
+var addOtherCounts = function(condition) {
+    var match = condition.other.match(/^(?:your crew (?:has|must have) )?(\d\+? [^.;]+ characters)$/i);
+    var each = condition.other.match(/^there is an? ([^.;]+) character in your crew$/i);
+    var counts = each ? { groups: [ parseEach(each[1]) ], other: '' } : match && parseCounts(match[1]);
+    if (!counts || !condition.groups.length || counts.other || counts.groups.some(function(group) { return group.fight; })) return condition;
+    var key = condition.needsOther ? 'required' : 'groups';
+    counts.groups.forEach(function(group) { group.ofCrew = true; });
+    // Alternatives in a list that is needed as well are not possible in `required`.
+    if (condition.needsOther && counts.groups.length > 1) return condition;
+    condition[key] = (condition[key] || [ ]).concat(counts.groups);
+    condition.other = '';
+    return condition;
 };
 
 /**
@@ -386,6 +443,7 @@ CrewCheck.getConditions = function(id) {
         .concat(parseAbility('Captain', details.captain, true))
         .concat(parseAbility('Special', details.special, false))
         .concat(getTexts(tandem.characterCondition).map(function(text) { return parseCriteria('Super Tandem', text); }));
+    conditions.forEach(addOtherCounts);
     // Dual units repeat conditions in the texts of both characters.
     var seen = { };
     return conditions.filter(function(condition) {
@@ -432,8 +490,8 @@ var count = function(group, members) {
  */
 CrewCheck.evaluate = function(condition, crew, slot, supports) {
     supports = supports || [ ];
-    var members = (condition.ownCaptain ? crew.slice(0, 1) : crew).filter(Boolean);
     var countGroup = function(group) {
+        var members = (condition.ownCaptain && !group.ofCrew ? crew.slice(0, 1) : crew).filter(Boolean);
         var support = [ supports[slot] ].filter(Boolean);
         return Object.assign({ }, group, count(group, !group.support ? members : group.support === 'only' ? support : members.concat(support)));
     };
@@ -448,12 +506,13 @@ CrewCheck.evaluate = function(condition, crew, slot, supports) {
         return [ { id: id, effects: getSpecialEffects(id) } ]
             .concat(supports[i] ? { id: supports[i], effects: parseEffects(getActiveSupport(supports[i], id)) } : [ ]);
     }));
-    var buffs = parsed ? parsed.options.map(function(option) {
+    var alternatives = (parsed || [ ]).map(function(options) { return options.map(function(option) {
         var buff = Object.assign({ }, option, getBestBuff(sources, option.name));
         buff.isLikely = buff.value > 0 && buff.value >= (option.min || 0);
         return buff;
-    }) : [ ];
-    var hasBuffs = parsed && buffs[parsed.all ? 'every' : 'some'](function(buff) { return buff.isLikely; });
+    }); });
+    var buffs = flatten(alternatives);
+    var hasBuffs = alternatives.some(function(needed) { return needed.every(function(buff) { return buff.isLikely; }); });
     buffs.forEach(function(buff) { buff.isMissing = !hasBuffs && !buff.isLikely; });
     var status;
     if (condition.captainOnly && slot > 1) status = 'missing';
@@ -557,6 +616,10 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
                     condition.note = 'Only works as captain.';
                     return;
                 }
+                condition.buffs.forEach(function(buff) {
+                    var multiplier = CrewCheck.getBuffFilter(buff.name, buff.min).multiplier;
+                    buff.searchTitle = 'Find specials with ' + buff.name.replace(/[\[\]]/g, '') + (multiplier ? ' of ' + buff.min + 'x or more' : '');
+                });
                 condition.helpers = condition.status === 'met' ? [ ] : condition.buffs.filter(function(buff) { return buff.value || buff.isMissing; });
                 if (condition.other && (condition.needsOther || condition.status !== 'met')) {
                     condition.note = !condition.groups.length ? condition.other : (condition.needsOther ? 'and ' : 'or ') +
@@ -655,7 +718,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
     };
     // A search replaces the one before, all filters together would find nothing.
     var clearBuffFilters = function() {
-        Object.keys(BUFF_FILTERS).forEach(function(name) {
+        Object.keys(BUFFS).concat('Territory: Crew').forEach(function(name) {
             var filter = CrewCheck.getBuffFilter(name);
             $rootScope.filters.custom.special[filter.group].matchers[filter.matcher].enabled = false;
         });

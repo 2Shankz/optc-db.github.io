@@ -249,6 +249,9 @@ describe("Crew check", () => {
         expect(check(both, [SLASHER, ZORO], [LUFFY])).toMatchObject({ status: "met", groups: [{ have: 2 }], required: [{ have: 1 }] })
         expect(check(both, [SLASHER, ZORO], []).status).toBe("missing")
         expect(check(both, [SLASHER], [LUFFY]).status).toBe("missing")
+        const enemies = "If enemies have Barrier when the special is activated and a [DEX] character is supporting this character, boosts ATK by 2x."
+        expect(check(enemies, [LUFFY], []).status).toBe("missing")
+        expect(check(enemies, [], [LUFFY]).status).toBe("unsure")
         // The same crew, once alone, once with a [DEX] and once with an [INT] support.
         expect(CrewCheck.getConditions(4627).filter(condition => condition.section === "Special").map(condition => condition.required.length)).toEqual([0, 1, 1])
     })
@@ -261,6 +264,42 @@ describe("Crew check", () => {
         expect(getBoost(4679, "Orb Effect: Boost", [LUFFY]).members).toMatchObject([{ value: 3, turns: 3 }])
         // Needs 3+ of some tags.
         expect(getBoost(4679, "Base ATK Boost")).toBe(undefined)
+    })
+
+    test("territories that the crew brings", () => {
+        const DEX_FIELD = addDetails({ special: "Applies Territory: [DEX] to the field for 2 turns." })
+        const FIGHTER_FIELD = addDetails({ special: "Applies Territory: Fighter to the field for 2 turns." })
+        const CREW_FIELD = addDetails({ special: "Applies Territory: Crew to the field for 2 turns." })
+        const special = "If field has Territory: [DEX] and Fighter or Territory: Crew when the special is activated, boosts ATK by 2x."
+        expect(check({ special }, [null, DEX_FIELD]).status).toBe("unsure")
+        expect(check({ special }, [null, DEX_FIELD, FIGHTER_FIELD]).status).toBe("likely")
+        expect(check({ special }, [null, CREW_FIELD]).status).toBe("likely")
+        expect(window.matchers.special["Boost Damage and Stats"].Territory.submatchers[CrewCheck.getBuffFilter("Territory: [DEX]").option].description).toBe("DEX")
+    })
+
+    test("more buffs, found with the filters of the sidebar", () => {
+        const bring = special => addDetails({ special })
+        const superOf = text => ({ superSpecialCriteria: "Can be launched as crewmate. " + text })
+        const status = (text, special) => check(superOf(text), [null, bring(special)]).status
+        expect(status("When your crew has a HP Guard buff", "Activates HP Guard of 50% effect for 2 turns.")).toBe("likely")
+        expect(status("your team must have an End of Turn Healing buff applied", "Recovers 5,000 HP at the end of the turn for 3 turns.")).toBe("likely")
+        expect(status("your crew must have Chain Addition or Chain Multiplication", "Boosts ATK of all characters by 2x for 1 turn.")).toBe("unsure")
+        const marcus = "If your crew has a HP Overfill buff or a Status ATK Boost buff with an effect of 6x or more"
+        expect(status(marcus, "Boosts ATK against delayed enemies by 6.5x for 1 turn.")).toBe("likely")
+        expect(status(marcus, "Boosts ATK against delayed enemies by 3x for 1 turn.")).toBe("unsure")
+    })
+
+    test("counts characters next to a list", () => {
+        const each = { captain: "If your crew has 2+ Slasher characters and there is a [STR] and [DEX] character in your crew, boosts ATK by 2x." }
+        expect(check(each, [SLASHER, ZORO])).toMatchObject({ status: "met", required: [{ have: 2, count: 2 }] })
+        expect(check(each, [SLASHER, SLASHER]).status).toBe("missing")
+        const list = "any 1" + LIST + "Nami, Roronoa Zoro"
+        const both = { superSpecialCriteria: "Can be launched as crewmate. Your crew must have 2+ Slasher or Striker characters, and your crew must consist of " + list }
+        expect(check(both, [NAMI, SLASHER, ROYAL])).toMatchObject({ status: "met", required: [{ have: 2 }] })
+        expect(check(both, [NAMI, SLASHER]).status).toBe("missing")
+        const either = { superSpecialCriteria: "Can be launched as crewmate. Your crew must have 2 Slasher or Striker characters; or your crew must consist of " + list }
+        expect(check(either, [FIGHTER, SLASHER, ROYAL]).status).toBe("met")
+        expect(check(either, [NAMI]).status).toBe("met")
     })
 
     test("real characters", () => {

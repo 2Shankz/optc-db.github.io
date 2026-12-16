@@ -61,8 +61,8 @@
             <div class="crew-lists">
                 <span class="crew-list" ng-repeat="group in condition.lists">
                     <span ng-if="group.word">{{group.word}}</span>
-                    <span ng-if="condition.ownCaptain && !group.support">Captain:</span>
-                    <strong ng-if="!condition.ownCaptain || group.support">{{group.have}}/{{group.count}}</strong>
+                    <span ng-if="condition.ownCaptain && !group.support && !group.ofCrew">Captain:</span>
+                    <strong ng-if="!condition.ownCaptain || group.support || group.ofCrew">{{group.have}}/{{group.count}}</strong>
                     <span ng-if="group.support === 'only'" class="crew-kind-icon" role="img" data-tip="Has to be the support of this character"
                         aria-label="As support of this character" ng-bind-html="'section-support-button' | icon"></span>
                     <span ng-if="group.each">one of each</span>
@@ -89,12 +89,11 @@
                 </div>
                 <span class="crew-list" ng-repeat="buff in condition.helpers">
                     <span ng-bind-html="buff.name | decorate"></span>
-                    <strong ng-if="buff.min || buff.value && buff.name !== 'HP Overfill'">{{buff.value}}x{{buff.min ? ' / ' + buff.min + 'x' : ''}}</strong>
+                    <strong ng-if="buff.min || buff.value > 1">{{buff.value}}x{{buff.min ? ' / ' + buff.min + 'x' : ''}}</strong>
                     <a ng-repeat="id in buff.by track by $index" ui-sref="main.search.view({ id: id })" data-tip="{{$root.crew.getName(id)}}"><img
                         class="crew-helper" unit-thumbnail="{{id}}" alt="{{$root.crew.getName(id)}}" /></a>
                     <button type="button" class="crew-search" ng-if="buff.isMissing" ng-click="$root.crew.searchBuff(buff)"
-                        title="Find specials with {{buff.name}}{{buff.min ? ' of ' + buff.min + 'x or more' : ''}}"
-                        aria-label="Find specials with {{buff.name}}{{buff.min ? ' of ' + buff.min + 'x or more' : ''}}"><i class="material-icons">search</i></button>
+                        title="{{buff.searchTitle}}" aria-label="{{buff.searchTitle}}"><i class="material-icons">search</i></button>
                 </span>
             </div>
         </div>
