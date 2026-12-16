@@ -550,6 +550,34 @@
     grid-template-columns: 1fr 1fr;
 }
 
+#rarity-filter .icon-filters {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* The number of stars, the star of the game and the plus. */
+#rarity-filter .filter {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.star::after {
+    content: "";
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0 -1px;
+    background: url(../../api/images/common/icons/rarity-star.png) center / contain no-repeat;
+    vertical-align: -0.4em;
+}
+
+#rarity-filter .filter:not(.active) .star-plus {
+    color: #ff8a3c;
+}
+
+#rarity-filter .icon-filters .filter {
+    font-size: 19px;
+}
+
 /* Icon grid for types and classes. */
 .icon-filters {
     display: grid;
@@ -601,6 +629,16 @@
     display: none;
 }
 
+.filter-tabs-2 > .filter-tab > .filter-header {
+    padding-block: 8px;
+    font-size: 17px;
+}
+
+.filter-tabs-2 > .filter-tab > .filter-header .game-icon {
+    height: 32px;
+    margin-right: 4px;
+}
+
 /* The filters of a group, as many side by side as fit. An active one gets a whole line for its options. */
 .filter-group > .collapse.in,
 .filter-group > .collapsing {
@@ -626,6 +664,7 @@
 .ability-rows {
     --row-gold: color-mix(in srgb, #d8a128 75%, var(--btn-gold));
     --row-slot: color-mix(in srgb, #7a4a1c 30%, var(--bg-tertiary));
+    --row-on-gold: #2b1a05;
     padding: 4px;
     background: color-mix(in srgb, #b8762f 25%, var(--bg-secondary));
     border-block: 2px solid var(--row-gold);
@@ -635,6 +674,7 @@
 .light-mode:not(.frappe) .ability-rows {
     --row-gold: #6b4310;
     --row-slot: color-mix(in srgb, #b8762f 12%, var(--bg-primary));
+    --row-on-gold: #fff;
 }
 
 .ability-row {
@@ -729,6 +769,56 @@
     display: block;
     height: 26px;
     margin: 0 auto 3px;
+}
+
+/* Three levels inside of an ability row: the open row in gold, its groups as wooden buttons
+   and the filters of the chosen group as a plain list in a frame that has the color of their group. */
+.ability-row:has(> .in, > .collapsing) > .filter-header {
+    border-radius: 6px 6px 0 0;
+    background: color-mix(in srgb, var(--row-gold) 35%, transparent) !important;
+    box-shadow: none;
+}
+
+.ability-row:has(> .in, > .collapsing) .ability-label {
+    color: var(--text-primary);
+}
+
+.ability-rows .filter-tabs {
+    gap: 4px;
+    padding: 4px 0 6px;
+}
+
+#leftContainer .ability-rows .filter-group > .filter-header {
+    border: 1px solid color-mix(in srgb, var(--row-gold) 55%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, #b8762f 45%, var(--bg-secondary)) !important;
+    color: var(--text-primary) !important;
+}
+
+#leftContainer .ability-rows .filter-group:has(> .in, > .collapsing) > .filter-header {
+    border-color: var(--row-gold);
+    background: var(--row-gold) !important;
+    box-shadow: none;
+    color: var(--row-on-gold) !important;
+}
+
+.ability-rows .filter-group > .collapse.in,
+.ability-rows .filter-group > .collapsing {
+    gap: 0 8px;
+    padding: 4px;
+    border: 2px solid var(--row-gold);
+    border-radius: 6px;
+    background: var(--bg-tertiary);
+}
+
+#leftContainer .ability-rows .filter-group > div > .filter:not(.active) {
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    background: none;
+}
+
+#leftContainer .ability-rows .filter-group > div > .filter:not(.active) > .filter-name:not(:hover) {
+    background: none !important;
 }
 
 /* Filter rows with a fixed icon column, so the names line up. */

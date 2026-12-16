@@ -248,7 +248,7 @@
         { id: 'tmkc-filter', categories: ['globalTM', 'globalKC', 'globalPKA', 'comodorevsempress'] },
         { id: 'type-filter', categories: ['types'] },
         { id: 'class-filter', categories: ['classes', 'dualUnits', 'vsUnits', 'superTypeUnits', 'exSuperUnits', 'classInclusive', 'noSingleClass', 'nodualUnits'] },
-        { id: 'rarity-filter', categories: ['stars'], niche: true },
+        { id: 'rarity-filter', categories: ['stars'] },
         { id: 'tag-filter', categories: ['tags', 'tagsStrict'] },
         // `banner` never reaches activeFilters: it is not an exclusiveFilterLabels key.
         { id: 'drop-filter', categories: ['drop', 'server', 'rr', 'socket', 'inkable', 'shop', 'farmable', 'nonFarmable'], extras: ['banner'], niche: true },
@@ -524,6 +524,8 @@
       var isRareClass = function (name) { return name === "Evolver" || name === "Booster"; };
       $scope.moreClasses = window.availableClasses.filter(isRareClass);
       $scope.mainClasses = window.availableClasses.filter(function (name) { return $rootScope.classic || !isRareClass(name); });
+      $scope.mainStars = $rootScope.classic ? [] : ['5', '5+', '6', '6+'];
+      $scope.moreStars = ['1', '2', '3', '4', '4+', '5', '5+', '6', '6+'].filter(function (stars) { return $scope.mainStars.indexOf(stars) < 0; });
       $scope.showsClassOptions = function () {
         var filters = $rootScope.filters;
         return $rootScope.classic || filters.classes.length > 0 || filters.classInclusive || filters.noSingleClass;
