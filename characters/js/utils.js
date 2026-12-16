@@ -547,6 +547,34 @@ CharUtils.getSortOptions = function (columns) {
     return options;
 };
 
+/**
+ * EX Super in the game: the Super Special makes at least two types or classes super at once, e.g. "transforms [INT]
+ * characters into Super [INT] characters, and transforms Cerebral characters into Super Cerebral characters".
+ * The data has no field for it.
+ */
+CharUtils.isExSuper = function (id) {
+    var details = window.details[id];
+    if (!details || !details.superSpecial) return false;
+    var names = [ 'STR', 'DEX', 'QCK', 'PSY', 'INT' ].concat(window.availableClasses).join('|');
+    // Not "Super [STR] orbs".
+    var matches = JSON.stringify(details.superSpecial).match(new RegExp('Super \\[?(' + names + ')(?!\\]? orb)', 'g'));
+    return new Set(matches).size > 1;
+};
+
+/**
+ * Sorts by name and groups by first letter.
+ * @param {Object[]} items Objects with a `name`
+ * @returns {Object[]} One {letter, items} per letter
+ */
+CharUtils.groupByLetter = function (items) {
+    var groups = {};
+    items.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); }).forEach(function (item) {
+        var letter = item.name[0].toUpperCase();
+        (groups[letter] = groups[letter] || { letter: letter, items: [] }).items.push(item);
+    });
+    return Object.values(groups);
+};
+
 // Mutates the filters object in place so all scopes keep their reference.
 CharUtils.resetFilters = function (filters) {
     if (!filters) return;

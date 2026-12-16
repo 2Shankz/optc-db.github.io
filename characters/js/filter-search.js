@@ -49,7 +49,7 @@ FilterSearch.buildIndex = function() {
     window.availableClasses.forEach(function(name) {
         add({ area: 'Class', name: name, icon: 'class-' + name, field: 'classes', value: name }, 0);
     });
-    [ [ 'dualUnits', 'dual' ], [ 'vsUnits', 'vs' ], [ 'superTypeUnits', 'super' ] ].forEach(function(x) {
+    [ [ 'dualUnits', 'dual' ], [ 'vsUnits', 'vs' ], [ 'superTypeUnits', 'super' ], [ 'exSuperUnits', 'ex' ] ].forEach(function(x) {
         add({ area: 'Character', name: window.exclusiveFilterLabels[x[0]], icon: 'filter-' + x[1], field: x[0], value: true }, 0);
     });
     STARS.forEach(function(stars) {
@@ -115,7 +115,8 @@ var matchWord = function(index, word) {
 /**
  * @param {Object} index Result of `FilterSearch.buildIndex`
  * @param {string} query Text in the search box
- * @returns {Object[]} The best entries that match every word of the query, in any order
+ * @returns {Object[][]} The best filters that match every word of the query, in any order. One list per filter with
+ * its entry for each ability that has it, e.g. Captain and Special.
  */
 FilterSearch.search = function(index, query) {
     // Operators ("type:str", "cost>20") and IDs only belong to the table search.
@@ -162,15 +163,21 @@ FilterSearch.search = function(index, query) {
         results.push({ entry: entry, typos: typos, other: entry.rank > 2, distance: distance });
     });
 
-    return results.sort(function(a, b) {
+    var filters = new Map();
+    results.sort(function(a, b) {
         return a.typos - b.typos || a.other - b.other || a.distance - b.distance || a.entry.rank - b.entry.rank;
-    }).slice(0, MAX_SUGGESTIONS).map(function(result) { return result.entry; });
+    }).forEach(function(result) {
+        var key = result.entry.name + '|' + result.entry.group;
+        if (!filters.has(key)) filters.set(key, [ ]);
+        filters.get(key).push(result.entry);
+    });
+    return Array.from(filters.values()).slice(0, MAX_SUGGESTIONS);
 };
 
 /**
  * Turns a suggested filter on, with the same state as a click in the sidebar.
  * @param {Object} filters `$rootScope.filters`
- * @param {Object} entry One of the results of `FilterSearch.search`
+ * @param {Object} entry One of the entries in the results of `FilterSearch.search`
  */
 FilterSearch.apply = function(filters, entry) {
     if (entry.field) {
@@ -197,7 +204,7 @@ FilterSearch.apply = function(filters, entry) {
 
 window.FilterSearch = FilterSearch;
 
-angular.module('optc').run(function($rootScope, $state) {
+angular.module('optc').run(function($rootScope, $state, $timeout) {
     var index = null;
 
     $rootScope.suggestFilters = function(query) {
@@ -205,7 +212,22 @@ angular.module('optc').run(function($rootScope, $state) {
         return FilterSearch.search(index, query);
     };
 
-    $rootScope.applySuggestion = function(entry) {
+    // Opens the list again for the text in the search box, e.g. after a tap beside it has closed the list.
+    $rootScope.showSuggestions = function() {
+        var picker = document.getElementById('picker');
+        picker.focus();
+        // After the click, which closes the list, has reached the document.
+        $timeout(function() {
+            var model = angular.element(picker).controller('ngModel');
+            var query = model.$viewValue;
+            // uib-typeahead only looks for matches when the text changes.
+            model.$setViewValue('');
+            model.$setViewValue(query);
+        });
+    };
+
+    $rootScope.applySuggestion = function(suggestion) {
+        var entry = suggestion.chosen || suggestion[0];
         // The sidebar filters with the query of the URL, which follows the search box with a delay.
         // Empty it first, otherwise the table stays filtered by the text that was just replaced.
         $state.go('.', { query: '' }, { notify: false, reload: false }).finally(function() {

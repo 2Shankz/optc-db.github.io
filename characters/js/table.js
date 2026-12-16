@@ -794,6 +794,7 @@
             return false;
         } else return false;
       }
+      if (filters.exSuperUnits && !CharUtils.isExSuper(unitNum)) return false;
       if (filters.nodualUnits) {
         if (unit.type.length == 2) return false;
       }

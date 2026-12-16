@@ -1007,7 +1007,8 @@ i.material-icons-chevron-rotated {
     white-space: nowrap;
 }
 
-.classic .game-icon, .classic .filter-icon, .classic .ability-slot, .classic .phone-only {
+.classic .game-icon, .classic .filter-icon, .classic .ability-slot, .classic .phone-only,
+.classic .search-icon, .classic .search-count, .classic .tag-letters, .classic .tag-letter {
     display: none !important;
 }
 

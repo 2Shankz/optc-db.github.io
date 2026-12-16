@@ -28,20 +28,35 @@
     display: block;
 }
 
-.suggestion-area {
-    flex: 0 0 8em;
-    font-weight: bold;
-    white-space: normal;
-}
-
 .suggestion-name {
-    flex: 1 1 auto;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-weight: bold;
+}
+
+/* The abilities that have this filter, each one can be picked. */
+.suggestion-areas {
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: flex-end;
+    gap: 4px;
+    padding-left: 16px;
+}
+
+.suggestion-area {
+    padding: 2px 9px;
+    border: 1px solid var(--border-tertiary);
+    border-radius: 11px;
+    font-size: 12px;
+}
+
+.suggestion-area:hover, .suggestion-areas:not(:hover) > .suggestion-area:first-child:not(:only-child) {
+    color: var(--filter-active-text);
+    background: var(--filter-active);
+    border-color: transparent;
 }
 
 .suggestion-group {
-    padding-left: 16px;
     font-size: 12px;
     color: var(--text-tertiary);
 }
@@ -63,12 +78,32 @@
     pointer-events: none;
 }
 
+.no-characters button {
+    margin-top: 12px;
+    padding: 9px 18px;
+    color: var(--filter-active-text);
+    background: var(--filter-active);
+    border: 0;
+    border-radius: 20px;
+    font-weight: bold;
+    pointer-events: auto;
+}
+
 @media (max-width: 768px) {
-    .suggestion-area {
-        flex-basis: 5em;
+    .filter-suggestions > li {
+        flex-wrap: wrap;
     }
 
-    .suggestion-group {
-        display: none;
+    /* On a line of their own, below the name. */
+    .suggestion-areas:not(:has(> :only-child)) {
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-left: 38px;
+    }
+
+    .suggestion-area {
+        padding: 5px 12px;
+        border-radius: 16px;
     }
 }

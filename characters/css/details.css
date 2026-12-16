@@ -34,32 +34,32 @@
     background: #17110c;
 }
 
-.frame-art .slot.responsive {
-    display: block;
-    height: auto;
-    margin: 0;
-    /* Tall images have a wide transparent margin, a square cuts it off. */
-    aspect-ratio: max(var(--image-ratio, 1.25), 1);
-    background-size: 0 0;
+.frame-image {
+    container-type: inline-size;
     cursor: zoom-in;
 }
 
-/* The images have torn, transparent edges: a blurred copy behind them fills the frame. */
-.frame-art .slot.responsive::before,
-.frame-art .slot.responsive::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: inherit;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 106%;
+/* Tall images have a wide transparent margin, a square cuts it off. */
+.frame-image img {
+    display: block;
+    width: 100%;
+    max-height: 100cqi;
+    aspect-ratio: auto 5 / 4;
+    object-fit: cover;
+    transform: scale(1.06);
 }
 
-.frame-art .slot.responsive::before {
-    background-size: cover;
+/* The images have torn, transparent edges: a blurred copy behind them fills the frame. */
+.frame-image .frame-backdrop {
+    position: absolute;
+    inset: 0;
+    height: 100%;
     filter: blur(14px) brightness(0.55);
     transform: scale(1.35);
+}
+
+.frame-image img:last-child {
+    position: relative;
 }
 
 /* Clicks between the labels open the image. */

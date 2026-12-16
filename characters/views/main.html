@@ -1,7 +1,7 @@
 <input type="checkbox" id="burgerMenuState" ng-model="$root.filtersOpen" />
 
 <!-- On phones a sheet that slides up from behind the toolbar. -->
-<div id="leftContainer" ng-class="{ open: $root.filtersOpen }">
+<div id="leftContainer" ng-class="{ open: $root.filtersOpen, 'more-open': $root.moreFilters }">
     <button type="button" class="sheet-handle phone-only" sheet-handle ng-click="$root.filtersOpen = false"
         aria-label="Close filters"></button>
     <ng-include src="'views/sidebar.html'" ng-controller="SidebarCtrl"></ng-include>
@@ -28,15 +28,18 @@
         <i class="material-icons">more_horiz</i>
     </button>
 
+    <i class="material-icons search-icon" aria-hidden="true">search</i>
     <!-- The model of a suggestion is '', so selecting one empties the search box. -->
-    <input type="text" id="picker" placeholder='Name or effect, e.g. "boost free spirit"' role="combobox"
-        ng-model="query" auto-focus ng-focus="$root.filtersOpen = false"
+    <input type="text" id="picker" placeholder='Name, tag or effect, e.g. "boost free spirit"' role="combobox"
+        ng-model="query" auto-focus ng-focus="$root.filtersOpen = false" ng-click="showSuggestions()"
         uib-typeahead="'' as s for s in suggestFilters($viewValue)" typeahead-on-select="applySuggestion($item)"
-        typeahead-popup-template-url="filter-suggestions.html" typeahead-min-length="2" typeahead-focus-first="false" typeahead-append-to-body="$root.classic" typeahead-no-results="noSuggestions">
+        typeahead-popup-template-url="filter-suggestions.html" typeahead-min-length="2" typeahead-focus-first="false" typeahead-append-to-body="$root.classic">
 
     <button type="button" id="clearQuery" ng-if="query" ng-click="clearQuery()" title="Clear search">
         <i class="material-icons" style="color: red;">close</i>
     </button>
+
+    <span class="search-count">{{table.data.length | number}} units</span>
 
     <button type="button" class="tool" ng-click="query = getRandChar();" title="Random character">
         <i class="material-icons">shuffle</i><span class="phone-only">Random</span>
@@ -82,7 +85,7 @@
     <character-table></character-table>
     <div class="no-characters" role="status" ng-if="query && table.data.length === 0">
         No characters found for "{{query}}".
-        <div ng-if="noSuggestions === false">To search by effect, pick one of the filters suggested while you type.</div>
+        <div ng-if="suggestFilters(query).length"><button type="button" ng-click="showSuggestions()">Show matching filters</button></div>
     </div>
 </div>
 
@@ -94,10 +97,14 @@
         <li ng-repeat="match in matches track by $index" id="{{::match.id}}" role="option" aria-selected="{{isActive($index)}}"
             ng-class="{ active: isActive($index) }" ng-click="selectMatch($index)"
             ng-mousemove="selectActive($index)">
-            <span class="filter-icon" ng-bind-html="match.model.icon"></span>
-            <span class="suggestion-area">{{match.model.area}}</span>
-            <span class="suggestion-name">{{match.model.name}}</span>
-            <span class="suggestion-group" ng-if="match.model.group && match.model.group != 'Uncategorized'">{{match.model.group}}</span>
+            <span class="filter-icon" ng-bind-html="match.model[0].icon"></span>
+            <span class="suggestion-name"
+                ng-class="!$root.classic && match.model[0].field === 'tags' ? 'unit-tag tag-category-' + match.model[0].value.category : ''">{{match.model[0].name}}</span>
+            <span class="suggestion-group" ng-if="match.model[0].group && match.model[0].group != 'Uncategorized'">{{match.model[0].group}}</span>
+            <!-- The click goes on to the row, which applies the chosen one. A click beside them and Enter on a selected row take the first. -->
+            <span class="suggestion-areas">
+                <span class="suggestion-area" ng-repeat="entry in match.model" ng-click="match.model.chosen = entry">{{entry.area}}</span>
+            </span>
         </li>
     </ul>
 </script>

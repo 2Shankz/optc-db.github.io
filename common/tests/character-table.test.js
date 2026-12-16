@@ -22,6 +22,21 @@ describe('Utils.splitUnitName', () => {
     })
 })
 
+describe('CharUtils.isExSuper', () => {
+    // As listed in the character introductions on optc-ww.channel.or.jp.
+    it.each([
+        [4491, "a type and a class"], [4631, "two types"], [4629, "two classes"], [4506, "two types"],
+    ])('finds %i with %s', id => {
+        expect(CharUtils.isExSuper(id)).toBe(true)
+    })
+
+    it.each([
+        [4493, "one type"], [4268, "one of two types"], [4469, "a VS Special"], [1, "no Super Special"],
+    ])('leaves out %i with %s', id => {
+        expect(CharUtils.isExSuper(id)).toBe(false)
+    })
+})
+
 describe('Tags in the name column', () => {
     it('merges the tags of both characters of a dual unit', () => {
         expect(DButils.getUnitTags(4521)).toEqual(["Former / Navy", "Navy Vice Admiral", "Egghead Arc", "SWORD"])

@@ -15,7 +15,7 @@ window.farmableOptions = [
 window.exclusiveFilterLabels = {
     drop: 'Drop: ', server: 'Server: ', rr: 'RR: ', socket: 'Socket: ',
     inkable: 'Inkable: ', shop: 'Shop: ',
-    dualUnits: 'Dual Units', vsUnits: 'VS Units', superTypeUnits: 'Super Class/Type',
+    dualUnits: 'Dual Units', vsUnits: 'VS Units', superTypeUnits: 'Super Class/Type', exSuperUnits: 'EX Super Units',
     classInclusive: 'Excl. other Classes', noSingleClass: 'No Single Class',
     tagsStrict: 'Match All Tags',
     noBase: 'Hide Base', noFodder: 'Hide Fodder', noEvos: 'Hide Evos',

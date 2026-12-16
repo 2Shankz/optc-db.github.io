@@ -28,8 +28,12 @@
 <!-- Frame around the image, like the Character Details of the game -->
 <section class="char-frame" id="card-details" ng-if="::!classic">
     <div class="frame-art">
-        <div class="slot responsive" decorate-slot big="true" uid="unit.id" ng-click="openBigThumbTab(unit.id)"
-            title="Open the full image"></div>
+        <!-- Images instead of backgrounds, which dark mode extensions tend to remove. -->
+        <div class="frame-image" ng-click="openBigThumbTab(unit.id)" title="Open the full image">
+            <img class="frame-backdrop" ng-src="{{::frame.image}}" alt="" />
+            <img ng-src="{{::frame.image}}" alt="{{::unit.name}}"
+                onerror="this.onerror = null; this.src = '../api/images/common/noimage.png'" />
+        </div>
         <div class="frame-classes">
             <div ng-repeat="owner in ::frame.classOwners" ng-bind-html="::(owner.class | classLabels)"></div>
         </div>

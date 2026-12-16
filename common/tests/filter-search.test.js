@@ -14,7 +14,7 @@ require("../../characters/js/filter-search")
 
 const { FilterSearch } = window
 const index = FilterSearch.buildIndex()
-const search = query => FilterSearch.search(index, query).map(entry => entry.area + ": " + entry.name)
+const search = query => FilterSearch.search(index, query).flat().map(entry => entry.area + ": " + entry.name)
 
 // Same shape as `clearFilters` builds for `$rootScope.filters`.
 const buildFilters = () => {
@@ -73,7 +73,13 @@ describe("FilterSearch.search", () => {
     })
 
     it("never suggests more than 8 filters", () => {
-        expect(search("boost")).toHaveLength(8)
+        expect(FilterSearch.search(index, "boost")).toHaveLength(8)
+    })
+
+    it("lists a filter once, with all abilities that have it", () => {
+        const boost = FilterSearch.search(index, "orb").find(entries => entries[0].name === "Orb Effect: Boost")
+        expect(boost.map(entry => entry.area)).toEqual(["Captain", "Special", "Super/VS Special", "Swap", "Support"])
+        expect(FilterSearch.search(index, "orb boost special")[0].map(entry => entry.area)).toEqual(["Special", "Super/VS Special"])
     })
 })
 
@@ -104,7 +110,7 @@ describe("FilterSearch.buildIndex", () => {
 })
 
 describe("FilterSearch.apply", () => {
-    const entry = FilterSearch.search(index, "captain atk boost free spirit")[0]
+    const entry = FilterSearch.search(index, "captain atk boost free spirit")[0][0]
     const getState = filters => filters.custom[entry.target][entry.group].matchers[entry.matcher]
     const enabledOptions = state => state.submatchers.flatMap((submatcher, i) =>
         submatcher.param ? window.matchers[entry.target][entry.group][entry.matcher].submatchers[i].description : [])
@@ -122,7 +128,7 @@ describe("FilterSearch.apply", () => {
     it("adds an option to a filter that is on", () => {
         const filters = buildFilters()
         FilterSearch.apply(filters, entry)
-        FilterSearch.apply(filters, FilterSearch.search(index, "captain atk boost striker")[0])
+        FilterSearch.apply(filters, FilterSearch.search(index, "captain atk boost striker")[0][0])
 
         expect(enabledOptions(getState(filters)).sort()).toEqual(["Free Spirit", "Striker"])
     })
@@ -144,7 +150,7 @@ describe("FilterSearch.apply", () => {
     it("turns on unit filters once", () => {
         const filters = buildFilters()
         for (const query of ["dual", "free spirit", "free spirit", "6+", "straw hat"])
-            FilterSearch.apply(filters, FilterSearch.search(index, query)[0])
+            FilterSearch.apply(filters, FilterSearch.search(index, query)[0][0])
 
         expect(filters).toMatchObject({ dualUnits: true, classes: ["Free Spirit"], stars: ["6+"] })
         // The sidebar compares tags by identity.
@@ -171,6 +177,14 @@ describe("CharUtils.getSortOptions", () => {
             "Highest Rumble DEF | def | desc",
             "Lowest Rumble DEF | def | asc",
         ])
+    })
+})
+
+describe("CharUtils.groupByLetter", () => {
+    it("sorts by name and keeps every item", () => {
+        const groups = window.CharUtils.groupByLetter([{ name: "CP9" }, { name: "bandits" }, { name: "Child" }, { name: "Baratie" }])
+        expect(groups.map(group => group.letter + ": " + group.items.map(item => item.name).join())).toEqual(["B: bandits,Baratie", "C: Child,CP9"])
+        expect(window.CharUtils.groupByLetter(window.availableTags).flatMap(group => group.items)).toHaveLength(window.availableTags.length)
     })
 })
 

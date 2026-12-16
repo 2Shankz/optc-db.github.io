@@ -2,6 +2,7 @@
 
 #queryContainer {
     position: relative;
+    overflow: visible; /* its popups stick out */
 }
 
 #burgerMenu, #burgerMenuState {
@@ -136,11 +137,7 @@
 
     #picker {
         grid-area: 4 / 1 / auto / -1;
-        height: 44px;
         margin-top: 8px;
-        padding: 0 48px 0 12px;
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
     }
 
     #queryContainer > #clearQuery {
@@ -193,7 +190,7 @@
         min-height: 32px;
     }
 
-    #leftContainer .filter-header, #leftContainer .filter.width-12:not(.custom, .tag-list > *), #leftContainer .filter-name {
+    #leftContainer .filter-header, #leftContainer .filter.width-12:not(.custom, .tag-list *), #leftContainer .filter-name {
         padding-block: 10px;
     }
 
@@ -253,15 +250,143 @@
     margin: 0 2px 0 0;
 }
 
-/* The tags look like those in the table, grouped by color. */
-.tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    padding: 6px;
+/* Search box: icon, hits and "clear" lie on top of the field. */
+.search-icon {
+    flex: none;
+    position: relative;
+    left: 14px;
+    z-index: 1;
+    width: 0;
+    font-size: 20px;
+    color: var(--accent-blue);
+    pointer-events: none;
 }
 
-#leftContainer .tag-list > .tags {
+#picker {
+    min-width: 0;
+    height: 40px;
+    padding: 0 130px 0 44px;
+    border: 1px solid var(--border-tertiary);
+    border-radius: 20px;
+    background: var(--bg-secondary);
+    font-size: 16px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+#picker:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 30%, transparent);
+}
+
+.search-count {
+    flex: none;
+    width: 82px;
+    margin-right: 14px;
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+#picker + .search-count {
+    margin-left: -96px;
+}
+
+#queryContainer > #clearQuery {
+    margin: 0 4px 0 -128px;
+    border: none;
+    background: none;
+}
+
+#clearQuery > i {
+    color: var(--text-secondary) !important;
+}
+
+#queryContainer > .tool {
+    min-width: 38px;
+    min-height: 38px;
+}
+
+.filter-suggestions {
+    min-width: min(620px, 100vw - 16px);
+    margin-top: 8px;
+    padding: 6px;
+    border-radius: 14px;
+}
+
+.filter-suggestions > li {
+    gap: 12px;
+    min-height: 40px;
+    border-radius: 9px;
+}
+
+.filter-suggestions .game-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.suggestion-name.unit-tag {
+    padding: 2px 9px;
+    border-radius: 12px;
+}
+
+/* The tags look like those in the table. The letters on the left scroll to their group. */
+.tag-browser {
+    display: flex;
+}
+
+.tag-letters {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: 26px;
+    max-height: 350px;
+    padding: 4px 0;
+    touch-action: none;
+    user-select: none;
+}
+
+.tag-letters > button {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent-blue);
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.tag-letters > button:hover {
+    color: var(--text-primary);
+    transform: scale(1.4);
+}
+
+.tag-list {
+    flex: 1;
+    position: relative;
+    padding: 6px 6px 6px 2px;
+}
+
+.tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 8px;
+}
+
+.tag-letter {
+    width: 16px;
+    color: var(--text-secondary);
+    font-weight: bold;
+    text-align: center;
+}
+
+#leftContainer .tag-list .tags {
     width: auto;
     padding: 0;
     border: none;
@@ -269,29 +394,67 @@
     font-size: 12px;
 }
 
-.tag-list > .tags > span {
+.tag-list .tags > span {
     display: block;
     padding: 2px 9px;
     border-radius: 12px;
     line-height: 20px;
 }
 
-.tag-list > .tags > span:hover {
+.tag-list .tags > span:hover {
     filter: brightness(1.2);
 }
 
 /* Once something is chosen, the others step back. */
-.tag-list:has(> .active) > .tags:not(.active) {
+.tag-list:has(.active) .tags:not(.active) {
     opacity: 0.7;
 }
 
-.tag-list > .tags.active > span {
+.tag-list .tags.active > span {
     box-shadow: inset 0 0 0 2px #fff;
 }
 
-.tag-list > .tags.active > span::before {
+.tag-list .tags.active > span::before {
     content: "\2713" / "";
     margin-right: 5px;
+}
+
+/* Order of the sections: what most searches need comes first, the rest is behind "More filters". */
+#leftContainer > ng-include {
+    display: flex;
+    flex-direction: column;
+}
+
+#leftContainer > ng-include > * {
+    flex: none;
+}
+
+.filter-tabs-2 { order: 1; }
+#tag-filter { order: 2; }
+#tmkc-filter { order: 3; }
+#more-filters { order: 4; }
+.niche { order: 5; }
+#charLog-container { order: 6; }
+
+#leftContainer:not(.more-open) .niche {
+    display: none;
+}
+
+#more-filters {
+    width: 100%;
+    border-width: 1px 0;
+}
+
+#more-filters[aria-expanded="true"] {
+    color: var(--accent);
+}
+
+#class-filter .icon-filters {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+#more-classes .icon-filters {
+    grid-template-columns: 1fr 1fr;
 }
 
 /* Icon grid for types and classes. */
@@ -508,11 +671,35 @@
 }
 
 @media (max-width: 768px) {
-    #leftContainer .tag-list > .tags {
+    .search-count {
+        display: none;
+    }
+
+    .search-icon {
+        grid-area: 4 / 1;
+        align-self: center;
+        margin-top: 8px;
+    }
+
+    #picker {
+        height: 44px;
+        padding: 0 48px 0 44px;
+        border-radius: 22px;
+    }
+
+    #queryContainer > #clearQuery {
+        margin: 8px 0 0;
+    }
+
+    .filter-suggestions {
+        margin: 0 0 8px;
+    }
+
+    #leftContainer .tag-list .tags {
         font-size: 13px;
     }
 
-    .tag-list > .tags > span {
+    .tag-list .tags > span {
         padding: 6px 11px;
         border-radius: 16px;
     }
@@ -523,9 +710,14 @@
         display: flex;
         flex-direction: column-reverse;
         max-width: none;
+        max-height: 45dvh; /* leaves room for the keyboard */
+        overflow-y: auto;
     }
 
     .filter-suggestions > li {
+        flex: none;
+        gap: 6px 12px;
+        padding-block: 8px;
         min-height: 44px;
     }
 }

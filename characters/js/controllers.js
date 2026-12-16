@@ -70,11 +70,9 @@
           $scope.$apply(function() {
             $scope.query = '';
           });
-        } else if (e.key.length === 1) {
-          $scope.$apply(function() {
-            if (!$scope.query) $scope.query = '';
-            $scope.query += e.key;
-          });
+        } else if (e.key.length === 1 && e.key !== ' ') {
+          // The letter itself then goes into the box, which also opens the suggestions.
+          document.getElementById('picker').focus();
         }
       });
 
@@ -249,15 +247,15 @@
       var filterSections = [
         { id: 'tmkc-filter', categories: ['globalTM', 'globalKC', 'globalPKA', 'comodorevsempress'] },
         { id: 'type-filter', categories: ['types'] },
-        { id: 'class-filter', categories: ['classes', 'dualUnits', 'vsUnits', 'superTypeUnits', 'classInclusive', 'noSingleClass', 'nodualUnits'] },
-        { id: 'rarity-filter', categories: ['stars'] },
+        { id: 'class-filter', categories: ['classes', 'dualUnits', 'vsUnits', 'superTypeUnits', 'exSuperUnits', 'classInclusive', 'noSingleClass', 'nodualUnits'] },
+        { id: 'rarity-filter', categories: ['stars'], niche: true },
         { id: 'tag-filter', categories: ['tags', 'tagsStrict'] },
         // `banner` never reaches activeFilters: it is not an exclusiveFilterLabels key.
-        { id: 'drop-filter', categories: ['drop', 'server', 'rr', 'socket', 'inkable', 'shop', 'farmable', 'nonFarmable'], extras: ['banner'] },
-        { id: 'exclusion-filter', categories: ['noBase', 'noFodder', 'noEvos'] },
-        { id: 'limit-container', custom: ['limit'] },
-        { id: 'cost-container', categories: ['cost'], tab: 'pve-filters' },
-        { id: 'specCapt-filter', categories: ['katakuri', 'katakuriplus', 'katakuriv2', 'TMlaw', 'carrotwanda'], tab: 'pve-filters' },
+        { id: 'drop-filter', categories: ['drop', 'server', 'rr', 'socket', 'inkable', 'shop', 'farmable', 'nonFarmable'], extras: ['banner'], niche: true },
+        { id: 'exclusion-filter', categories: ['noBase', 'noFodder', 'noEvos'], niche: true },
+        { id: 'limit-container', custom: ['limit'], niche: true },
+        { id: 'cost-container', categories: ['cost'], niche: true },
+        { id: 'specCapt-filter', categories: ['katakuri', 'katakuriplus', 'katakuriv2', 'TMlaw', 'carrotwanda'], niche: true },
         { id: 'special-container', custom: ['special'], tab: 'pve-filters', label: 'Special', icon: 'SCD' },
         { id: 'captain-container', custom: ['captain'], tab: 'pve-filters', label: 'Captain Ability', icon: 'section-captain' },
         { id: 'super-container', custom: ['superSpecialCriteria', 'superSpecial'], tab: 'pve-filters', label: 'Super/VS Special', icon: 'section-vs' },
@@ -350,10 +348,14 @@
         return missingAbilities[key];
       };
 
+      var countSections = function (condition) {
+        return filterSections.filter(condition).reduce(function (count, section) { return count + countFilters(section); }, 0);
+      };
       $scope.tabFilterCount = function (tabId) {
-        return filterSections.reduce(function (count, section) {
-          return section.tab === tabId ? count + countFilters(section) : count;
-        }, 0);
+        return countSections(function (section) { return section.tab === tabId; });
+      };
+      $scope.moreFilterCount = function () {
+        return countSections(function (section) { return section.niche; });
       };
 
       $scope.dropPanelFilterCount = function (panelId) {
@@ -435,6 +437,7 @@
         }
 
         var item = findFilterElement(filter);
+        if ((item || sectionElement).closest('.niche')) $rootScope.moreFilters = true;
         // Open collapsed ancestors (PvE/Rumble tab, nested panels, custom filter groups).
         for (var node = (item || sectionElement).parentElement; node && node !== document.body; node = node.parentElement) {
           if (node.classList.contains('collapse') && !node.classList.contains('in')) {
@@ -518,8 +521,14 @@
   app.controller(
     "SidebarCtrl",
     function ($scope, $rootScope, $state, $stateParams, $timeout) {
-      $scope.availableClasses = window.availableClasses;
-      $scope.availableTags = window.availableTags;
+      var isRareClass = function (name) { return name === "Evolver" || name === "Booster"; };
+      $scope.moreClasses = window.availableClasses.filter(isRareClass);
+      $scope.mainClasses = window.availableClasses.filter(function (name) { return $rootScope.classic || !isRareClass(name); });
+      $scope.showsClassOptions = function () {
+        var filters = $rootScope.filters;
+        return $rootScope.classic || filters.classes.length > 0 || filters.classInclusive || filters.noSingleClass;
+      };
+      $scope.tagGroups = CharUtils.groupByLetter(window.availableTags);
       $scope.farmableOptions = window.farmableOptions;
       $scope.nonFarmableOptions = window.nonFarmableOptions;
       $scope.shops = window.shops;
@@ -920,6 +929,7 @@ $scope.isSailorHybrid =
         $scope.frame = {
           name: name[0],
           subtitle: name[1],
+          image: Utils.getBigThumbnailUrl(unit.id, ".."),
           forms: forms,
           // VS units have no class of their own.
           classOwners: unit.class ? [unit] : forms,
@@ -965,6 +975,7 @@ $scope.isSailorHybrid =
         function getKind(details) {
           if (details.VSSpecial) return { icon: "filter-vs", name: "VS", section: "vsSpecial" };
           if (!details.superSpecial) return null;
+          if (CharUtils.isExSuper(id)) return { icon: "filter-ex", name: "EX Super", section: "superSpecial" };
           // e.g. "transforms [STR] characters into Super [STR] characters"
           var text = JSON.stringify(details.superSpecial);
           var kinds = [/into Super [A-Z]/.test(text) && "Class", /into Super \[/.test(text) && "Type"];

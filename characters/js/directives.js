@@ -179,12 +179,6 @@
 									return '<span>' + (data.col1 || "") + '</span>';
 								}
 							};
-							tabCol.cellClick = function(e, cell) {
-								var id = parseInt(cell.getData().col0, 10);
-								var query = $rootScope.table && $rootScope.table.parameters && $rootScope.table.parameters.query || '';
-								$state.go(".", { query: query }, { notify: false });
-								$state.go("main.search.view", { id: id, previous: [] });
-							};
 						}
 						
 						if (index === 0) {
@@ -360,6 +354,15 @@
 					},
 				});
 				
+				window.charTable.on('rowClick', function(e, row) {
+					// The last column has the checkbox of the Character Log. Selecting text ends with a click as well.
+					if (row.getCells().pop().getElement().contains(e.target) || String(window.getSelection())) return;
+					var id = parseInt(row.getData().col0, 10);
+					var query = $rootScope.table && $rootScope.table.parameters && $rootScope.table.parameters.query || '';
+					$state.go(".", { query: query }, { notify: false });
+					$state.go("main.search.view", { id: id, previous: [] });
+				});
+
 				var rebuildColumns = function() {
 					var sorters = window.charTable.getSorters().map(function(sorter) {
 						return { column: sorter.field, dir: sorter.dir };
@@ -456,7 +459,6 @@
 					var img = new Image();
 					img.onload = function() {
 						element[0].style.backgroundImage = "url(" + bigUrl + ")";
-						element[0].style.setProperty("--image-ratio", img.naturalWidth / img.naturalHeight);
 					};
 					img.onerror = function() { element[0].style.backgroundImage = "url(" + noimagePath + ")"; };
 					img.src = bigUrl;
@@ -506,6 +508,31 @@
 				};
 				handle.addEventListener("pointerup", release);
 				handle.addEventListener("pointercancel", release);
+			},
+		};
+	};
+
+	// Letters next to a list, like in the contacts of a phone: a click or a drag over them scrolls the list.
+	directives.letterIndex = function () {
+		return {
+			restrict: "A",
+			link: function (scope, element) {
+				var rail = element[0];
+				var list = rail.nextElementSibling;
+				var jump = function (letter) {
+					var group = list.querySelector('[data-group="' + letter + '"]');
+					list.scrollTop += group.getBoundingClientRect().top - list.getBoundingClientRect().top;
+				};
+				rail.addEventListener("click", function (e) {
+					if (e.target.dataset.letter) jump(e.target.dataset.letter);
+				});
+				rail.addEventListener("pointermove", function (e) {
+					if (!e.buttons) return;
+					// A touch stays with the letter it started on, so look up the one below the finger.
+					var box = rail.getBoundingClientRect();
+					var target = document.elementFromPoint(box.left + box.width / 2, e.clientY);
+					if (target && rail.contains(target) && target.dataset.letter) jump(target.dataset.letter);
+				});
 			},
 		};
 	};
