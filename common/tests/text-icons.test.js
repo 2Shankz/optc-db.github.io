@@ -36,6 +36,7 @@ describe('Icons in ability texts', () => {
         expect(shown("boosts HP of Fighter, Driven, and Free Spirit characters by 1.5x, makes [DEX], [RCV] and [TND] orbs beneficial"))
             .toBe("boosts HP of <class-Fighter><class-Driven><class-Free_Spirit> characters by 1.5x, makes <type-DEX><orb-RCV><orb-TND> orbs beneficial")
         expect(shown("a [TND] or [WANO] orb")).toBe("a <orb-TND> or <orb-WANO> orb")
+        expect(shown("applies Territory: [INT] to the field")).toBe("applies <effect-territory>: <type-INT> to the field")
     })
 
     it('shows tags in brackets in the color of their category, also shortened ones', () => {

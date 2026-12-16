@@ -138,6 +138,7 @@ window.filterIcons = {
         "Interval Healing": "HOT", "Instant Defeat": "effect-instant-defeat",
         "Maximum-Chain ATK DOWN": "effect-chain-atk-down-max", "Minimum-Chain ATK DOWN": "effect-chain-atk-down-min",
         "Melo-Melo": "effect-melo-melo", "Marked": "effect-target", "Set Target": "effect-target",
+        "Territory": "effect-territory", "Nullifies Enemy Territory": "effect-territory-enemy",
         "Target Lock": "effect-target", "Normal Attack Bypassing Enemy Buffs": "effect-bypass",
         "Orb Control: Auto": "effect-orb-change", "Orb Control: Change": "effect-orb-change",
         "Orb Control: Randomize": "effect-orb-change", "Orb Control: Switch": "effect-orb-change",
