@@ -79,9 +79,12 @@
                 </div>
                 <span class="team-list" ng-repeat="buff in condition.helpers">
                     <span ng-bind-html="buff.name | decorate"></span>
-                    <strong ng-if="buff.name !== 'HP Overfill'">{{buff.value}}x{{buff.min ? ' / ' + buff.min + 'x' : ''}}</strong>
+                    <strong ng-if="buff.min || buff.value && buff.name !== 'HP Overfill'">{{buff.value}}x{{buff.min ? ' / ' + buff.min + 'x' : ''}}</strong>
                     <img class="team-helper" ng-repeat="id in buff.by track by $index" unit-thumbnail="{{id}}" alt="{{$root.team.getName(id)}}"
                         title="{{$root.team.getName(id)}}" />
+                    <button type="button" class="team-search" ng-if="buff.isMissing" ng-click="$root.team.searchBuff(buff)"
+                        title="Find specials with {{buff.name}}{{buff.min ? ' of ' + buff.min + 'x or more' : ''}}"
+                        aria-label="Find specials with {{buff.name}}{{buff.min ? ' of ' + buff.min + 'x or more' : ''}}"><i class="material-icons">search</i></button>
                 </span>
             </div>
         </div>

@@ -177,7 +177,7 @@ FilterSearch.search = function(index, query) {
 /**
  * Turns a suggested filter on, with the same state as a click in the sidebar.
  * @param {Object} filters `$rootScope.filters`
- * @param {Object} entry One of the entries in the results of `FilterSearch.search`
+ * @param {Object} entry One of the entries in the results of `FilterSearch.search`, also with a `multiplier` like ">=8"
  */
 FilterSearch.apply = function(filters, entry) {
     if (entry.field) {
@@ -191,9 +191,13 @@ FilterSearch.apply = function(filters, entry) {
     if (!state.enabled) (state.submatchers || [ ]).forEach(function(submatcher) { delete submatcher.param; });
     state.enabled = true;
     state.submatchersOpen = true;
-    if (entry.option === undefined) return;
 
     var submatchers = window.matchers[entry.target][entry.group][entry.matcher].submatchers;
+    if (entry.multiplier) {
+        state.submatchers[submatchers.findIndex(function(submatcher) { return submatcher.description == 'Multiplier:'; })].param = entry.multiplier;
+    }
+    if (entry.option === undefined) return;
+
     var radioGroup = submatchers[entry.option].radioGroup;
     submatchers.forEach(function(submatcher, i) {
         if (radioGroup && submatcher.type == 'option' && submatcher.radioGroup == radioGroup)

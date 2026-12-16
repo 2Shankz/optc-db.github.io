@@ -5,6 +5,7 @@ import "../data/details"
 import "../data/evolutions"
 import "../data/families"
 import "../data/flags"
+import "../data/matchers"
 import "../data/tags"
 import "../data/availableClasses"
 import "../data/availableTags"
@@ -177,6 +178,20 @@ describe("Team check", () => {
         })
         expect(Object.keys(kinds).length).toBeGreaterThan(200)
         expect(wrong.map(kind => kind.value)).toEqual([])
+    })
+
+    test("missing buffs have a filter in the sidebar", () => {
+        // Imu: "or if your crew has an ATK Up or Orb Amplification buff with an effect of 8x or more"
+        const [imu] = TeamCheck.getConditions(4571)
+        const getMissing = team => TeamCheck.evaluate(imu, team, 0).buffs.filter(buff => buff.isMissing).map(buff => buff.name)
+        expect(getMissing([4571])).toEqual(["ATK UP", "Orb Amplification"])
+        expect(getMissing([4571, 4563])).toEqual([])
+        expect(TeamCheck.getBuffFilter("ATK UP", 8)).toMatchObject({ matcher: "ATK Boost", multiplier: ">=8" })
+        for (const name of ["ATK UP", "Orb Amplification", "Color Affinity", "HP Overfill"]) {
+            const { target, group, matcher } = TeamCheck.getBuffFilter(name)
+            const { submatchers } = window.matchers[target][group][matcher]
+            expect(name === "HP Overfill" || submatchers.some(submatcher => submatcher.description === "Multiplier:")).toBe(true)
+        }
     })
 
     test("real characters", () => {

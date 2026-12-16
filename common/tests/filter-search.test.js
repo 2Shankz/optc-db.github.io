@@ -148,6 +148,15 @@ describe("FilterSearch.apply", () => {
         expect(submatchers[getOption("All enemies")].param).toBe(true)
     })
 
+    it("sets the multiplier", () => {
+        const filters = buildFilters()
+        FilterSearch.apply(filters, { ...entry, option: undefined, multiplier: ">=8" })
+
+        const { submatchers } = window.matchers[entry.target][entry.group][entry.matcher]
+        expect(getState(filters).submatchers.map((submatcher, i) => submatcher.param && submatchers[i].description + submatcher.param).filter(Boolean))
+            .toEqual(["Multiplier:>=8"])
+    })
+
     it("turns on unit filters once", () => {
         const filters = buildFilters()
         for (const query of ["dual", "free spirit", "free spirit", "6+", "straw hat"])

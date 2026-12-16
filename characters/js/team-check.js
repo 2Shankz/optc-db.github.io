@@ -150,6 +150,25 @@ var BUFFS = {
     'HP Overfill': /^HP Overfill$/i
 };
 
+// The filters of the sidebar that find specials with these buffs.
+var BUFF_FILTERS = {
+    'ATK UP': 'ATK Boost',
+    'Orb Amplification': 'Orb Effect: Boost',
+    'Color Affinity': 'Color Affinity Boost',
+    'HP Overfill': 'HP Overfill Enablers'
+};
+
+/** @returns {Object} Entry for `FilterSearch.apply` that finds the specials with a buff */
+TeamCheck.getBuffFilter = function(name, min) {
+    var groups = window.matchers.special, matcher = BUFF_FILTERS[name];
+    return {
+        target: 'special',
+        group: Object.keys(groups).find(function(group) { return groups[group][matcher]; }),
+        matcher: matcher,
+        multiplier: min ? '>=' + min : undefined
+    };
+};
+
 // "ATK Up, Orb Amplification and the Color Affinity"
 var getBuffs = function(list) {
     var terms = list.split(/\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+/).map(function(term) {
@@ -323,7 +342,7 @@ var count = function(group, members) {
  * @param {Array.<?number>} [supports] IDs of the supports in the same order
  * @returns {{status: string, groups: Object[], required: Object[], buffs: Object[], activation: ?string}} "met", "missing",
  *      "unsure" or "likely" if specials or supports of the team bring it. Each group has `have`, each buff the result of
- *      `getBestBuff`. `activation` is when the support activates the Super Effect.
+ *      `getBestBuff` and `isMissing`. `activation` is when the support activates the Super Effect.
  */
 TeamCheck.evaluate = function(condition, team, slot, supports) {
     supports = supports || [ ];
@@ -348,6 +367,7 @@ TeamCheck.evaluate = function(condition, team, slot, supports) {
         return buff;
     }) : [ ];
     var hasBuffs = parsed && buffs[parsed.all ? 'every' : 'some'](function(buff) { return buff.isLikely; });
+    buffs.forEach(function(buff) { buff.isMissing = !hasBuffs && !buff.isLikely; });
     var status;
     if (condition.captainOnly && slot > 1) status = 'missing';
     else if (isMet && !(condition.other && condition.needsOther)) status = 'met';
@@ -446,7 +466,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
                     condition.note = 'Only works as captain.';
                     return;
                 }
-                condition.helpers = condition.status === 'met' ? [ ] : condition.buffs.filter(function(buff) { return buff.value; });
+                condition.helpers = condition.status === 'met' ? [ ] : condition.buffs.filter(function(buff) { return buff.value || buff.isMissing; });
                 if (condition.other && (condition.needsOther || condition.status !== 'met')) {
                     condition.note = !condition.groups.length ? condition.other : (condition.needsOther ? 'and ' : 'or ') +
                         condition.other.replace(/^(When|On|At|If|This|Your|Can)\b/, function(word) { return word.toLowerCase(); });
@@ -529,7 +549,21 @@ window.angular.module('optc').run(function($rootScope, $state, $storage) {
         pick(null);
         update();
     };
-    team.search = setQuery;
+    // A search replaces the one before, all filters together would find nothing.
+    var clearBuffFilters = function() {
+        Object.keys(BUFF_FILTERS).forEach(function(name) {
+            var filter = TeamCheck.getBuffFilter(name);
+            $rootScope.filters.custom.special[filter.group].matchers[filter.matcher].enabled = false;
+        });
+    };
+    team.search = function(query) {
+        clearBuffFilters();
+        setQuery(query);
+    };
+    team.searchBuff = function(buff) {
+        clearBuffFilters();
+        $rootScope.applySuggestion([ TeamCheck.getBuffFilter(buff.name, buff.min) ]);
+    };
     update();
 
     // The rows of the table and the slots are created later.
