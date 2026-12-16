@@ -639,7 +639,7 @@
 				textIcons[name] = "class-" + name;
 			});
 			var names = Object.keys(textIcons).filter(function (name) {
-				return /^[\w /]+$/.test(name);
+				return /^[\w /-]+$/.test(name);
 			});
 			names.forEach(function (name) {
 				mainNames[textIcons[name]] = mainNames[textIcons[name]] || name.toLowerCase();
@@ -719,10 +719,13 @@
 		Object.keys(window.matchers[target]).forEach(function (group) {
 			// Conditions, not effects. Nearly every captain has one.
 			if (group === "Ability Requirements") return;
-			Object.keys(window.matchers[target][group]).forEach(function (name) {
+			Object.keys(window.matchers[target][group]).filter(function (name) {
+				return utils.getFilterIcon(group, name) &&
+					window.CharUtils.checkMatcher(withOption(window.matchers[target][group][name]), id);
+			}).forEach(function (name, _, names) {
+				// "Status ATK Boost: Delay" says more than "Status ATK Boost"
+				if (names.some(function (other) { return other.startsWith(name + ": "); })) return;
 				var icon = utils.getFilterIcon(group, name);
-				if (!icon) return;
-				if (!window.CharUtils.checkMatcher(withOption(window.matchers[target][group][name]), id)) return;
 				effects[icon] = effects[icon] || { icon: icon, names: [] };
 				effects[icon].names.push(group + ": " + name);
 			});

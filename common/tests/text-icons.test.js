@@ -37,6 +37,8 @@ describe('Icons in ability texts', () => {
             .toBe("boosts HP of <class-Fighter><class-Driven><class-Free_Spirit> characters by 1.5x, makes <type-DEX><orb-RCV><orb-TND> orbs beneficial")
         expect(shown("a [TND] or [WANO] orb")).toBe("a <orb-TND> or <orb-WANO> orb")
         expect(shown("applies Territory: [INT] to the field")).toBe("applies <effect-territory>: <type-INT> to the field")
+        expect(shown("converts ATK Up into a Stackable ATK Up, reduces Orb-Based Damage Reduction duration"))
+            .toBe("converts <effect-atk-up> into a <effect-stackable-atk>, reduces <effect-orb-damage-reduction> duration")
     })
 
     it('shows tags in brackets in the color of their category, also shortened ones', () => {

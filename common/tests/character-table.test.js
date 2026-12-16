@@ -82,6 +82,11 @@ describe('Icons of the ability columns', () => {
         ])
     })
 
+    it('leaves out a general effect next to its exact kind', () => {
+        expect(names(1972, "special")).toContain("Boost Damage and Stats: Status ATK Boost: Defense Reduction")
+        expect(names(1972, "special")).not.toContain("Boost Damage and Stats: Status ATK Boost")
+    })
+
     // `CharUtils.generateSearchParameters` leaves the chosen options in `window.matchers`.
     it('ignores options left over from a search', () => {
         const before = names(3253, "captain")
