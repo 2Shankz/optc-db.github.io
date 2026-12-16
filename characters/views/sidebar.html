@@ -17,6 +17,10 @@
 <div style="display: flex;">
     <div id="clear-button" class="filter-header" style="flex: 1;" ng-click="clearFilters()">Clear All</div>
     <div id="toggle-button" class="filter-header" style="flex: 1;" ng-click="toggleFilters()">Toggle All</div>
+    <div id="filter-view" role="group" aria-label="Filter design" ng-if="::!$root.classic">
+        <button type="button" title="Filters as a list" aria-pressed="{{!$root.tileFilters}}" ng-click="showTiles(false)"><i class="material-icons">view_list</i></button>
+        <button type="button" title="Filters as icon tiles" aria-pressed="{{!!$root.tileFilters}}" ng-click="showTiles(true)"><i class="material-icons">apps</i></button>
+    </div>
 </div>
 
 <!-- Event Boosters -->

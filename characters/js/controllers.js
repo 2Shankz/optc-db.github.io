@@ -12,6 +12,7 @@
 
     // Type, Class and the PvE tab stay open by default; close every other panel.
     var openByDefault = "#type-filter > .collapse, #class-filter > .collapse, #pve-filters";
+    if ($container.hasClass("tile-filters")) openByDefault += ", .ability-row > .in";
     $container.find(".collapse").not(openByDefault).collapse("hide");
     $container.find(openByDefault).collapse("show");
 
@@ -99,6 +100,12 @@
       $scope.toggleDesign = function () {
         $storage.set('optc-design', $rootScope.classic ? 'new' : 'classic');
         window.location.reload();
+      };
+
+      $rootScope.tileFilters = !$rootScope.classic && $storage.get('optc-tile-filters', false);
+      $scope.showTiles = function (tiles) {
+        $rootScope.tileFilters = tiles;
+        $storage.set('optc-tile-filters', tiles);
       };
 
       $scope.saveFuzzy = function () {
@@ -452,6 +459,8 @@
         }
 
         var applyReveal = function () {
+          // Of a tile only the name is in the layout, see css/tile-filters.css.
+          if (item && $rootScope.tileFilters) item = item.querySelector('.filter-name') || item;
           // A section without the selected kind of units (see missingAbility) stays closed.
           var visibleItem = item && item.offsetParent ? item : null;
           var focus = visibleItem || (nestedId && document.getElementById(nestedId)) || sectionElement;

@@ -4,6 +4,7 @@ import { DButils } from "./DBLoader"
 import "../../characters/js/utils"
 import "../data/availableClasses"
 import "../data/filterOptions"
+import "../data/availableTags"
 
 const filters = {}
 globalThis.angular = { module: () => ({ directive() {}, filter: (name, factory) => { filters[name] = factory() } }) }
@@ -35,6 +36,18 @@ describe('Icons in ability texts', () => {
         expect(shown("boosts HP of Fighter, Driven, and Free Spirit characters by 1.5x, makes [DEX], [RCV] and [TND] orbs beneficial"))
             .toBe("boosts HP of <class-Fighter><class-Driven><class-Free_Spirit> characters by 1.5x, makes <type-DEX><orb-RCV><orb-TND> orbs beneficial")
         expect(shown("a [TND] or [WANO] orb")).toBe("a <orb-TND> or <orb-WANO> orb")
+    })
+
+    it('shows tags in brackets in the color of their category, also shortened ones', () => {
+        const tags = text => [...filters.decorate(text).matchAll(/text-tag tag-category-(\d)" title="([^"]+)"/g)].map(match => match.slice(1))
+
+        expect(tags("4+ [Straw Hat Pirates] or [Navy] characters")).toEqual([["1", "Straw Hat Pirates"], ["1", "Former / Navy"]])
+        expect(shown("4+ [Straw Hat Pirates] or [Navy] characters")).toBe("4+ Straw Hat Pirates or Navy characters")
+        expect(shown("[AUTO+] for [Luffy]")).toBe("[AUTO+] for [Luffy]")
+    })
+
+    it('finds every tag, as no name has a word with an icon', () => {
+        expect(window.availableTags.filter(tag => DButils.addTextIcons(tag.name) !== tag.name)).toEqual([])
     })
 
     it('keeps the words of other effects with the same icon', () => {

@@ -194,7 +194,7 @@
     min-height: 62px;
     padding: 10px 8px 6px 12px;
     border-block: 2px solid var(--gold);
-    background: linear-gradient(#3a2a3c, #1b1420);
+    background: #2a2030 linear-gradient(#3a2a3c, #1b1420);
 }
 
 .frame-number {
@@ -236,7 +236,7 @@
     padding: 3px 8px 3px 4px;
     border: 2px solid #ffd76a;
     border-radius: 18px 4px 4px 18px;
-    background: linear-gradient(#d9421f, #8e1c08);
+    background: #b5321a linear-gradient(#d9421f, #8e1c08);
     font-size: 12px;
     font-weight: bold;
     line-height: 1.05;

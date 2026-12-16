@@ -81,6 +81,11 @@ filters.decorate = function() {
         if (Array.isArray(input)) { input = input[0]; }
         if (input.constructor != String) return 'N/A';
         return Utils.addTextIcons(input)
+            .replace(/\[([^\[\]<]+)\]/g, function(text, name) {
+                var tag = Utils.findTag(name);
+                return tag ? '<span class="text-tag tag-category-' + tag.category + '" title="' + tag.name + '"><span class="icon-separator">[</span>' +
+                    name + '<span class="icon-separator">]</span></span>' : text;
+            })
             .replace(/\[?(STR|DEX|QCK|PSY|INT)\]?/g, '<span class="badge text-icon $1" title="$1">' + Utils.getIcon('type-$1') + '<span class="icon-name">$1</span></span>')
             .replace(/\[(RCV|TND|EMPTY|BLOCK|SUPERBLOCK|BOMB|SUPERBOMB|PARALYSIS|RAINBOW|SEMLA|WANO|G)\]/g,
                 '<span class="badge text-icon $1" title="$1">' + Utils.getIcon('orb-$1') + '<span class="icon-name">$1</span></span>')

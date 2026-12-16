@@ -258,6 +258,7 @@ CharUtils.checkMatcher = function(matcher, id) {
 
     // 
     if (matcher.target == "potential" && window.details[id].potential) {
+        targetString = targetString.slice(); // the details view shows the original list
         if (window.details[id].lastTap) targetString.push(window.details[id].lastTap.description);
         if (window.details[id].superTandem) targetString.push(window.details[id].superTandem.description);
         if (window.details[id].rush) targetString.push(window.details[id].rush.stats);
@@ -493,16 +494,24 @@ CharUtils.getFilteredUnitIds = function () {
     return [];
 }
 
-/**
- * Whether any filter of `target` finds a unit that has `ability` (a key in `window.details`).
- * Not for target "potential": `checkMatcher` appends to those details.
- */
+/** Whether any filter of `target` finds a unit that has `ability` (a key in `window.details`). */
 CharUtils.hasMatchingUnit = function (ability, target) {
     var matchers = Object.values(window.matchers[target]).flatMap(function (group) { return Object.values(group); });
     return Object.keys(window.details).some(function (id) {
         return window.details[id].hasOwnProperty(ability) &&
             matchers.some(function (matcher) { return CharUtils.checkMatcher(matcher, Number(id)); });
     });
+};
+
+/**
+ * How many units each filter of `target` finds.
+ * @returns {Map} Filter (an entry of `window.matchers`) to number of units.
+ */
+CharUtils.countUnits = function (target) {
+    var ids = Object.keys(window.details).map(Number).filter(function (id) { return window.units[id] && window.units[id].name; });
+    return new Map(Object.values(window.matchers[target]).flatMap(Object.values).map(function (matcher) {
+        return [matcher, ids.filter(function (id) { return CharUtils.checkMatcher(matcher, id); }).length];
+    }));
 };
 
 /** Columns of the Rumble view, see `getRumbleStats` for their values. */

@@ -1,10 +1,15 @@
-<div>
+<div class="custom-filters">
+    <!-- Only with the tiles (css/tile-filters.css): scrolls to a group. -->
+    <div class="group-rail" letter-index ng-if="::!$root.classic && hasGroups">
+        <button type="button" ng-repeat="(group, matchers) in ::filterData[target]" ng-if="::group != 'Uncategorized'" data-letter="{{::group}}" title="{{::group}}"><img class="game-icon" alt="{{::group}}" loading="lazy" ng-src="../api/images/common/icons/{{::filterIcon(group)}}.png"></button>
+    </div>
+    <div class="filter-list">
     <!-- Uncategorized -->
     <div class="filter width-12 custom" ng-repeat="(name, filter) in ::filterData[target]['Uncategorized'] track by $index" data-filter-id="{{'custom-' + target + '-Uncategorized-' + name}}" ng-if="::filter.target == target" ng-class="{ active: filters.custom[target]['Uncategorized'].matchers[name].enabled }">
         <div ng-click="toggleMatcher($event, filter)" class="filter-name">
             <span class="filter-icon"><img class="game-icon" alt="" loading="lazy" ng-if="::filterIcon(filter.group, filter.name)" ng-src="../api/images/common/icons/{{::filterIcon(filter.group, filter.name)}}.png"></span>{{::filter.name}}
         </div>
-        <div class="collapse" ng-if="::filter.submatchers">
+        <div class="collapse" ng-if="::filter.submatchers" data-name="{{::filter.name}}">
             <animate-collapse class="filter width-12 custom submatchers-toggler" ng-if="::filters.custom[target]['Uncategorized'].matchers[name].submatchers.length > 5">
             </animate-collapse>
             <div ng-class="::{ collapse: filters.custom[target]['Uncategorized'].matchers[name].submatchers.length > 5 }">
@@ -36,14 +41,14 @@
     </div>
     <!-- Categorized -->
     <div class="filter-tabs">
-    <div class="filter-group filter-tab width-12" ng-repeat="(group, matchers) in ::filterData[target]" ng-if="::group != 'Uncategorized'">
+    <div class="filter-group filter-tab width-12" data-group="{{::group}}" ng-repeat="(group, matchers) in ::filterData[target]" ng-if="::group != 'Uncategorized'">
         <animate-collapse class="filter-group-header filter-header"><img class="game-icon" alt="" loading="lazy" ng-if="::filterIcon(group)" ng-src="../api/images/common/icons/{{::filterIcon(group)}}.png">{{::group}} <span class="filter-section-badge" ng-if="groupFilterCount(group)">{{groupFilterCount(group)}}</span></animate-collapse>
         <div class="collapse">
             <div class="filter width-12 custom" ng-repeat="(name, filter) in ::matchers track by $index" data-filter-id="{{'custom-' + target + '-' + group + '-' + name}}" ng-if="::filter.target == target" ng-class="{ active: filters.custom[target][group].matchers[name].enabled }">
                 <div ng-click="toggleMatcher($event, filter)" class="filter-name">
                     <span class="filter-icon"><img class="game-icon" alt="" loading="lazy" ng-if="::filterIcon(filter.group, filter.name)" ng-src="../api/images/common/icons/{{::filterIcon(filter.group, filter.name)}}.png"></span>{{::filter.name}}
                 </div>
-                <div class="collapse" ng-if="::filter.submatchers">
+                <div class="collapse" ng-if="::filter.submatchers" data-name="{{::filter.name}}">
                     <animate-collapse class="filter width-12 custom submatchers-toggler" ng-if="::filters.custom[target][group].matchers[name].submatchers.length > 5">
                     </animate-collapse>
                     <div ng-class="::{ collapse: filters.custom[target][group].matchers[name].submatchers.length > 5 }">
@@ -72,6 +77,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
     </div>
 </div>

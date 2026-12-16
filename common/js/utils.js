@@ -682,6 +682,16 @@
 		return Array.from(new Set([].concat.apply([], window.tags[id] || [])));
 	};
 
+	/**
+	 * @param {string} name As in ability texts, which shorten "Former / Navy" to "Navy".
+	 * @returns {Object|undefined} Entry of `window.availableTags`.
+	 */
+	utils.findTag = function (name) {
+		var tags = window.availableTags || []; // not every page loads them
+		return tags.find(function (tag) { return tag.name === name; }) ||
+			tags.find(function (tag) { return tag.name.split(" / ").includes(name); });
+	};
+
 	/** @returns {string} CSS class with the color of the tag's category. */
 	utils.getTagClass = function (tag) {
 		var match = window.availableTags.find(function (t) { return t.name === tag; });

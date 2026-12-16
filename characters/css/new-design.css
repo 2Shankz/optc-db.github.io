@@ -36,6 +36,9 @@
 
     /* Leaves one row of the list visible, a tap on it closes the sheet. */
     #leftContainer {
+        /* index.css places it over the whole page, where the toolbar would cover its end. */
+        position: relative;
+        inset: auto;
         align-self: end;
         height: calc(100% - 56px);
         z-index: 3;
@@ -236,6 +239,14 @@
 }
 
 .text-icon {
+    white-space: nowrap;
+}
+
+/* Tags in ability texts look like those in the table. */
+.text-tag {
+    padding: 1px 7px;
+    border-radius: 9px;
+    font-size: 0.9em;
     white-space: nowrap;
 }
 
@@ -693,6 +704,19 @@
 
     .filter-suggestions {
         margin: 0 0 8px;
+    }
+
+    /* Low enough to fit into the sheet with all letters. */
+    .tag-browser {
+        height: 320px;
+    }
+
+    .tag-letters {
+        width: 36px;
+    }
+
+    .tag-letters > button {
+        font-size: 13px;
     }
 
     #leftContainer .tag-list .tags {

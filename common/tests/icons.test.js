@@ -42,6 +42,17 @@ describe('Game icons', () => {
     })
 })
 
+describe('Filter tiles', () => {
+    it('counts the units of a filter without changing their details', () => {
+        const before = JSON.stringify(window.details)
+        const counts = window.CharUtils.countUnits("potential")
+
+        expect(counts.get(window.matchers.potential.Uncategorized.Rush)).toBeGreaterThan(0)
+        expect(counts.size).toBe(Object.values(window.matchers.potential).flatMap(Object.values).length)
+        expect(JSON.stringify(window.details) === before).toBe(true) // toBe(before) would print all of it
+    })
+})
+
 describe('Ability rows', () => {
     it('knows which abilities Dual and VS units never have', () => {
         const missing = ability => ["captain", "special", "superSpecial", "swap", "sailor", "support"]
