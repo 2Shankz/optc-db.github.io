@@ -61,6 +61,11 @@
 
     <a class="btn btn-icon tool" title="Discord" target="_blank" href="https://discord.gg/xhKT87vKX7" style="background-image: url('https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d80db9971f10a9757c99_Symbol.svg'); background-repeat: no-repeat; background-position: center; background-size: 70%;"><span class="phone-only">Discord</span></a>
 
+    <button type="button" class="tool" ng-if="::!$root.classic" ng-class="{ active: $root.team.open }" ng-click="$root.team.toggle()"
+        aria-expanded="{{$root.team.open}}" title="Team check (experimental)">
+        <i class="material-icons">groups</i><span>Team</span>
+    </button>
+
     <button type="button" id="designToggle" class="tool" ng-click="toggleDesign()"
         title="{{::$root.classic ? 'Try the new design with icons' : 'Back to the old design'}}">
         {{::$root.classic ? 'New design' : 'Old design'}}
@@ -80,6 +85,9 @@
     </span>
     <span class="clear-all-filters" ng-click="clearAllFilters()">Clear all</span>
 </div>
+
+<section id="teamPanel" aria-label="Team check" ng-if="$root.team.open"
+    ng-include="'views/team.html'"></section>
 
 <div id="tableContainer">
     <character-table></character-table>

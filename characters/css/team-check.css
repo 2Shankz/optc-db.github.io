@@ -1,0 +1,340 @@
+/* Team check: slots on the left, the conditions of the team on the right. */
+@media (max-width: 768px) {
+    #mainContainer {
+        grid-template:
+            "grid" minmax(0, 1fr)
+            "team" auto
+            "active" auto
+            "query" auto
+            / minmax(0, 1fr);
+    }
+
+    /* The sheet with the filters needs the room. */
+    #leftContainer.open ~ #teamPanel {
+        display: none;
+    }
+}
+
+#queryContainer > .tool[aria-expanded="true"] {
+    color: var(--filter-option-active-text);
+    background: var(--filter-option-active-bg);
+}
+
+#teamPanel {
+    grid-area: team;
+    display: flex;
+    gap: 12px;
+    height: clamp(90px, var(--team-height, 222px), 70vh);
+    padding: 8px;
+    border-block: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+@media (min-width: 769px) {
+    #queryContainer > .tool > .material-icons + span {
+        margin-left: 6px;
+    }
+
+    /* Floats over the list, left of the Character Log and the button with the links. */
+    #teamPanel {
+        position: fixed;
+        right: 64px;
+        bottom: 0;
+        z-index: 2;
+        width: clamp(300px, var(--team-width, 460px), 100vw - 80px);
+        height: var(--team-height, auto);
+        min-height: 90px;
+        max-height: min(var(--team-height, 50vh), 100vh - 70px);
+        border: 1px solid var(--border-color);
+        border-bottom: none;
+        border-radius: 8px 8px 0 0;
+        box-shadow: var(--elevation-2);
+    }
+
+    /* The last rows can be scrolled above it. */
+    #teamPanel ~ #tableContainer .tabulator-table {
+        margin-bottom: var(--team-height, 50vh);
+    }
+}
+
+#teamPanel button {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-secondary);
+    color: inherit;
+}
+
+#teamPanel .team-resize {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: nwse-resize;
+    touch-action: none;
+}
+
+.team-resize .material-icons {
+    font-size: 14px;
+    transform: rotate(90deg);
+}
+
+@media (max-width: 768px) {
+    #teamPanel {
+        position: relative;
+    }
+
+    #teamPanel .team-resize {
+        top: -14px;
+        left: calc(50% - 32px);
+        width: 64px;
+        height: 24px;
+        border-radius: 12px;
+    }
+
+    .team-resize .material-icons {
+        transform: rotate(-45deg);
+    }
+}
+
+/* The padding is room for the buttons that stick out of the slots. */
+.team-slots {
+    flex: none;
+    display: grid;
+    grid-template: 68px repeat(2, 54px) / repeat(2, 54px);
+    gap: 6px;
+    margin: -4px -4px 0 0;
+    padding: 4px 4px 0 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.team-slot {
+    position: relative;
+    text-align: center;
+}
+
+#teamPanel .team-pick {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.team-pick img {
+    width: 100%;
+    height: 100%;
+}
+
+#teamPanel .picking-slot .team-pick, #teamPanel .picking-support {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 2px var(--accent-blue);
+}
+
+.team-slot-name {
+    display: block;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+#teamPanel .team-remove {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+#teamPanel .team-support {
+    position: absolute;
+    top: 30px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.team-support img, .team-support .game-icon {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.team-remove .material-icons {
+    font-size: 14px;
+}
+
+.team-result {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.team-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.team-head > strong, .team-head > .unit-tag {
+    flex: none;
+}
+
+.team-head > .unit-tag {
+    margin-right: auto;
+}
+
+.team-close > .material-icons {
+    display: block;
+    font-size: 18px;
+}
+
+.team-hint {
+    margin: 6px 0;
+}
+
+.team-member {
+    padding: 4px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.team-head + .team-member {
+    margin-top: 6px;
+}
+
+.team-name {
+    font-weight: bold;
+    color: inherit;
+}
+
+.team-name img, .team-helper {
+    width: 24px;
+    height: 24px;
+}
+
+.team-note {
+    color: var(--text-secondary);
+}
+
+.team-condition {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 3px 0;
+    line-height: 22px;
+}
+
+.team-condition > .material-icons {
+    font-size: 20px;
+    line-height: 22px;
+}
+
+.team-condition.met > .material-icons {
+    color: #2e9e4f;
+}
+
+.team-condition.likely > .material-icons {
+    color: #3f97b5;
+}
+
+.team-condition.missing > .material-icons {
+    color: #d9433b;
+}
+
+.team-condition.unsure > .material-icons {
+    color: #c98a00;
+}
+
+.team-section .game-icon, .team-kind-icon .game-icon {
+    height: 20px;
+    margin: 0;
+}
+
+.team-lists {
+    flex: 1;
+    min-width: 0;
+}
+
+.team-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 4px;
+}
+
+.team-outline {
+    border: 1px solid var(--border-color);
+}
+
+.team-result .unit-tag {
+    font-size: 12px;
+    line-height: 18px;
+}
+
+#teamPanel .team-search {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 24px;
+    padding: 0;
+}
+
+.team-search .material-icons {
+    font-size: 18px;
+}
+
+#tabulator-table .team-add {
+    padding: 0;
+}
+
+.team-add button {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.team-add .game-icon {
+    height: 32px;
+    margin: 0;
+    transition: transform 0.1s;
+}
+
+.team-add button:hover .game-icon {
+    transform: scale(1.15);
+}
+
+@media (pointer: coarse) {
+    #teamPanel .team-search, .team-head button, .team-hint button, .team-list > button {
+        min-width: 44px;
+        min-height: 32px;
+    }
+
+    .team-head {
+        gap: 4px;
+    }
+
+    .team-head > .team-close {
+        min-width: 36px;
+    }
+}

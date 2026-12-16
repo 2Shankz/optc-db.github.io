@@ -264,6 +264,15 @@
 							getAbilityColumn('Captain', iconsPerLine, function(id) { return Utils.getAbilityIcons(id, 'captain'); })
 						);
 					}
+					if ($rootScope.team.open) columns.unshift({
+						title: 'To Team',
+						field: 'teamAdd',
+						width: showsCards() ? 48 : 76,
+						headerSort: false,
+						vertAlign: 'middle',
+						cssClass: 'team-add',
+						formatter: function() { return '<button type="button" title="Add to team" aria-label="Add to team">' + Utils.getIcon('team-add') + '</button>'; }
+					});
 					return columns;
 				};
 				
@@ -358,6 +367,7 @@
 					// The last column has the checkbox of the Character Log. Selecting text ends with a click as well.
 					if (row.getCells().pop().getElement().contains(e.target) || String(window.getSelection())) return;
 					var id = parseInt(row.getData().col0, 10);
+					if (e.target.closest('.team-add')) return $rootScope.$apply(function() { $rootScope.team.add(id); });
 					var query = $rootScope.table && $rootScope.table.parameters && $rootScope.table.parameters.query || '';
 					$state.go(".", { query: query }, { notify: false });
 					$state.go("main.search.view", { id: id, previous: [] });
@@ -374,6 +384,9 @@
 				};
 
 				if (!classic) {
+					$rootScope.$watch('team.open', function(isOpen, wasOpen) {
+						if (isOpen !== wasOpen) rebuildColumns();
+					});
 					[phone, window.matchMedia('(orientation: portrait)')].forEach(function(query) {
 						query.addEventListener('change', rebuildColumns);
 					});
