@@ -287,10 +287,12 @@
 					});
 				};
 				
+				var displayed = scope.table.data;
 				window.charTable = new Tabulator("#tabulator-table", {
-					data: transformData(scope.table.data),
+					data: transformData(displayed),
 					layout: "fitColumns",
 					maxHeight: "100%",
+					renderVerticalBuffer: 240, // Keep a few extra rows of icons ready while scrolling.
 					persistentLayout: false,
 					persistentSort: true,
 					initialSort: [{ column: "col0", dir: "desc" }],
@@ -396,22 +398,21 @@
 					});
 				}
 
-				scope.table.refresh = function() {
-					$rootScope.$emit("table.refresh");
-					$timeout(function() {
-						window.charTable.setData(transformData(scope.table.data));
-					});
-				};
-
-				scope.$watch('table.data', function(newData, oldData) {
-					if (newData !== oldData && window.charTable) {
-						window.charTable.setData(transformData(newData));
+				// Tabulator initializes asynchronously. A search URL may already have changed the rows.
+				window.charTable.on('tableBuilt', function() {
+					function showRows(rows) {
+						if (rows === displayed) return;
+						displayed = rows;
+						window.charTable.setData(transformData(rows));
 					}
-				}, true);
+					showRows(scope.table.data);
+					// Filtering selects existing rows, so a shallow comparison is enough.
+					scope.$watchCollection('table.data', showRows);
+				});
 
-				// Watch characterLog changes and update checkboxes
-				scope.$watch(function() { return $rootScope.characterLog; }, function(newLog) {
-					if (newLog && window.charTable) {
+				// The initial character log is already included by rowFormatter.
+				scope.$watch(function() { return $rootScope.characterLog; }, function(newLog, oldLog) {
+					if (newLog && newLog !== oldLog && window.charTable) {
 						scope.characterLog = newLog;
 						window.charTable.redraw();
 					}

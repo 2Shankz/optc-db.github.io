@@ -208,7 +208,7 @@ FilterSearch.apply = function(filters, entry) {
 
 window.FilterSearch = FilterSearch;
 
-angular.module('optc').run(function($rootScope, $state, $timeout) {
+angular.module('optc').run(function($rootScope, $timeout) {
     var index = null;
 
     $rootScope.suggestFilters = function(query) {
@@ -227,15 +227,6 @@ angular.module('optc').run(function($rootScope, $state, $timeout) {
             // uib-typeahead only looks for matches when the text changes.
             model.$setViewValue('');
             model.$setViewValue(query);
-        });
-    };
-
-    $rootScope.applySuggestion = function(suggestion) {
-        var entry = suggestion.chosen || suggestion[0];
-        // The sidebar filters with the query of the URL, which follows the search box with a delay.
-        // Empty it first, otherwise the table stays filtered by the text that was just replaced.
-        $state.go('.', { query: '' }, { notify: false, reload: false }).finally(function() {
-            FilterSearch.apply($rootScope.filters, entry);
         });
     };
 });

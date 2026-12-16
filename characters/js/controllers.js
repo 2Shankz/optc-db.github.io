@@ -12,8 +12,8 @@
 
     // Type, Class and the PvE tab stay open by default; close every other panel.
     var openByDefault = "#type-filter > .collapse, #class-filter > .collapse, #pve-filters";
-    $container.find(".collapse").not(openByDefault).collapse("hide");
-    $container.find(openByDefault).collapse("show");
+    $container.find(".collapse.in").not(openByDefault).collapse("hide");
+    $container.find(openByDefault).not(".in").collapse("show");
 
     ["cost-slider", "rumble-cost-slider"].forEach(function (id) {
       var slider = document.getElementById(id);
@@ -44,16 +44,18 @@
         }, 300);
       }
 
+      // A filter can change before the delayed URL update catches up with the input.
+      function updateSearch() {
+        $rootScope.table.parameters = CharUtils.generateSearchParameters(
+          $scope.query,
+          jQuery.extend({}, $rootScope.filters)
+        );
+      }
+
       $scope.$watch("query", function (query) {
         if (query === null || query === undefined) return;
         updateUrl(query);
-        var params = CharUtils.generateSearchParameters(
-          query,
-          jQuery.extend({}, $rootScope.filters)
-        );
-        if ($rootScope.table) {
-          $rootScope.table.parameters = params;
-        }
+        updateSearch();
       });
 
       $scope.$on("$locationChangeSuccess", function() {
@@ -83,6 +85,12 @@
 
       $scope.clearQuery = function () {
         $scope.query = "";
+      };
+
+      // Both the picker and Team Check replace the text, even before the URL catches up.
+      $rootScope.applySuggestion = function (suggestion) {
+        $scope.clearQuery();
+        FilterSearch.apply($rootScope.filters, suggestion.chosen || suggestion[0]);
       };
 
       $scope.sortOptions = CharUtils.getSortOptions($rootScope.table.columns);
@@ -472,6 +480,7 @@
             return;
           }
           $scope.activeFilters = computeActiveFilters(filters);
+          updateSearch();
         },
         true
       );
@@ -520,7 +529,7 @@
 
   app.controller(
     "SidebarCtrl",
-    function ($scope, $rootScope, $state, $stateParams, $timeout, $storage) {
+    function ($scope, $rootScope, $storage) {
       var isRareClass = function (name) { return name === "Evolver" || name === "Booster"; };
       $scope.moreClasses = window.availableClasses.filter(isRareClass);
       $scope.mainClasses = window.availableClasses.filter(function (name) { return $rootScope.classic || !isRareClass(name); });
@@ -540,29 +549,6 @@
       $scope.nonFarmableOptions = window.nonFarmableOptions;
       $scope.shops = window.shops;
       $scope.banners = window.banners;
-
-      $timeout(function () {
-        $scope.$watch(
-          "filters",
-          function (filters) {
-            if (
-              !$rootScope.filters ||
-              Object.keys($rootScope.filters).length === 0
-            )
-              return;
-            var data = jQuery.extend({}, $rootScope.filters);
-            var params = CharUtils.generateSearchParameters(
-              $state.params.query || '',
-              data
-            );
-            if ($rootScope.table) {
-              $rootScope.table.parameters = params;
-            }
-            if (!$scope.$$phase) $scope.$apply();
-          },
-          true
-        );
-      });
 
       $scope.clearFilters = function (resetUI) {
         if (!$rootScope.filters || Object.keys($rootScope.filters).length === 0) {

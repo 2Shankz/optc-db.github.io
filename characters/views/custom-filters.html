@@ -9,7 +9,7 @@
             </animate-collapse>
             <div ng-class="::{ collapse: filters.custom[target]['Uncategorized'].matchers[name].submatchers.length > 5 }">
                 <!-- Separate div.collapse from div.submatchers because .collapse needs 0 padding -->
-                <div class="width-12 submatchers">
+                <div class="width-12 submatchers" ng-if="filters.custom[target]['Uncategorized'].matchers[name].enabled">
                     <div ng-repeat="(j, submatcher) in ::filter.submatchers" class="submatcher" ng-class="::getCssClasses(submatcher)">
                         <div ng-if="::submatcher.type == 'number'" class="width-12 submatcher-number">
                             <label>
@@ -48,7 +48,7 @@
                     </animate-collapse>
                     <div ng-class="::{ collapse: filters.custom[target][group].matchers[name].submatchers.length > 5 }">
                         <!-- Separate div.collapse from div.submatchers because .collapse needs 0 padding -->
-                        <div class="width-12 submatchers">
+                        <div class="width-12 submatchers" ng-if="filters.custom[target][group].matchers[name].enabled">
                             <div ng-repeat="(j, submatcher) in ::filter.submatchers" class="submatcher" ng-class="::getCssClasses(submatcher)">
                                 <div ng-if="::submatcher.type == 'number'" class="width-12 submatcher-number">
                                     <label>

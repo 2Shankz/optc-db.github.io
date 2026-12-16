@@ -1507,15 +1507,10 @@
         Coop: "Co-Op",
       };
       $rootScope.$watch(
-        "table",
-        function (table) {
-          tableData = table;
-          if (
-            table.parameters &&
-            table.parameters.filters &&
-            table.parameters.filters.farmable
-          ) {
-            var filters = table.parameters.filters.farmable;
+        "table.parameters",
+        function (parameters) {
+          if (parameters && parameters.filters && parameters.filters.farmable) {
+            var filters = parameters.filters.farmable;
             farmableLocations = {};
             for (var key in types) {
               if (filters.hasOwnProperty(key) && filters[key] !== null)
@@ -1524,25 +1519,22 @@
             if (Object.keys(farmableLocations).length === 0)
               farmableLocations = null;
           } else farmableLocations = null;
-          if (table.refresh) table.refresh();
+          tableData.refresh();
         },
         true
       );
     });
 
-    $rootScope.$on("table.refresh", function () {
+    // A direct search URL can supply parameters before the table directive is linked.
+    tableData.refresh = function () {
       fused = null;
       if (!tableData || !tableData.parameters) return;
       var allData = $rootScope.tableOriginalData;
       if (!allData || allData.length === 0) return;
-      var filtered = allData.filter(function(row, index) {
+      tableData.data = allData.filter(function(row, index) {
         return tableFilter(null, row, index);
       });
-      tableData.data = filtered;
-      if ($rootScope.table === tableData) {
-        $rootScope.table = tableData;
-      }
-    });
+    };
 
     $rootScope.checkLog = function () {
       var temp = [];
