@@ -81,55 +81,52 @@
 }
 
 @media (max-width: 768px) {
+    #tabulator-table .tabulator-cell {
+        padding: 2px 6px;
+    }
+
     .unit-name {
         width: 100%;
-        gap: 10px;
-        font-size: 16px;
     }
 
     .unit-name .slot.small {
-        width: 60px;
-        height: 60px;
+        width: 48px;
+        height: 48px;
     }
 
-    .unit-name .unit-name-main {
+    .unit-name .unit-name-main,
+    .unit-name .unit-name-sub {
         display: flex;
         justify-content: space-between;
         gap: 8px;
+        white-space: nowrap;
     }
 
-    .unit-name-sub {
-        font-size: 13px;
+    .unit-name-main > :first-child,
+    .unit-name-sub > :first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .unit-id, .unit-facts {
+        flex: none;
         font-size: 12px;
         color: var(--text-secondary);
     }
 
+    .unit-line,
     .unit-facts {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: 2px 8px;
-        margin-top: 3px;
+        gap: 2px 6px;
     }
 
-    #tabulator-table .tabulator-cell:last-child {
-        padding: 0;
+    .unit-facts {
+        flex-wrap: wrap;
     }
 
-    .checkbox-cl {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        margin: 0;
-    }
-
-    .checkbox-cl input {
-        width: 20px;
-        height: 20px;
-        margin: 0;
+    .unit-line .unit-tags {
+        min-width: 0;
+        margin-top: 0;
     }
 }

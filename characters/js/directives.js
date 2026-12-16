@@ -59,11 +59,18 @@
 				// Phones show a card per unit instead of columns, with the chosen additional columns at its end.
 				var getFacts = function(data, dtColumns) {
 					return '<div class="unit-facts icons-only">' + getTypeLabels(data.col2) + getClassLabels(data.col3) +
-						(!rumbleView ? '<span>' + data.col6 + '★</span><span>Cost ' + data.col4 + '</span>' + (showsSockets ? '<span>Sockets ' + data.col5 + '</span>' : '') :
-							data.style ? getStyleIcon(data.style) + '<span>Cost ' + data.rumbleCost + '</span><span>SPD ' + data.spd + '</span><span>DEF ' + data.def + '</span>' : '') +
+						(!rumbleView ? '<span>' + data.col6 + '★</span>' + (showsSockets ? '<span>Sockets ' + data.col5 + '</span>' : '') :
+							data.style ? getStyleIcon(data.style) + '<span>SPD ' + data.spd + '</span><span>DEF ' + data.def + '</span>' : '') +
 						dtColumns.slice(7, -1).map(function(col, i) {
 							return '<span>' + col.title + ' ' + data['col' + (i + 7)] + '</span>';
 						}).join('') + '</div>';
+				};
+
+				// The tags fit next to the facts unless there are additional ones.
+				var getFactsAndTags = function(id, data, dtColumns, width) {
+					if (rumbleView || showsSockets || dtColumns.length > 8) return getFacts(data, dtColumns) + getTagList(id, width);
+					var icons = (data.col2 || '').split(',').length + (data.col3 || '').split('\n').length;
+					return '<div class="unit-line">' + getFacts(data, dtColumns) + getTagList(id, width - icons * 19 - 48) + '</div>';
 				};
 
 				// One line of tags. About 5px per letter, a wrong guess only shortens the pills.
@@ -168,12 +175,17 @@
 								       '" onerror="this.onerror=null; this.src=\'' + paths.jap + 
 								       '\'; this.onerror=function(){this.src=\'' + noimage + '\'};"';
 									if (classic) return image + ' style="width:40px;height:40px;vertical-align:middle;margin-right:8px;border-radius:4px;">' + name;
-									return '<div class="unit-name">' + image + '>' +
-								       '<div><div class="unit-name-main">' + parts[0] + (showsCards() ? '<span class="unit-id">' + id + '</span>' : '') + '</div>' +
-								       (parts[1] ? '<div class="unit-name-sub">' + parts[1] + '</div>' : '') +
-								       (showsCards() ? getFacts(data, dtColumns) : '') +
-								       // Thumbnail, padding and "+N".
-								       getTagList(id, cell.getColumn().getWidth() - (showsCards() ? 100 : 76)) + '</div></div>';
+									var width = cell.getColumn().getWidth();
+									var start = '<div class="unit-name">' + image + '><div><div class="unit-name-main"><span>' + parts[0] + '</span>';
+									// The widths next to the column are for thumbnail, padding and "+N".
+									if (!showsCards()) {
+										return start + '</div>' + (parts[1] ? '<div class="unit-name-sub">' + parts[1] + '</div>' : '') +
+											getTagList(id, width - 76) + '</div></div>';
+									}
+									var cost = rumbleView ? data.rumbleCost : data.col4;
+									return start + '<span class="unit-id">' + id + '</span></div>' +
+										'<div class="unit-name-sub"><span>' + (parts[1] || '') + '</span>' + (cost ? '<span class="unit-id">Cost ' + cost + '</span>' : '') + '</div>' +
+										getFactsAndTags(id, data, dtColumns, width - 88) + '</div></div>';
 								} catch (e) {
 									var data = cell.getRow().getData();
 									return '<span>' + (data.col1 || "") + '</span>';
@@ -246,10 +258,10 @@
 					})));
 
 					if (showsCards()) {
+						// The details have the checkbox of the Character Log as well.
 						columns.forEach(function(col, index) {
-							col.visible = index === 1 || index === columns.length - 1;
+							col.visible = index === 1;
 						});
-						columns[columns.length - 1].width = 44;
 					} else if (rumbleView) {
 						columns.splice(-1, 0,
 							getAbilityColumn('Ability', 4, function(id) { return Utils.getAbilityIcons(id, 'rumbleAbility'); }),
