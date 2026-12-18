@@ -196123,6 +196123,384 @@ window.details = {
             }
         ]
     },
+    4695: {//Wyper
+        captain: "Reduces [PSY], Striker, and Shooter characters' Special charge time by 1 turn at start of quest, boosts their ATK by approximately 6.25x when slots match (6x otherwise), HP by 1.3x, further increases type effect boosts that are launched by crew Specials by +0.25 (stackable with other further raising effects), and heals crew by 1x character's RCV for every PERFECT at end of turn",
+        special: "Cuts crew's HP by 90%, but deals 300x character's ATK in non-type damage to one enemy, reduces all enemies' DEF Up and Percent Damage Reduction duration by 6 turns, and boosts the type effects of normal attacks for [PSY] and Striker characters by 3x for 3 turns [If 6 Striker characters are on the crew] Further increases crew's type effect boosts by 1.2x (effect applies to type effect boost from this Special; up to a maximum 6x), and applies \"Territory: Striker class\" to the field for 1 turn",
+        specialName: "Reject That Topples Giant Jack",
+        sailor: {
+            base: "Boosts [PSY] characters' base stats by 70, and makes crew's [PSY] slots have matching slot effects",
+            level1: "Boosts character's base ATK by 300 when remaining HP is 30% or below"
+        },
+        support: [
+            {
+                Characters: "[PSY] characters",
+                description: [
+                    "Reduces damage taken from [INT] characters by 1% and adds 3% of character's base RCV to supported character's base RCV",
+                    "Reduces damage taken from [INT] characters by 2% and adds 4% of character's base RCV to supported character's base RCV",
+                    "Reduces damage taken from [INT] characters by 3% and adds 6% of character's base RCV to supported character's base RCV",
+                    "Reduces damage taken from [INT] characters by 4% and adds 8% of character's base RCV to supported character's base RCV",
+                    "Reduces damage taken from [INT] characters by 5% and adds 10% of character's base RCV to supported character's base RCV"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Acquire Potential 1: [INT] Damage Reduction",
+            "Boosts base ATK by 10",
+            "Boosts base RCV by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 20",
+            "Boosts base RCV by 10",
+            "Boosts base HP by 40",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 50",
+            "Acquire Potential 2: Pinch Healing",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 70",
+            "Boosts base RCV by 30",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 80",
+            "Acquire Sailor Ability 2: Boosts character's base ATK by 300 when remaining HP is 30% or below",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 100",
+            "Boosts base RCV by 30",
+            "Boosts base ATK by 30",
+            "Acquire Potential 3: Barrier Penetration",
+            "LOCKED WITH KEY",
+            "Boosts base HP by 100",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 100",
+            "Boosts base HP by 200",
+            "Boosts base RCV by 30",
+            "Boosts base ATK by 100",
+            "Boosts base HP by 200",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base RCV by 50"
+        ],
+        lLimit: [
+            null,
+            null,
+            null,
+            null,
+            {
+                rSuperSpecial: true
+            }
+        ],
+        potential: [
+            {
+                Name: "[INT] Damage Reduction",
+                description: [
+                    "Reduces damage taken from [INT] characters by 2%",
+                    "Reduces damage taken from [INT] characters by 3%",
+                    "Reduces damage taken from [INT] characters by 4%",
+                    "Reduces damage taken from [INT] characters by 5%",
+                    "Reduces damage taken from [INT] characters by 7%"
+                ]
+            },
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 40% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            },
+            {
+                Name: "Barrier Penetration",
+                description: [
+                    "This character's normal attack will ignore barriers if HP is above 99% at the start of the turn",
+                    "This character's normal attack will ignore barriers if HP is above 90% at the start of the turn",
+                    "This character's normal attack will ignore barriers if HP is above 70% at the start of the turn",
+                    "This character's normal attack will ignore barriers if HP is above 50% at the start of the turn",
+                    "This character's normal attack will ignore barriers"
+                ]
+            }
+        ],
+        festStats: {
+            def: 161,
+            spd: 172,
+            style: "ATK"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Normal Attack",
+            "Power Attack",
+            "Full Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "Completely evades RCV Bind/Special Bind, reduce damage taken from [INT] by 30%",
+        festAbility: [
+            "[PSY]/Striker class and [Skypiea Arc] teammates ATK Up Lv.2, SPD Up Lv.2; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, [Skypiea Arc] teammates HP Up Lv.2, DEF Up Lv.2, Special CT Speed Up Lv.1; after dealing damage, up to 20 times targets [INT]/Slasher class enemies for Special CT 1% delay, self Special CT 1% reduction; after receiving damage, up to 20 times targets \"Wyper\", \"Calgara\" and \"Mont Blanc Noland\" teammates with current HP of 10% or more for 1% healing",
+            "[PSY]/Striker class and [Skypiea Arc] teammates ATK Up Lv.3, SPD Up Lv.3; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, [Skypiea Arc] teammates HP Up Lv.3, DEF Up Lv.3, Special CT Speed Up Lv.2; after dealing damage, up to 20 times targets [INT]/Slasher class enemies for Special CT 2% delay, self Special CT 2% reduction; after receiving damage, up to 20 times targets \"Wyper\", \"Calgara\" and \"Mont Blanc Noland\" teammates with current HP of 10% or more for 2% healing",
+            "[PSY]/Striker class and [Skypiea Arc] teammates ATK Up Lv.4, SPD Up Lv.4; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, [Skypiea Arc] teammates HP Up Lv.4, DEF Up Lv.4, Special CT Speed Up Lv.3; after dealing damage, up to 20 times targets [INT]/Slasher class enemies for Special CT 3% delay, self Special CT 3% reduction; after receiving damage, up to 20 times targets \"Wyper\", \"Calgara\" and \"Mont Blanc Noland\" teammates with current HP of 10% or more for 3% healing",
+            "[PSY]/Striker class and [Skypiea Arc] teammates ATK Up Lv.5, SPD Up Lv.5; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, [Skypiea Arc] teammates HP Up Lv.5, DEF Up Lv.5, Special CT Speed Up Lv.4; after dealing damage, up to 20 times targets [INT]/Slasher class enemies for Special CT 4% delay, self Special CT 4% reduction; after receiving damage, up to 20 times targets \"Wyper\", \"Calgara\" and \"Mont Blanc Noland\" teammates with current HP of 10% or more for 4% healing",
+            "[PSY]/Striker class and [Skypiea Arc] teammates ATK Up Lv.6, SPD Up Lv.6; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, [Skypiea Arc] teammates HP Up Lv.6, DEF Up Lv.6, Special CT Speed Up Lv.5; after dealing damage, up to 20 times targets [INT]/Slasher class enemies for Special CT 5% delay, self Special CT 5% reduction; after receiving damage, up to 20 times targets \"Wyper\", \"Calgara\" and \"Mont Blanc Noland\" teammates with current HP of 10% or more for 5% healing"
+        ],
+        festSpecial: [
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.1 (11 s); targets enemies within medium range for ATK x 3.1 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.1 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 1.6 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 440 HP per interval healing (11 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.1 (12 s); targets enemies within medium range for ATK x 3.2 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.2 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 1.7 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 10 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 480 HP per interval healing (12 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.2 (13 s); targets enemies within medium range for ATK x 3.3 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.3 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 1.8 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 11 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 520 HP per interval healing (13 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.2 (14 s); targets enemies within medium range for ATK x 3.4 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.4 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 1.9 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 560 HP per interval healing (14 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.3 (15 s); targets enemies within medium range for ATK x 3.5 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.5 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 2 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 13 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 600 HP per interval healing (15 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.3 (16 s); targets enemies within medium range for ATK x 3.6 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.6 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 2.1 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 14 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 640 HP per interval healing (16 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.3 (17 s); targets enemies within medium range for ATK x 3.7 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.7 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 2.2 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 15 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 680 HP per interval healing (17 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.4 (18 s); targets enemies within medium range for ATK x 3.8 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.8 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 2.3 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 16 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 720 HP per interval healing (18 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.4 (19 s); targets enemies within medium range for ATK x 3.9 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 3.9 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 2.4 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 17 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 760 HP per interval healing (19 s)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.5 (20 s); targets enemies within medium range for ATK x 4 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 4 damage; when remaining HP is 70% or above, targets 1 high ATK enemy ignoring DEF for ATK x 2.5 damage; targets self for HP 20% reduction; when remaining HP is 40% or above, targets enemies within large range for ATK x 18 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 800 HP per interval healing (20 s)"
+            }
+        ],
+        festSuperSpecial: {
+            base: {
+                condition: "After character receives 12,000 damage",
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.6 (25 s); targets enemies within medium range for ATK x 4.5 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 4.5 damage; targets 1 high ATK enemy ignoring DEF for ATK x 3 damage, ATK x 6 damage; targets self for HP 20% reduction; targets enemies within large range for ATK x 22 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 1200 HP per interval healing (20 s)"
+            },
+            llbbase: {
+                condition: "After character receives 10,000 damage",
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.8 (30 s); targets enemies within medium range for ATK x 5 damage; if 5 or more [Skypiea Arc] characters are on the team, targets enemies within medium range for ATK x 5 damage; targets 1 high ATK enemy ignoring DEF for ATK x 3.5 damage, ATK x 8 damage; targets self for HP 20% reduction; targets enemies within large range for ATK x 25 spread damage (damage on each enemy reduced based on number of total enemies); targets self for HP 20% reduction; if \"Calgara\" or \"Mont Blanc Noland\" is on the team, targets self for 1500 HP per interval healing (20 s)"
+            }
+        }
+    },
+    4696: {//Ganfor
+        special: "Heals crew by 4,000 HP and reduces crew's Special Bind duration by 3 turns",
+        specialName: "Spear Aimed at the Lord of Evil",
+        sailor: "Boosts [PSY] characters' base ATK by 100",
+        limit: [
+            "Boosts base HP by 100",
+            "Boosts base RCV by 50",
+            "Boosts base ATK by 100",
+            "Acquire Potential 1: [INT] Damage Reduction",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 150",
+            "Boosts base RCV by 50",
+            "Boosts base HP by 150",
+            "Acquire 1 additional Socket slot",
+            "Acquire Potential 2: [PSY] Damage Reduction"
+        ],
+        potential: [
+            {
+                Name: "[INT] Damage Reduction",
+                description: [
+                    "Reduces damage taken from [INT] characters by 1%",
+                    "Reduces damage taken from [INT] characters by 2%",
+                    "Reduces damage taken from [INT] characters by 3%",
+                    "Reduces damage taken from [INT] characters by 4%",
+                    "Reduces damage taken from [INT] characters by 5%"
+                ]
+            },
+            {
+                Name: "[PSY] Damage Reduction",
+                description: [
+                    "Reduces damage taken from [PSY] characters by 1%",
+                    "Reduces damage taken from [PSY] characters by 2%",
+                    "Reduces damage taken from [PSY] characters by 3%",
+                    "Reduces damage taken from [PSY] characters by 4%",
+                    "Reduces damage taken from [PSY] characters by 5%"
+                ]
+            }
+        ],
+        festStats: {
+            def: 296,
+            spd: 124,
+            style: "DEF"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Power Attack",
+            "Heal Lv.1 (Small Range)",
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "Completely evades Special Bind, reduce damage taken from [INT] by 30％",
+        festAbility: [
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.1, DEF Up Lv.1; after receiving damage, up to 15 times targets [Skypiea Arc] teammates with current HP of 10% or more, for 3% healing, self Special CT 1% reduction; first 50 s of battle, revives [Skypiea Arc] teammates up to 2 times at 20% HP; when remaining time is less than 50 s, revives [Skypiea Arc] teammates up to 2 times at 20% HP",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.2, DEF Up Lv.2; after receiving damage, up to 15 times targets [Skypiea Arc] teammates with current HP of 10% or more, for 4% healing, self Special CT 2% reduction; first 50 s of battle, revives [Skypiea Arc] teammates up to 2 times at 25% HP; when remaining time is less than 50 s, revives [Skypiea Arc] teammates up to 2 times at 25% HP",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.3, DEF Up Lv.3; after receiving damage, up to 15 times targets [Skypiea Arc] teammates with current HP of 10% or more, for 5% healing, self Special CT 3% reduction; first 50 s of battle, revives [Skypiea Arc] teammates up to 2 times at 30% HP; when remaining time is less than 50 s, revives [Skypiea Arc] teammates up to 2 times at 30% HP",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.4, DEF Up Lv.4; after receiving damage, up to 15 times targets [Skypiea Arc] teammates with current HP of 10% or more, for 6% healing, self Special CT 4% reduction; first 50 s of battle, revives [Skypiea Arc] teammates up to 2 times at 35% HP; when remaining time is less than 50 s, revives [Skypiea Arc] teammates up to 2 times at 35% HP",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.5, DEF Up Lv.5; after receiving damage, up to 15 times targets [Skypiea Arc] teammates with current HP of 10% or more, for 7% healing, self Special CT 5% reduction; first 50 s of battle, revives [Skypiea Arc] teammates up to 2 times at 40% HP; when remaining time is less than 50 s, revives [Skypiea Arc] teammates up to 2 times at 40% HP"
+        ],
+        festSpecial: [
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.1 (16 s), DEF Up Lv.1 (16 s); targets [Skypiea Arc] teammates for 73% chance to evade damage ignoring DEF/Action Bind/RCV Bind (6 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.2 (17 s), DEF Up Lv.1 (17 s); targets [Skypiea Arc] teammates for 76% chance to evade damage ignoring DEF/Action Bind/RCV Bind (7 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.2 (18 s), DEF Up Lv.2 (18 s); targets [Skypiea Arc] teammates for 79% chance to evade damage ignoring DEF/Action Bind/RCV Bind (8 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.3 (19 s), DEF Up Lv.2 (19 s); targets [Skypiea Arc] teammates for 82% chance to evade damage ignoring DEF/Action Bind/RCV Bind (9 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.3 (20 s), DEF Up Lv.3 (20 s); targets [Skypiea Arc] teammates for 85% chance to evade damage ignoring DEF/Action Bind/RCV Bind (10 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.4 (21 s), DEF Up Lv.3 (21 s); targets [Skypiea Arc] teammates for 88% chance to evade damage ignoring DEF/Action Bind/RCV Bind (11 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.4 (22 s), DEF Up Lv.3 (22 s); targets [Skypiea Arc] teammates for 91% chance to evade damage ignoring DEF/Action Bind/RCV Bind (12 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.5 (23 s), DEF Up Lv.4 (23 s); targets [Skypiea Arc] teammates for 94% chance to evade damage ignoring DEF/Action Bind/RCV Bind (13 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.5 (24 s), DEF Up Lv.4 (24 s); targets [Skypiea Arc] teammates for 97% chance to evade damage ignoring DEF/Action Bind/RCV Bind (14 s)"
+            },
+            {
+                cooldown: 23,
+                description: "Targets [PSY]/Striker class and [Skypiea Arc] teammates for ATK Up Lv.6 (25 s), DEF Up Lv.5 (25 s); targets [Skypiea Arc] teammates for 100% chance to evade damage ignoring DEF/Action Bind/RCV Bind (15 s)"
+            }
+        ]
+    },
+    4697: {//Gedatsu
+        special: "Reduces crew's Bind duration by 3 turns and boosts Fighter and Striker characters' slot effects by 1.5x for 1 turn",
+        specialName: "Raccoon-Capturing Swamp Cloud Burger",
+        sailor: "Boosts Fighter and Striker characters' base HP by 100",
+        limit: [
+            "Boosts base ATK by 100",
+            "Boosts base HP by 100",
+            "Boosts base RCV by 50",
+            "Acquire Potential 1: [INT] Damage Reduction",
+            "Boosts base HP by 150",
+            "Boosts base RCV by 50",
+            "Boosts base ATK by 150",
+            "Boosts base HP by 150",
+            "Acquire 1 additional Socket slot",
+            "Acquire Potential 2: [PSY] Damage Reduction"
+        ],
+        potential: [
+            {
+                Name: "[INT] Damage Reduction",
+                description: [
+                    "Reduces damage taken from [INT] characters by 1%",
+                    "Reduces damage taken from [INT] characters by 2%",
+                    "Reduces damage taken from [INT] characters by 3%",
+                    "Reduces damage taken from [INT] characters by 4%",
+                    "Reduces damage taken from [INT] characters by 5%"
+                ]
+            },
+            {
+                Name: "[PSY] Damage Reduction",
+                description: [
+                    "Reduces damage taken from [PSY] characters by 1%",
+                    "Reduces damage taken from [PSY] characters by 2%",
+                    "Reduces damage taken from [PSY] characters by 3%",
+                    "Reduces damage taken from [PSY] characters by 4%",
+                    "Reduces damage taken from [PSY] characters by 5%"
+                ]
+            }
+        ],
+        festStats: {
+            def: 122,
+            spd: 170,
+            style: "DBF"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Power Attack",
+            "Heal Lv.1 (Small Range)",
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "Completely evades Special Bind, reduce damage taken from [INT] by 30％",
+        festAbility: [
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.1, SPD Up Lv.1; self DEF Up Lv.1; [Skypiea Arc] teammates DEF Up Lv.1; after receiving damage, up to 10 times targets self for 40% chance of Haste; if 5 or more [Skypiea Arc] characters are on the team, all enemies ATK Down Lv.3, Special CT Speed Down Lv.2; if 5 or more [Skypiea Arc] characters are on the team, after dealing damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 1% delay, all enemies DEF Down Lv.1; if 5 or more [Skypiea Arc] characters are on the team, after receiving damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 1% delay, all enemies SPD Down Lv.1",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.2, SPD Up Lv.2; self DEF Up Lv.1; [Skypiea Arc] teammates DEF Up Lv.2; after receiving damage, up to 10 times targets self for 42% chance of Haste; if 5 or more [Skypiea Arc] characters are on the team, all enemies ATK Down Lv.4, Special CT Speed Down Lv.2; if 5 or more [Skypiea Arc] characters are on the team, after dealing damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 2% delay, all enemies DEF Down Lv.1; if 5 or more [Skypiea Arc] characters are on the team, after receiving damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 2% delay, all enemies SPD Down Lv.1",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.3, SPD Up Lv.3; self DEF Up Lv.2; [Skypiea Arc] teammates DEF Up Lv.3; after receiving damage, up to 10 times targets self for 45% chance of Haste; if 5 or more [Skypiea Arc] characters are on the team, all enemies ATK Down Lv.5, Special CT Speed Down Lv.3; if 5 or more [Skypiea Arc] characters are on the team, after dealing damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 3% delay, all enemies DEF Down Lv.1; if 5 or more [Skypiea Arc] characters are on the team, after receiving damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 3% delay, all enemies SPD Down Lv.1",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.4, SPD Up Lv.4; self DEF Up Lv.2; [Skypiea Arc] teammates DEF Up Lv.4; after receiving damage, up to 10 times targets self for 47% chance of Haste; if 5 or more [Skypiea Arc] characters are on the team, all enemies ATK Down Lv.6, Special CT Speed Down Lv.3; if 5 or more [Skypiea Arc] characters are on the team, after dealing damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 4% delay, all enemies DEF Down Lv.1; if 5 or more [Skypiea Arc] characters are on the team, after receiving damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 4% delay, all enemies SPD Down Lv.1",
+            "[PSY]/Striker class and [Skypiea Arc] teammates HP Up Lv.5, SPD Up Lv.5; self DEF Up Lv.3; [Skypiea Arc] teammates DEF Up Lv.5; after receiving damage, up to 10 times targets self for 50% chance of Haste; if 5 or more [Skypiea Arc] characters are on the team, all enemies ATK Down Lv.7, Special CT Speed Down Lv.4; if 5 or more [Skypiea Arc] characters are on the team, after dealing damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 5% delay, all enemies DEF Down Lv.1; if 5 or more [Skypiea Arc] characters are on the team, after receiving damage, up to 10 times targets 3 enemies with high current Special CT for Special CT 5% delay, all enemies SPD Down Lv.1"
+        ],
+        festSpecial: [
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.1 (73 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.1 (73 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.3 (6 s), Special CT 11% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.1 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.1 (76 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.1 (76 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.3 (7 s), Special CT 12% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.2 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.1 (79 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.1 (79 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.3 (8 s), Special CT 13% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.3 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.2 (82 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.2 (82 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.3 (9 s), Special CT 14% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.4 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.2 (85 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.2 (85 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.4 (10 s), Special CT 15% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.5 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.2 (88 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.2 (88 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.4 (11 s), Special CT 16% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.6 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.3 (91 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.3 (91 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.4 (12 s), Special CT 17% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.7 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.3 (94 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.3 (94 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.4 (13 s), Special CT 18% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.8 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.3 (97 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.3 (97 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.4 (14 s), Special CT 19% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 3.9 damage 3 times"
+            },
+            {
+                cooldown: 20,
+                description: "Targets all enemies for DEF Down Lv.4 (100 s); targets Slasher/Shooter class enemies for Special CT Speed Down Lv.4 (100 s); if 5 or more [Skypiea Arc] characters are on the team, targets enemies with Paralysis/Halve Stats for Damage Over Time Lv.5 (15 s), Special CT 20% delay; targets self for 50% chance of Ability Bind (10 s); targets 1 high RCV enemy for ATK x 4 damage 3 times"
+            }
+        ]
+    },
     5013: {//Kung Fu Luffy
         captain: "Boosts ATK of all characters by 3.5x after the 2nd PERFECTs in a row, by 4x after the 5th PERFECTs in a row and boosts HP of all characters by 1.5x",
         special: "Deals 120x character's ATK in Typeless damage to all enemies, changes orbs of adjacent characters into Matching Orbs, boosts ATK of all characters by 1.75x for 2 turns, reduces any damage received above 5,656 HP by 97% for 2 turns and makes PERFECTs easier to hit for 2 turns",

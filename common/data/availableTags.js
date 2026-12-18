@@ -432,6 +432,10 @@ window.availableTags = [
     "category": 2
   },
   {
+    "name": "Skypiea",
+    "category": 1
+  },
+  {
     "name": "Skypiea Arc",
     "category": 4
   },

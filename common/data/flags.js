@@ -4451,6 +4451,9 @@ window.flags = {
     4692: { rr: 1, rro: 1, lrr: 1, kclrr: 1 },
     4693: { rr: 1, rro: 1 },
     4694: { rr: 1, rro: 1 },
+    4695: { rr: 1, rro: 1, lrr: 1, pflrr: 1 },
+    4696: { rr: 1, rro: 1, lrr: 1, pflrr: 1 },
+    4697: { rr: 1, rro: 1, lrr: 1, pflrr: 1 },
     //break
     5013: { rr: 1, rro: 1, global: 1 },
     5014: { rr: 1, rro: 1, global: 1 },
