@@ -131,6 +131,7 @@ body, html {
 
 #pick-link:hover {
     background: var(--bg-hover);
+    color: var(--text-primary) !important;
 }
 
 @media (hover) {
@@ -539,6 +540,7 @@ input#burgerMenuState {
         width: 100vw !important;
         max-width: 100vw !important;
         height: 100vh !important;
+        height: 100dvh !important;
         top: 0 !important;
         left: 0 !important;
         padding: 0 !important;
@@ -552,6 +554,7 @@ input#burgerMenuState {
         width: 100vw !important;
         max-width: 100vw !important;
         height: 100vh !important;
+        height: 100dvh !important;
         top: 0 !important;
         left: 0 !important;
         margin: 0 !important;
@@ -631,6 +634,7 @@ input#burgerMenuState {
     .modal-body {
         overflow-y: auto !important;
         height: calc(100vh - 50px) !important;
+        height: calc(100dvh - 50px) !important;
     }
 
     /* Hide quick-nav on mobile - it causes overflow issues */
@@ -984,6 +988,53 @@ i.material-icons-chevron-rotated {
     color: var(--type-text);
 }
 
+.class-label, .type-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* One class or type per line in the table, side by side when only icons are shown. */
+.cell-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.2;
+}
+
+/* The old design is this file without css/new-design.css: words instead of icons. */
+.classic .icon-filters .exc {
+    white-space: nowrap;
+}
+
+.classic .game-icon, .classic .filter-icon, .classic .ability-slot, .classic .phone-only,
+.classic .search-icon, .classic .search-count, .classic .tag-letters, .classic .tag-letter {
+    display: none !important;
+}
+
+/* PvE and Rumble are no tabs, all sections are in one list. */
+.classic .filter-tabs-2 > .filter-tab > .filter-header {
+    display: none;
+}
+
+.classic .filter-tabs-2 > .filter-tab > .collapse {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .pick-label {
+        display: none;
+    }
+
+    /* On two lines, so the old toolbar still fits. */
+    .classic #queryContainer > #designToggle {
+        width: 46px;
+        font-size: 11px;
+        line-height: 1;
+        white-space: normal;
+    }
+}
+
 #class-filters {
     height: 0;
     overflow: hidden;
@@ -1054,9 +1105,6 @@ i.material-icons-chevron-rotated {
 .stars-5:after  { color: var(--text-secondary); content: '\2605'; }
 
 .stars-6:before { color: var(--star-6); content: '\2605\2605\2605\2605\2605\2605'; }
-
-.star-filled { color: #f7c118; }
-.star-empty { color: #ccc; }
 
 .class.filter.active, .custom.filter.active, .drop.filter.active, .exc.filter.active {
     background: var(--filter-active);
@@ -1921,6 +1969,7 @@ unit > a {
 .tag-category-2 { background-color: rgb(87,131,27); color: white; }
 .tag-category-3 { background-color: rgb(194,47,135); color: white; }
 .tag-category-4 { background-color: rgb(4,151,138); color: white; }
+.classic .text-tag { background: none; color: inherit; }
 
 /* Dual Unit Color Coding */
 .dual-unit-group-header {
@@ -2701,6 +2750,13 @@ a { color: var(--link-color); }
     font-size: 11px;
     color: var(--text-primary);
     line-height: 1.4;
+}
+
+.active-filter-tag .filter-label {
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .active-filter-tag .filter-remove {

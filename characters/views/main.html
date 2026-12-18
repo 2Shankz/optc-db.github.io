@@ -1,42 +1,87 @@
-<input type="checkbox" id="burgerMenuState" />
+<input type="checkbox" id="burgerMenuState" ng-model="$root.filtersOpen" />
 
-<div id="leftContainer">
+<!-- On phones a sheet that slides up from behind the toolbar. -->
+<div id="leftContainer" ng-class="{ open: $root.filtersOpen, 'more-open': $root.moreFilters }">
+    <button type="button" class="sheet-handle phone-only" sheet-handle ng-click="$root.filtersOpen = false"
+        aria-label="Close filters"></button>
     <ng-include src="'views/sidebar.html'" ng-controller="SidebarCtrl"></ng-include>
 </div>
 
-<div id="queryContainer">
-    <label for="burgerMenuState" id="burgerMenu" class="material-icons" title="Toggle Menu">menu</label>
-    
-    <input type="text" id="picker" placeholder="type to filter"
-        ng-model="query" auto-focus>
+<div class="sheet-backdrop phone-only" ng-show="$root.filtersOpen" ng-click="$root.filtersOpen = false"></div>
 
-    <button type="button" ng-if="query" ng-click="clearQuery()" title="Clear search">
+<div id="queryContainer" ng-class="{ 'tools-open': toolsOpen }">
+    <label for="burgerMenuState" id="burgerMenu" class="material-icons" title="Toggle Menu">menu</label>
+
+    <button type="button" id="filterToggle" class="phone-only" ng-click="$root.filtersOpen = !$root.filtersOpen"
+        aria-controls="leftContainer" aria-expanded="{{!!$root.filtersOpen}}">
+        <i class="material-icons">{{$root.filtersOpen ? 'expand_more' : 'tune'}}</i>
+        <span ng-if="$root.filtersOpen">Show {{table.data.length | number}}</span>
+        <span ng-if="!$root.filtersOpen">Filters</span>
+        <span class="filter-section-badge" ng-if="activeFilters.length">{{activeFilters.length}}</span>
+    </button>
+
+    <!-- The symbols of the chosen order, the native menu lies over them. -->
+    <div id="sortButton" class="phone-only">
+        <i class="material-icons" aria-hidden="true">{{sort.by.icon}}</i><i class="material-icons" aria-hidden="true">{{sort.by.dir === 'asc' ? 'arrow_upward' : 'arrow_downward'}}</i>
+        <select id="sortSelect" aria-label="Sort by" ng-model="sort.by"
+            ng-options="option as option.label for option in sortOptions" ng-change="sortTable()"></select>
+    </div>
+
+    <button type="button" id="toolsToggle" class="phone-only" ng-click="toolsOpen = !toolsOpen" title="More tools"
+        aria-expanded="{{!!toolsOpen}}">
+        <i class="material-icons">more_horiz</i>
+    </button>
+
+    <i class="material-icons search-icon" aria-hidden="true">search</i>
+    <!-- The model of a suggestion is '', so selecting one empties the search box. -->
+    <input type="text" id="picker" placeholder='Name, tag or effect, e.g. "boost free spirit"' role="combobox"
+        ng-model="query" auto-focus ng-focus="$root.filtersOpen = false" ng-click="showSuggestions()"
+        uib-typeahead="'' as s for s in suggestFilters($viewValue)" typeahead-on-select="applySuggestion($item)"
+        typeahead-popup-template-url="filter-suggestions.html" typeahead-min-length="2" typeahead-focus-first="false" typeahead-append-to-body="$root.classic">
+
+    <button type="button" id="clearQuery" ng-if="query" ng-click="clearQuery()" title="Clear search">
         <i class="material-icons" style="color: red;">close</i>
     </button>
 
-    <button type="button" ng-click="query = getRandChar();" title="Random character">
-        <i class="material-icons">shuffle</i>
+    <span class="search-count">{{table.data.length | number}} units</span>
+
+    <button type="button" class="tool" ng-click="query = getRandChar();" title="Random character">
+        <i class="material-icons">shuffle</i><span class="phone-only">Random</span>
     </button>
 
-    <button type="button" popover-trigger="mouseenter" popover-placement="bottom"
-        uib-popover-template="'operators.html'" popover-append-to-body="'true'" title="Filter operators">
-        <i class="material-icons">filter_list</i>
-    </button>
-    
-    <button class="fuzzy-toggle" ng-class="{'active': table.fuzzy}" ng-click="table.fuzzy = !table.fuzzy; saveFuzzy()" title="Fuzzy Search: will display non-exact matches to the search keywords">
-        <i class="material-icons">auto_awesome</i>
+    <button type="button" class="tool" popover-trigger="mouseenter" popover-placement="bottom"
+        popover-append-to-body="$root.classic" uib-popover-template="'operators.html'" title="Filter operators">
+        <i class="material-icons">filter_list</i><span class="phone-only">Operators</span>
     </button>
     
-    <a id="pick-link" popover-placement="bottom" popover-trigger="click" popover-title="Additional Columns"
-    uib-popover-template="'views/pick.html'" popover-append-to-body="'true'" title="Show/hide columns">
-        <i class="material-icons">view_column</i>
+    <button class="fuzzy-toggle tool" ng-class="{'active': table.fuzzy}" ng-click="table.fuzzy = !table.fuzzy; saveFuzzy()" title="Fuzzy Search: will display non-exact matches to the search keywords">
+        <i class="material-icons">auto_awesome</i><span class="phone-only">Fuzzy</span>
+    </button>
+    
+    <a id="pick-link" class="tool" popover-placement="bottom" popover-trigger="click" popover-title="Additional Columns"
+    popover-append-to-body="$root.classic" uib-popover-template="'views/pick.html'" title="Show/hide columns">
+        <i class="material-icons">view_column</i><span class="pick-label">More</span><span class="phone-only">Columns</span>
     </a>
 
-    <a class="btn btn-icon" target="_blank" href="https://discord.gg/xhKT87vKX7" style="background-image: url('https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d80db9971f10a9757c99_Symbol.svg'); background-repeat: no-repeat; background-position: center; background-size: 70%;">
-    </a>
+    <a class="btn btn-icon tool" title="Discord" target="_blank" href="https://discord.gg/xhKT87vKX7" style="background-image: url('https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d80db9971f10a9757c99_Symbol.svg'); background-repeat: no-repeat; background-position: center; background-size: 70%;"><span class="phone-only">Discord</span></a>
 
-    <button type="button" id="theme-toggle" ng-click="toggleTheme()" title="Toggle theme (Mocha → Latte → Frappé → Macchiato)">
-        <i class="material-icons">{{getThemeIcon()}}</i>
+    <button type="button" id="crewToggle" class="tool" ng-if="::!$root.classic" ng-class="{ active: $root.crew.open }" ng-click="$root.crew.toggle()"
+        aria-expanded="{{$root.crew.open}}" title="Crew check (experimental)">
+        <svg class="crew-icon" viewBox="0 0 16 24" aria-hidden="true">
+            <circle cx="4" cy="4" r="3.4" /><circle cx="12" cy="4" r="3.4" />
+            <circle cx="4" cy="12" r="3.4" /><circle cx="12" cy="12" r="3.4" />
+            <circle cx="4" cy="20" r="3.4" /><circle cx="12" cy="20" r="3.4" />
+        </svg><span>Crew</span>
+        <span class="filter-section-badge" ng-if="$root.crew.size" title="Characters in the crew">{{$root.crew.size}}</span>
+    </button>
+
+    <button type="button" id="designToggle" class="tool" ng-click="toggleDesign()"
+        title="{{::$root.classic ? 'Try the new design with icons' : 'Back to the old design'}}">
+        {{::$root.classic ? 'New design' : 'Old design'}}
+    </button>
+
+    <button type="button" id="theme-toggle" class="tool" ng-click="toggleTheme()" title="Toggle theme (Mocha → Latte → Frappé → Macchiato)">
+        <i class="material-icons">{{getThemeIcon()}}</i><span class="phone-only">Theme</span>
     </button>
 </div>
 
@@ -50,9 +95,38 @@
     <span class="clear-all-filters" ng-click="clearAllFilters()">Clear all</span>
 </div>
 
+<section id="crewPanel" aria-label="Crew check" ng-if="$root.crew.open"
+    ng-include="'views/crew.html'"></section>
+
 <div id="tableContainer">
     <character-table></character-table>
+    <div class="no-characters" role="status" ng-if="table.data.length === 0">
+        <img src="../api/images/common/ghosts.png" alt="">
+        <strong>0 units</strong>
+        {{query ? 'No characters found for "' + query + '".' : 'No character matches all of these filters.'}}
+        <div ng-if="suggestFilters(query).length"><button type="button" ng-click="showSuggestions()">Show matching filters</button></div>
+    </div>
 </div>
+
+<!-- Like the default popup of uib-typeahead, but a list that opens below a resting mouse selects nothing: Enter would
+     apply it. No one-time bindings for the texts, the rows are reused for the next query. -->
+<script id="filter-suggestions.html" type="text/ng-template">
+    <ul class="dropdown-menu filter-suggestions" ng-show="isOpen() && !moveInProgress" role="listbox" aria-label="Matching filters"
+        ng-style="{ top: position().top + 'px', left: position().left + 'px' }">
+        <li ng-repeat="match in matches track by $index" id="{{::match.id}}" role="option" aria-selected="{{isActive($index)}}"
+            ng-class="{ active: isActive($index) }" ng-click="selectMatch($index)"
+            ng-mousemove="selectActive($index)">
+            <span class="filter-icon" ng-bind-html="match.model[0].icon"></span>
+            <span class="suggestion-name"
+                ng-class="!$root.classic && match.model[0].field === 'tags' ? 'unit-tag tag-category-' + match.model[0].value.category : ''">{{match.model[0].name}}</span>
+            <span class="suggestion-group" ng-if="match.model[0].group && match.model[0].group != 'Uncategorized'">{{match.model[0].group}}</span>
+            <!-- The click goes on to the row, which applies the chosen one. A click beside them and Enter on a selected row take the first. -->
+            <span class="suggestion-areas">
+                <span class="suggestion-area" ng-repeat="entry in match.model" ng-click="match.model.chosen = entry">{{entry.area}}</span>
+            </span>
+        </li>
+    </ul>
+</script>
 
 <script id="operators.html" type="text/ng-template">
     <div>

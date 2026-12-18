@@ -4,7 +4,12 @@
      * Table data *
      **************/
 
-    var additionalColumns = $storage.get("charColumns", []);
+    // Sockets has its own column, choosing it only makes that one visible.
+    var additionalColumns = $storage.get("charColumns", []).filter(function (x) { return x !== "Sockets"; });
+    if ($rootScope.classic) {
+      var statColumns = ["HP", "ATK", "RCV"];
+      additionalColumns = statColumns.concat(additionalColumns.filter(function (x) { return !statColumns.includes(x); }));
+    }
 
     var padding =
       Math.floor(Math.log(Object.keys(window.units).length + 2) / Math.log(10)) + 1;
@@ -58,9 +63,6 @@
         { title: "Name", render: addImage },
         { title: "Type" },
         { title: "Class" },
-        { title: "HP" },
-        { title: "ATK" },
-        { title: "RCV" },
         { title: "Cost" },
         { title: "Sockets" },
         { title: "Stars" },
@@ -792,6 +794,7 @@
             return false;
         } else return false;
       }
+      if (filters.exSuperUnits && !CharUtils.isExSuper(unitNum)) return false;
       if (filters.nodualUnits) {
         if (unit.type.length == 2) return false;
       }
@@ -1390,9 +1393,6 @@
           combinedType,
 
           combinedClass && Array.isArray(combinedClass) ? combinedClass.join("\n") : (combinedClass || ""),
-          combinedHp || 0,
-          combinedAtk || 0,
-          combinedRcv || 0,
           x.cost || 0,
           x.sockets || 0,
           x.stars || 0,
@@ -1401,7 +1401,10 @@
         ];
         additionalColumns.forEach(function (c, n) {
           var temp = 0;
-          if (c == "HP/ATK")
+          if (c == "HP") temp = combinedHp || 0;
+          else if (c == "ATK") temp = combinedAtk || 0;
+          else if (c == "RCV") temp = combinedRcv || 0;
+          else if (c == "HP/ATK")
             temp = Math.round((combinedHp / combinedAtk) * 100) / 100;
           else if (c == "HP/RCV")
             temp = Math.round((combinedHp / combinedRcv) * 100) / 100;
@@ -1504,15 +1507,10 @@
         Coop: "Co-Op",
       };
       $rootScope.$watch(
-        "table",
-        function (table) {
-          tableData = table;
-          if (
-            table.parameters &&
-            table.parameters.filters &&
-            table.parameters.filters.farmable
-          ) {
-            var filters = table.parameters.filters.farmable;
+        "table.parameters",
+        function (parameters) {
+          if (parameters && parameters.filters && parameters.filters.farmable) {
+            var filters = parameters.filters.farmable;
             farmableLocations = {};
             for (var key in types) {
               if (filters.hasOwnProperty(key) && filters[key] !== null)
@@ -1521,25 +1519,22 @@
             if (Object.keys(farmableLocations).length === 0)
               farmableLocations = null;
           } else farmableLocations = null;
-          if (table.refresh) table.refresh();
+          tableData.refresh();
         },
         true
       );
     });
 
-    $rootScope.$on("table.refresh", function () {
+    // A direct search URL can supply parameters before the table directive is linked.
+    tableData.refresh = function () {
       fused = null;
       if (!tableData || !tableData.parameters) return;
       var allData = $rootScope.tableOriginalData;
       if (!allData || allData.length === 0) return;
-      var filtered = allData.filter(function(row, index) {
+      tableData.data = allData.filter(function(row, index) {
         return tableFilter(null, row, index);
       });
-      tableData.data = filtered;
-      if ($rootScope.table === tableData) {
-        $rootScope.table = tableData;
-      }
-    });
+    };
 
     $rootScope.checkLog = function () {
       var temp = [];
