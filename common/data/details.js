@@ -196124,22 +196124,22 @@ window.details = {
         ]
     },
     4695: {//Wyper
-        captain: "Reduces [PSY], Striker, and Shooter characters' Special charge time by 1 turn at start of quest, boosts their ATK by approximately 6.25x when slots match (6x otherwise), HP by 1.3x, further increases type effect boosts that are launched by crew Specials by +0.25 (stackable with other further raising effects), and heals crew by 1x character's RCV for every PERFECT at end of turn",
-        special: "Cuts crew's HP by 90%, but deals 300x character's ATK in non-type damage to one enemy, reduces all enemies' DEF Up and Percent Damage Reduction duration by 6 turns, and boosts the type effects of normal attacks for [PSY] and Striker characters by 3x for 3 turns [If 6 Striker characters are on the crew] Further increases crew's type effect boosts by 1.2x (effect applies to type effect boost from this Special; up to a maximum 6x), and applies \"Territory: Striker class\" to the field for 1 turn",
+        captain: "Reduces Special Cooldown of [PSY], Striker and Shooter characters by 1 turn at start of fight, boosts ATK of [PSY], Striker and Shooter characters by 6x, by 6.25x instead if they have a beneficial orb, boosts HP of [PSY], Striker and Shooter characters by 1.3x,recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT, and increases boost effects of Color Affinity buffs applied by specials by +0.25x.",
+        special: "Reduces crew's current HP by 90%, deals 300x the amount of HP subtracted in Typeless damage to one enemy, reduces enemies' Increased Defense and Percent Damage Reduction duration by 6 turns, and boosts Color Affinity of [PSY] and Striker characters by 3x for 3 turns. If your crew has 6 Striker characters, increases boost effects of Color Affinity buffs by 1.2x (up to 6x), including effects activated in the same ability, and applies Territory: Striker to the field for 1 turn.",
         specialName: "Reject That Topples Giant Jack",
         sailor: {
-            base: "Boosts [PSY] characters' base stats by 70, and makes crew's [PSY] slots have matching slot effects",
-            level1: "Boosts character's base ATK by 300 when remaining HP is 30% or below"
+            base: "Boosts base ATK, HP and RCV of [PSY] characters by 70, and makes [PSY] orbs beneficial for all characters.",
+            level1: "If HP is below 30%, boosts base ATK of this character by 300."
         },
         support: [
             {
                 Characters: "[PSY] characters",
                 description: [
-                    "Reduces damage taken from [INT] characters by 1% and adds 3% of character's base RCV to supported character's base RCV",
-                    "Reduces damage taken from [INT] characters by 2% and adds 4% of character's base RCV to supported character's base RCV",
-                    "Reduces damage taken from [INT] characters by 3% and adds 6% of character's base RCV to supported character's base RCV",
-                    "Reduces damage taken from [INT] characters by 4% and adds 8% of character's base RCV to supported character's base RCV",
-                    "Reduces damage taken from [INT] characters by 5% and adds 10% of character's base RCV to supported character's base RCV"
+                    "Reduces damage received from [INT] characters by 1%, and adds 3% of this character's base RCV to the supported character's base RCV.",
+                    "Reduces damage received from [INT] characters by 2%, and adds 4% of this character's base RCV to the supported character's base RCV.",
+                    "Reduces damage received from [INT] characters by 3%, and adds 6% of this character's base RCV to the supported character's base RCV.",
+                    "Reduces damage received from [INT] characters by 4%, and adds 8% of this character's base RCV to the supported character's base RCV.",
+                    "Reduces damage received from [INT] characters by 5%, and adds 10% of this character's base RCV to the supported character's base RCV."
                 ]
             }
         ],
@@ -196300,9 +196300,9 @@ window.details = {
         }
     },
     4696: {//Ganfor
-        special: "Heals crew by 4,000 HP and reduces crew's Special Bind duration by 3 turns",
+        special: "Recovers 4,000 HP, and reduces Special Bind duration by 3 turns.",
         specialName: "Spear Aimed at the Lord of Evil",
-        sailor: "Boosts [PSY] characters' base ATK by 100",
+        sailor: "Boosts base ATK of [PSY] characters by 100.",
         limit: [
             "Boosts base HP by 100",
             "Boosts base RCV by 50",
@@ -196401,9 +196401,9 @@ window.details = {
         ]
     },
     4697: {//Gedatsu
-        special: "Reduces crew's Bind duration by 3 turns and boosts Fighter and Striker characters' slot effects by 1.5x for 1 turn",
+        special: "Reduces Bind duration by 3 turns, and boosts Orb Effects of Fighter and Striker characters by 1.5x for 1 turn.",
         specialName: "Raccoon-Capturing Swamp Cloud Burger",
-        sailor: "Boosts Fighter and Striker characters' base HP by 100",
+        sailor: "Boosts base HP of Fighter and Striker characters by 100.",
         limit: [
             "Boosts base ATK by 100",
             "Boosts base HP by 100",
