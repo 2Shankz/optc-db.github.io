@@ -1106,10 +1106,10 @@
                                     <tr>
                                         <td>Rumble Super Special</td>
                                         <td ng-style="!rumble.festSuperSpecial.llbbase ? {'width': '100%'} : {style: 'width: 47.5%'}">
-                                            <div ng-repeat="item in rumble.festSuperSpecial.base.description"><span ng-bind-html="item | decorate"></span></div>
+                                            <div ng-repeat="item in rumble.festSuperSpecial.base.description track by $index"><span ng-bind-html="item | decorate"></span></div>
                                         </td>
                                         <td ng-if="rumble.festSuperSpecial.llbbase" style="width: 50%">
-                                            <div ng-repeat="item in rumble.festSuperSpecial.llbbase.description"><span ng-bind-html="item | decorate"></span></div>
+                                            <div ng-repeat="item in rumble.festSuperSpecial.llbbase.description track by $index"><span ng-bind-html="item | decorate"></span></div>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -1234,10 +1234,10 @@
                                     <tr>
                                         <td>Rumble Super Special</td>
                                         <td ng-style="!rumble2.festSuperSpecial.llbbase ? {'width': '100%'} : {style: 'width: 47.5%'}">
-                                            <div ng-repeat="item in rumble2.festSuperSpecial.base.description"><span ng-bind-html="item | decorate"></span></div>
+                                            <div ng-repeat="item in rumble2.festSuperSpecial.base.description track by $index"><span ng-bind-html="item | decorate"></span></div>
                                         </td>
                                         <td ng-if="rumble2.festSuperSpecial.llbbase" style="width: 50%">
-                                            <div ng-repeat="item in rumble2.festSuperSpecial.llbbase.description"><span ng-bind-html="item | decorate"></span></div>
+                                            <div ng-repeat="item in rumble2.festSuperSpecial.llbbase.description track by $index"><span ng-bind-html="item | decorate"></span></div>
                                         </td>
                                     </tr>
                                 </tbody>
