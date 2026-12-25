@@ -3730,6 +3730,16 @@ window.drops = {
             'Defeat Level Rewards': [ 4685 ],
         },
 
+        {
+            name: 'Rayleigh',
+            dropID: 'pka42',
+            thumb: 4706,
+            global: true,
+            nakama: null,
+            gamewith: null,
+            'Defeat Level Rewards': [ 4706 ],
+        },
+
     ],
 
 
@@ -10173,6 +10183,13 @@ window.drops = {
         {
             name: 'VS Holy Knights Blitz Battle!',
             thumb: 4611,
+            global: true,
+            nakama: null,
+        },
+
+        {
+            name: 'Warriors of Elbaph VS Holy Knights Blitz Battle!',
+            thumb: 4701,
             global: true,
             nakama: null,
         },

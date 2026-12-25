@@ -6235,6 +6235,10 @@ window.evolutions = {
         evolution: 4694,
         evolvers: [ "4694-skull", "4694-skull", "4694-skull", "skullINT", "skullPSY" ]
     },
+    // 4706: {
+    //     evolution: 4707,
+    //     evolvers: [ "4707-skull", "4707-skull", "4707-skull", "4707-skull", "4707-skull" ]
+    // },
     // break
     5013: {
         evolution: 5014,

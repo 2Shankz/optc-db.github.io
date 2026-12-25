@@ -196305,6 +196305,1505 @@ window.details = {
             }
         ]
     },
+    4698: {//Straw Hat Pirates
+        captain: "Reduces crew's Special charge time by 2 turns and VS Effect gauge and Switch Effect by 2 at start of quest, boosts crew's ATK by approximately 5.75x when slots match (5.5x otherwise), HP and RCV by 1.3x, nullifies the application of enemy's Territory 1 time, and reduces crew's Special Reverse by 10 turns [If field has any applicable type Territory for the crew] Boosts that type's ATK by 1.2x [If 6 Fighter characters or 6 Striker characters are on the crew] Makes character's [STR][DEX][QCK][PSY][INT][RCV][TND] slots have matching slot effects, and makes character's normal attacks effective against all enemy types [If 3 or more [Four Emperors] [Royalty] [Mythical Zoan-type] [Paramythia-type] [Zoan-type] characters are on the crew and character is a Captain (Friend/Helper Captain does not count) and performs EXCELLENT for the Action Special] Boosts Striker characters' ATK by 1.25x for 1 turn",
+        special: "Deals 300x character's ATK in non-type damage to one enemy (ignoring all defensive effects and DEF), reduces all enemies' Percent Damage Reduction and Threshold Damage Reduction duration by 8 turns, and boosts crew's base ATK up to +3000 based on outcome of Action Special (+1500 for MISS, +2000 for GOOD, +2250 for GREAT, +2500 for PERFECT, +3000 for EXCELLENT) for 1 turn [If character is a Captain/Friend Captain/Helper Captain and 4 or more characters of the same type are on the crew] Applies \"Territory\" of that type to the field for 3 turns, changes crew's [BLOCK][TND] slots and slots of that type to Super slots of that type, and boosts Super effects of that type and damage dealt to effective types by 3x for 1 turn<hidden> (normally 2.5x when effective)</hidden> [If character is a Captain/Friend Captain/Helper Captain and 3 or more [Four Emperors] [Royalty] [Mythical Zoan-type] [Paramythia-type] [Zoan-type] characters are on the crew] Boosts Striker and Fighter characters' advantageous class effect by 3x for 1 turn, and further reduces all enemies' Percent Damage Reduction and Threshold Damage Reduction duration by 2 turns [Otherwise] Doubles Striker and Fighter characters' advantageous class effect for 1 turn",
+        specialName: "Ten Pirates Landing on Elbaph",
+        sailor: {
+            base: "Boosts Striker characters' base ATK by 1.1x",
+            level1: "Adds +0.1 to the minimum chain multiplier value (this effect can stack) when Captain is a Striker or Fighter class"
+        },
+        superSpecialCriteria: "When 2 or more [Four Emperors] [Royalty] [Mythical Zoan-type] [Paramythia-type] [Zoan-type] characters are on the crew not including self (except as Double Characters in inactive state)",
+        superSpecial: "Changes the ATK multiplier of crew's [STR][DEX][QCK][PSY][INT][RCV][TND] slots to 3x when slots match<hidden>, 1.0x otherwise, 0.5x when unfavorable (normally 2x when matching)</hidden> for 1 turn, if a character's 2nd class is Cerebral, Free Spirit, or Driven, changes their 2nd class to Striker for 2 turns<hidden> (unless character is already a Striker as a 1st class)</hidden>, and changes all types to Super Type",
+        support: [
+            {
+                Characters: "Characters with the following Character Tag: [Elbaph Arc]",
+                description: [
+                    "Adds 11% of character's base stats to supported character's base stats",
+                    "Adds 12% of character's base stats to supported character's base stats",
+                    "Adds 13% of character's base stats to supported character's base stats",
+                    "Adds 14% of character's base stats to supported character's base stats",
+                    "Adds 15% of character's base stats to supported character's base stats"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base HP by 30",
+            "Acquire Potential 1: Nutrition/Hunger",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 30",
+            "Boosts base RCV by 10",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 40",
+            "Boosts base ATK by 20",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 40",
+            "Boosts base ATK by 20",
+            "Acquire Potential 2: Damage Limit Break: Type",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base HP by 40",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 50",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 50",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 60",
+            "Acquire Sailor Ability 2: Adds +0.1 to the minimum chain multiplier value (this effect can stack) when Captain is a Striker or Fighter class",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 40",
+            "Boosts base ATK by 40",
+            "Boosts base HP by 80",
+            "Acquire Potential 3: Rush",
+            "LOCKED WITH KEY",
+            "Boosts base ATK by 50",
+            "Boosts base ATK by 50",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 50",
+            "Boosts base RCV by 50",
+            "Boosts base HP by 150",
+            "Boosts base HP by 200",
+            "Boosts base ATK by 50",
+            "Reduce base Special Cooldown by 1 turn"
+        ],
+        potential: [
+            {
+                Name: "Nutrition/Hunger",
+                description: [
+                    "Boosts base ATK by 50 the turn after recovering 3000, HP and reduces Hunger stack by 1 stack",
+                    "Boosts base ATK by 100 the turn after recovering 3000, HP and reduces Hunger stack by 1 stack",
+                    "Boosts base ATK by 150 the turn after recovering 3000, HP and reduces Hunger stack by 2 stacks",
+                    "Boosts base ATK by 200 the turn after recovering 3000, HP and reduces Hunger stack by 2 stacks",
+                    "Boosts base ATK by 300 the turn after recovering 3000, HP and reduces Hunger stack by 3 stacks"
+                ]
+            },
+            {
+                Name: "Damage Limit Break: Type",
+                description: [
+                    "Boosts Damage Limit Break effect based on number of [STR] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.1 for 3, +0.1 for 4, +0.2 for 5, +0.3 for 6",
+                    "Boosts Damage Limit Break effect based on number of [STR] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.1 for 3, +0.2 for 4, +0.3 for 5, +0.4 for 6",
+                    "Boosts Damage Limit Break effect based on number of [STR] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.2 for 3, +0.3 for 4, +0.4 for 5, +0.5 for 6",
+                    "Boosts Damage Limit Break effect based on number of [STR] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.2 for 3, +0.4 for 4, +0.5 for 5, +0.6 for 6",
+                    "Boosts Damage Limit Break effect based on number of [STR] characters on the crew (except as Support Characters): +0.2 for 1, +0.3 for 2, +0.4 for 3, +0.5 for 4, +0.6 for 5, +0.75 for 6"
+                ]
+            },
+            {
+                Name: "Rush",
+                description: [
+                    "Obtain Rush Lv.1",
+                    "Obtain Rush Lv.2",
+                    "Obtain Rush Lv.3",
+                    "Obtain Rush Lv.4",
+                    "Obtain Rush Lv.5"
+                ]
+            }
+        ],
+        rush: {
+            characterCondition: [
+                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
+                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
+                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
+                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
+                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack"
+            ],
+            description: [
+                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.4 chain multiplier; Rush ATK boost 1.3x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.6 chain multiplier; Rush ATK boost 1.7x)",
+                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.4 chain multiplier; Rush ATK boost 1.4x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.8 chain multiplier; Rush ATK boost 1.9x)",
+                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.5 chain multiplier; Rush ATK boost 1.6x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.8 chain multiplier; Rush ATK boost 2.0x)",
+                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.6 chain multiplier; Rush ATK boost 1.8x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.8 chain multiplier; Rush ATK boost 2.2x)",
+                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.8 chain multiplier; Rush ATK boost 2.0x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +1.0 chain multiplier; Rush ATK boost 2.5x)"
+            ],
+            stats: [
+                "[Activated on the 1st tap of an attack]\nHP Cost: 22,500\nMax Rush: 6 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.1x\nEach successful chain adds +0.1 (up to 1.3)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 22,500\nMax Rush: 5 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.4x\nEach successful chain adds +0.1 (up to 1.7)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.5",
+                "[Activated on the 1st tap of an attack]\nHP Cost: 20,000\nMax Rush: 6 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.2x\nEach successful chain adds +0.1 (up to 1.4)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 20,000\nMax Rush: 6 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.5x\nEach successful chain adds +0.1 (up to 1.9)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.6",
+                "[Activated on the 1st tap of an attack]\nHP Cost: 17,500\nMax Rush: 7 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.2x\nEach successful chain adds +0.1 (up to 1.6)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 17,500\nMax Rush: 6 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.6x\nEach successful chain adds +0.1 (up to 2.0)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.7",
+                "[Activated on the 1st tap of an attack]\nHP Cost: 15,000\nMax Rush: 8 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.4x\nEach successful chain adds +0.1 (up to 1.8)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 15,000\nMax Rush: 6 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.8x\nEach successful chain adds +0.1 (up to 2.2)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.8",
+                "[Activated on the 1st tap of an attack]\nHP Cost: 12,500\nMax Rush: 10 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.4x\nEach successful chain adds +0.1 (up to 2.0)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 12,500\nMax Rush: 7 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 2x\nEach successful chain adds +0.1 (up to 2.5)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 3"
+            ]
+        },
+        festStats: {
+            def: 199,
+            spd: 175,
+            style: "SPT"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Power Attack",
+            "Full Attack",
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets enemies with high ATK",
+        festResistance: "Completely evades Special CT delay/Special Bind, reduce damage taken from [DEX] by 30%",
+        festAbility: [
+            "[STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates DEF Up Lv.3, Special CT Speed Up Lv.1; after dealing damage, up to 10 times targets 2 enemies with high current Special CT for Special CT 6% delay; after receiving damage, up to 5 times targets [Elbaph Arc] [Devil Fruit User] teammates for Special CT 6% reduction; when defeating enemy, up to 5 times targets team for RCV x 1.2 healing; when teammate is defeated, up to 1 time targets [Elbaph Arc] [Devil Fruit User] teammates for 60% chance of Haste",
+            "[STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates DEF Up Lv.4, Special CT Speed Up Lv.1; after dealing damage, up to 10 times targets 2 enemies with high current Special CT for Special CT 7% delay; after receiving damage, up to 5 times targets [Elbaph Arc] [Devil Fruit User] teammates for Special CT 7% reduction; when defeating enemy, up to 5 times targets team for RCV x 1.4 healing; when teammate is defeated, up to 1 time targets [Elbaph Arc] [Devil Fruit User] teammates for 70% chance of Haste",
+            "[STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates DEF Up Lv.5, Special CT Speed Up Lv.2; after dealing damage, up to 10 times targets 2 enemies with high current Special CT for Special CT 8% delay; after receiving damage, up to 5 times targets [Elbaph Arc] [Devil Fruit User] teammates for Special CT 8% reduction; when defeating enemy, up to 5 times targets team for RCV x 1.6 healing; when teammate is defeated, up to 1 time targets [Elbaph Arc] [Devil Fruit User] teammates for 80% chance of Haste",
+            "[STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates DEF Up Lv.6, Special CT Speed Up Lv.2; after dealing damage, up to 10 times targets 2 enemies with high current Special CT for Special CT 9% delay; after receiving damage, up to 5 times targets [Elbaph Arc] [Devil Fruit User] teammates for Special CT 9% reduction; when defeating enemy, up to 5 times targets team for RCV x 1.8 healing; when teammate is defeated, up to 1 time targets [Elbaph Arc] [Devil Fruit User] teammates for 90% chance of Haste",
+            "[STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates DEF Up Lv.7, Special CT Speed Up Lv.3; after dealing damage, up to 10 times targets 2 enemies with high current Special CT for Special CT 10% delay; after receiving damage, up to 5 times targets [Elbaph Arc] [Devil Fruit User] teammates for Special CT 10% reduction; when defeating enemy, up to 5 times targets team for RCV x 2 healing; when teammate is defeated, up to 1 time targets [Elbaph Arc] [Devil Fruit User] teammates for 100% chance of Haste"
+        ],
+        festSpecial: [
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.1 (11 s), 73% chance to evade CT delay (11 s); targets 2 enemies for DEF Down Lv.1 (11 s); targets 2 low DEF enemies for ATK x 2.5 damage 2 times; targets all enemies for ATK x 3 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.1 (12 s), 76% chance to evade CT delay (12 s); targets 2 enemies for DEF Down Lv.1 (12 s); targets 2 low DEF enemies for ATK x 2.6 damage 2 times; targets all enemies for ATK x 4 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.2 (13 s), 79% chance to evade CT delay (13 s); targets 2 enemies for DEF Down Lv.1 (13 s); targets 2 low DEF enemies for ATK x 2.7 damage 2 times; targets all enemies for ATK x 5 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.2 (14 s), 82% chance to evade CT delay (14 s); targets 2 enemies for DEF Down Lv.2 (14 s); targets 2 low DEF enemies for ATK x 2.8 damage 2 times; targets all enemies for ATK x 6 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.3 (15 s), 85% chance to evade CT delay (15 s); targets 2 enemies for DEF Down Lv.2 (15 s); targets 2 low DEF enemies for ATK x 2.9 damage 2 times; targets all enemies for ATK x 7 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.3 (16 s), 88% chance to evade CT delay (16 s); targets 2 enemies for DEF Down Lv.3 (16 s); targets 2 low DEF enemies for ATK x 3 damage 2 times; targets all enemies for ATK x 8 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.4 (17 s), 91% chance to evade CT delay (17 s); targets 2 enemies for DEF Down Lv.3 (17 s); targets 2 low DEF enemies for ATK x 3.1 damage 2 times; targets all enemies for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.4 (18 s), 94% chance to evade CT delay (18 s); targets 2 enemies for DEF Down Lv.3 (18 s); targets 2 low DEF enemies for ATK x 3.2 damage 2 times; targets all enemies for ATK x 10 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.5 (19 s), 97% chance to evade CT delay (19 s); targets 2 enemies for DEF Down Lv.4 (19 s); targets 2 low DEF enemies for ATK x 3.3 damage 2 times; targets all enemies for ATK x 11 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 27,
+                description: "Targets [STR]/Striker/Fighter class and [Elbaph Arc] [Devil Fruit User] teammates for ATK Up Lv.6 (20 s), 100% chance to evade CT delay (20 s); targets 2 enemies for DEF Down Lv.5 (20 s); targets 2 low DEF enemies for ATK x 3.5 damage 2 times; targets all enemies for ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies)"
+            }
+        ],
+        festAbilityGP: [
+            {
+                festGPAbility: "[STR] and [Elbaph Arc] [Straw Hat Pirates] teammates HP Up Lv.2, DEF Up Lv.1; Striker/Fighter class and [Devil Fruit User] [Straw Hat Pirates] [Four Emperors] teammates SPD Up Lv.2, Special CT Speed Up Lv.1; when remaining time is 90 s or less, targets [DEX]/Slasher/Shooter class enemies for Special CT 12% delay; when remaining time is 50 s or less, targets all enemies for Special CT 18% delay; when defeating enemy, up to 3 times targets 2 [Straw Hat Pirates] [Elbaph Arc] [Devil Fruit User] [Four Emperors] teammates with high Special CT for 60% chance of Haste",
+                festGPSpecial: "Targets all enemies for 4000 damage; targets 3 enemies with low current HP ignoring DEF for Leader base ATK x 1.7 damage; targets team for HP 22% healing, Special CT 22% reduction",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR] and [Elbaph Arc] [Straw Hat Pirates] teammates HP Up Lv.3, DEF Up Lv.2; Striker/Fighter class and [Devil Fruit User] [Straw Hat Pirates] [Four Emperors] teammates SPD Up Lv.3, Special CT Speed Up Lv.2; when remaining time is 90 s or less, targets [DEX]/Slasher/Shooter class enemies for Special CT 14% delay; when remaining time is 50 s or less, targets all enemies for Special CT 21% delay; when defeating enemy, up to 3 times targets 2 [Straw Hat Pirates] [Elbaph Arc] [Devil Fruit User] [Four Emperors] teammates with high Special CT for 70% chance of Haste",
+                festGPSpecial: "Targets all enemies for 4500 damage; targets 3 enemies with low current HP ignoring DEF for Leader base ATK x 1.9 damage; targets team for HP 24% healing, Special CT 24% reduction",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR] and [Elbaph Arc] [Straw Hat Pirates] teammates HP Up Lv.4, DEF Up Lv.3; Striker/Fighter class and [Devil Fruit User] [Straw Hat Pirates] [Four Emperors] teammates SPD Up Lv.4, Special CT Speed Up Lv.2; when remaining time is 90 s or less, targets [DEX]/Slasher/Shooter class enemies for Special CT 16% delay; when remaining time is 50 s or less, targets all enemies for Special CT 24% delay; when defeating enemy, up to 3 times targets 2 [Straw Hat Pirates] [Elbaph Arc] [Devil Fruit User] [Four Emperors] teammates with high Special CT for 80% chance of Haste",
+                festGPSpecial: "Targets all enemies for 5000 damage; targets 3 enemies with low current HP ignoring DEF for Leader base ATK x 2.1 damage; targets team for HP 26% healing, Special CT 26% reduction",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR] and [Elbaph Arc] [Straw Hat Pirates] teammates HP Up Lv.5, DEF Up Lv.3; Striker/Fighter class and [Devil Fruit User] [Straw Hat Pirates] [Four Emperors] teammates SPD Up Lv.5, Special CT Speed Up Lv.3; when remaining time is 90 s or less, targets [DEX]/Slasher/Shooter class enemies for Special CT 18% delay; when remaining time is 50 s or less, targets all enemies for Special CT 27% delay; when defeating enemy, up to 3 times targets 2 [Straw Hat Pirates] [Elbaph Arc] [Devil Fruit User] [Four Emperors] teammates with high Special CT for 90% chance of Haste",
+                festGPSpecial: "Targets all enemies for 5500 damage; targets 3 enemies with low current HP ignoring DEF for Leader base ATK x 2.3 damage; targets team for HP 28% healing, Special CT 28% reduction",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR] and [Elbaph Arc] [Straw Hat Pirates] teammates HP Up Lv.6, DEF Up Lv.4; Striker/Fighter class and [Devil Fruit User] [Straw Hat Pirates] [Four Emperors] teammates SPD Up Lv.6, Special CT Speed Up Lv.3; when remaining time is 90 s or less, targets [DEX]/Slasher/Shooter class enemies for Special CT 20% delay; when remaining time is 50 s or less, targets all enemies for Special CT 30% delay; when defeating enemy, up to 3 times targets 2 [Straw Hat Pirates] [Elbaph Arc] [Devil Fruit User] [Four Emperors] teammates with high Special CT for 100% chance of Haste",
+                festGPSpecial: "Targets all enemies for 6000 damage; targets 3 enemies with low current HP ignoring DEF for Leader base ATK x 2.5 damage; targets team for HP 30% healing, Special CT 30% reduction",
+                uses: 3
+            }
+        ],
+        festAbilityGPCondition: "When team uses Rumble Special 6 times"
+    },
+    4701: {//St. Shamrock & St. Gunko
+        captain: {
+            character1: "Boosts [STR], [PSY], and Striker characters' ATK by 6x, makes crew's [STR][PSY][TND] slots have matching slot effects, and tapping on this character with a [STR][PSY][TND] slot will apply -10% Striker Resistance to all enemies for 1 turn [If 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Launches the following effect at start of quest: \"Reduces crew's VS Effect gauge and Switch Effect by 2, and boosts Striker and Slasher characters' ATK based on the Percent Damage Reduction effect applied on the crew (e.g. if crew has 90% damage reduction, boosts ATK by 1.9x) for 6 turns\", and boosts [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters' ATK by 1.1x",
+            character2: "Boosts [STR], [PSY], and Striker characters' ATK by 6x, makes crew's [STR][PSY][TND] slots have matching slot effects, and tapping on this character with a [STR][PSY][TND] slot will apply -10% Striker Resistance to all enemies for 1 turn [If 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Launches the following effect at start of quest: \"Reduces crew's VS Effect gauge and Switch Effect by 2, and boosts Striker and Driven characters' advantageous class effect by 2.25x for 6 turns\", and boosts [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters' ATK by 1.1x",
+            combined: "Boosts [STR], [PSY], and Striker characters' ATK by 7x, makes crew's [STR][PSY][TND] slots have matching slot effects, and tapping on this character with a [STR][PSY][TND] slot will apply -20% Striker Resistance to all enemies for 1 turn [If 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Launches the following effect at start of quest: \"Reduces crew's VS Effect gauge and Switch Effect by 2\", and boosts [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters' ATK by 1.2x"
+        },
+        special: "Reduces the duration of all enemy barriers and damage nullification by 3 turns [If character is a Captain/Friend Captain/Helper Captain and 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Applies Set Target status to all enemies for 1 turn ([STR], [PSY], and Striker characters will deal 3x damage, and their Special charge time will be reduced by 2 turns for every enemy with Set Target status defeated by normal attacks and Specials) [Otherwise] Applies Set Target status to all enemies for 1 turn ([STR], [PSY], and Striker characters will deal 2x damage, and their Special charge time will be reduced by 2 turns for every enemy with Set Target status defeated by normal attacks and Specials) [If field has \"Territory: [STR]\" and \"Territory: Striker class\", or \"Territory: [PSY]\" and \"Territory: Striker class\", or \"Territory: Crew\" when Special is launched] Increases all enemies' damage taken by 3x for 2 turns ignoring immunity to status effects, and activates HP Guard of 100% effect for 1 turn [Otherwise] Increases all enemies' damage taken by 2.5x for 1 turn ignoring immunity to status effects [After that] Becomes \"St. Shamrock & St. Gunko\" for 3 turns",
+        specialName: "Overwhelming Flashes of the Holy Knights",
+        sailor: {
+            character1: "Boosts [STR] and [PSY] characters' base ATK by 1.1x",
+            character2: "Boosts [STR] and [PSY] characters' base ATK by 1.1x",
+            combined: "Boosts [STR] and [PSY] characters' base ATK by 1.1x",
+            level1: "Makes [STR] and [PSY] characters' [TND] slots have matching slot effects"
+        },
+        superSpecialCriteria: "When character becomes \"St. Shamrock & St. Gunko\" with Super Switch effect and 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew not including self (except as Double Characters in inactive state; can be launched when character is a crewmate)",
+        superSpecial: "Allows crew to perform Super Tandem with [STR][PSY] slots for 3 turns, boosts [STR] and [PSY] characters' chain multiplier growth rate of normal attacks up to +0.7 (GOOD +0.1; GREAT +0.3; PERFECT +0.7) for 1 turn, changes [STR] characters to Super [STR], and changes [PSY] characters to Super [PSY]",
+        swap: {
+            base: "Changes adjacent slots to character's own type, and boosts [STR], [PSY], and Striker characters' ATK by 1.5x for 1 turn (effect can be overwritten with other ATK boost effects)",
+            super: "Changes character's slot and adjacent slots to character's own type, boosts [STR], [PSY], and Striker characters' ATK by 2.5x for 1 turn (effect can be overwritten with other ATK boost effects), reduces damage taken by 90% for 1 turn, and becomes \"St. Shamrock & St. Gunko\" for 3 turns",
+            superTurns: 6
+        },
+        limit: [
+            "Boosts base RCV by 10",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Acquire Potential 1: Special Use Limit",
+            "Boosts base ATK by 10",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base HP by 30",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 10",
+            "Boosts base ATK by 20",
+            "Acquire Potential 2: Damage Limit Break: Class",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base HP by 50",
+            "Boosts base ATK by 30",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 50",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Acquire Sailor Ability 2: Makes [STR] and [PSY] characters' [TND] slots have matching slot effects",
+            "Boosts base RCV by 40",
+            "Boosts base HP by 80",
+            "Boosts base ATK by 40",
+            "Boosts base HP by 80",
+            "Acquire Potential 3: Super Tandem",
+            "LOCKED WITH KEY",
+            "Boosts base ATK by 50",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 50",
+            "Boosts base HP by 150",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 100",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 200",
+            "Reduce base Special Cooldown by 1 turn"
+        ],
+        potential: [
+            {
+                Name: "Special Use Limit",
+                description: [
+                    "Reduces Special Use Limit duration by 1 turn",
+                    "Reduces Special Use Limit duration by 1 turn",
+                    "Reduces Special Use Limit duration by 2 turns",
+                    "Reduces Special Use Limit duration by 2 turns",
+                    "Reduces Special Use Limit duration by 3 turns"
+                ]
+            },
+            {
+                Name: "Damage Limit Break: Class",
+                description: [
+                    "Boosts Damage Limit Break effect based on number of Striker characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.1 for 3, +0.1 for 4, +0.2 for 5, +0.3 for 6",
+                    "Boosts Damage Limit Break effect based on number of Striker characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.1 for 3, +0.2 for 4, +0.3 for 5, +0.4 for 6",
+                    "Boosts Damage Limit Break effect based on number of Striker characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.2 for 3, +0.3 for 4, +0.4 for 5, +0.5 for 6",
+                    "Boosts Damage Limit Break effect based on number of Striker characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.2 for 3, +0.4 for 4, +0.5 for 5, +0.6 for 6",
+                    "Boosts Damage Limit Break effect based on number of Striker characters on the crew (except as Support Characters): +0.2 for 1, +0.3 for 2, +0.4 for 3, +0.5 for 4, +0.6 for 5, +0.75 for 6"
+                ]
+            },
+            {
+                Name: "Super Tandem",
+                description: [
+                    "Obtain Super Tandem Lv.1",
+                    "Obtain Super Tandem Lv.2",
+                    "Obtain Super Tandem Lv.3",
+                    "Obtain Super Tandem Lv.4",
+                    "Obtain Super Tandem Lv.5"
+                ]
+            }
+        ],
+        superTandem: {
+            characterCondition: [
+                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars"
+            ],
+            description: [
+                "Applies ATK Boost (Tandem) of 1.75x to [STR], [PSY], and Striker characters for 1 turn",
+                "Applies ATK Boost (Tandem) of 2x to [STR], [PSY], and Striker characters for 1 turn",
+                "Applies ATK Boost (Tandem) of 2.25x to [STR], [PSY], and Striker characters for 1 turn, and applies -10% Striker Resistance to all enemies for 1 turn",
+                "Applies ATK Boost (Tandem) of 2.5x to [STR], [PSY], and Striker characters for 1 turn, and applies -20% Striker Resistance to all enemies for 1 turn",
+                "Applies ATK Boost (Tandem) of 3x to [STR], [PSY], and Striker characters for 1 turn, and applies -30% Striker Resistance to all enemies for 1 turn"
+            ]
+        },
+        festStats: {
+            def: 134,
+            spd: 211,
+            style: "ATK"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Normal Attack",
+            "Power Attack",
+            "Full Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "Completely evades Special Bind/Forced Out, reduce damage taken from Slasher/Powerhouse by 30%",
+        festAbility: [
+            "Striker/Driven class and [World Government] teammates ATK Up Lv.2, SPD Up Lv.2, HP Up Lv.8; after receiving damage, up to 8 times targets [World Government] teammates for HP 3% healing, ATK Style enemies ATK Down Lv.1; after dealing damage, up to 8 times targets [World Government] teammates for HP 3% healing, DEF Style enemies DEF Down Lv.1; revives [World Government] teammates up to 1 time at 60% HP",
+            "Striker/Driven class and [World Government] teammates ATK Up Lv.3, SPD Up Lv.3, HP Up Lv.9; after receiving damage, up to 8 times targets [World Government] teammates for HP 3.5% healing, ATK Style enemies ATK Down Lv.1; after dealing damage, up to 8 times targets [World Government] teammates for HP 3.5% healing, DEF Style enemies DEF Down Lv.1; revives [World Government] teammates up to 1 time at 70% HP",
+            "Striker/Driven class and [World Government] teammates ATK Up Lv.4, SPD Up Lv.4, HP Up Lv.10; after receiving damage, up to 8 times targets [World Government] teammates for HP 4% healing, ATK Style enemies ATK Down Lv.1; after dealing damage, up to 8 times targets [World Government] teammates for HP 4% healing, DEF Style enemies DEF Down Lv.1; revives [World Government] teammates up to 1 time at 80% HP",
+            "Striker/Driven class and [World Government] teammates ATK Up Lv.5, SPD Up Lv.5, HP Up Lv.11; after receiving damage, up to 8 times targets [World Government] teammates for HP 4.5% healing, ATK Style enemies ATK Down Lv.1; after dealing damage, up to 8 times targets [World Government] teammates for HP 4.5% healing, DEF Style enemies DEF Down Lv.1; revives [World Government] teammates up to 1 time at 90% HP",
+            "Striker/Driven class and [World Government] teammates ATK Up Lv.6, SPD Up Lv.6, HP Up Lv.12; after receiving damage, up to 8 times targets [World Government] teammates for HP 5% healing, ATK Style enemies ATK Down Lv.1; after dealing damage, up to 8 times targets [World Government] teammates for HP 5% healing, DEF Style enemies DEF Down Lv.1; revives [World Government] teammates up to 1 time at 100% HP"
+        ],
+        festSpecial: [
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.1 (11 s), Damage Reflect status to reduce damage by 70% and reflect x 0.78 the damage reduced (6 s); targets all enemies ignoring DEF for ATK x 0.5 damage; targets DEF Style enemies for 73% chance of Halve DEF (6 s); targets all enemies for ATK x 3 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 21% reduction and 73% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.1 (12 s), Damage Reflect status to reduce damage by 70% and reflect x 0.86 the damage reduced (6 s); targets all enemies ignoring DEF for ATK x 0.6 damage; targets DEF Style enemies for 76% chance of Halve DEF (7 s); targets all enemies for ATK x 4 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 22% reduction and 76% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.2 (13 s), Damage Reflect status to reduce damage by 70% and reflect x 0.94 the damage reduced (7 s); targets all enemies ignoring DEF for ATK x 0.7 damage; targets DEF Style enemies for 79% chance of Halve DEF (8 s); targets all enemies for ATK x 5 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 23% reduction and 79% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.2 (14 s), Damage Reflect status to reduce damage by 70% and reflect x 1.02 the damage reduced (7 s); targets all enemies ignoring DEF for ATK x 0.8 damage; targets DEF Style enemies for 82% chance of Halve DEF (9 s); targets all enemies for ATK x 6 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 24% reduction and 82% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.3 (15 s), Damage Reflect status to reduce damage by 70% and reflect x 1.1 the damage reduced (8 s); targets all enemies ignoring DEF for ATK x 0.9 damage; targets DEF Style enemies for 85% chance of Halve DEF (10 s); targets all enemies for ATK x 7 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 25% reduction and 85% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.3 (16 s), Damage Reflect status to reduce damage by 70% and reflect x 1.18 the damage reduced (8 s); targets all enemies ignoring DEF for ATK x 1 damage; targets DEF Style enemies for 88% chance of Halve DEF (11 s); targets all enemies for ATK x 8 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 26% reduction and 88% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.4 (17 s), Damage Reflect status to reduce damage by 70% and reflect x 1.26 the damage reduced (9 s); targets all enemies ignoring DEF for ATK x 1.1 damage; targets DEF Style enemies for 91% chance of Halve DEF (12 s); targets all enemies for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 27% reduction and 91% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.4 (18 s), Damage Reflect status to reduce damage by 70% and reflect x 1.34 the damage reduced (9 s); targets all enemies ignoring DEF for ATK x 1.2 damage; targets DEF Style enemies for 94% chance of Halve DEF (13 s); targets all enemies for ATK x 10 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 28% reduction and 94% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.5 (19 s), Damage Reflect status to reduce damage by 70% and reflect x 1.42 the damage reduced (10 s); targets all enemies ignoring DEF for ATK x 1.3 damage; targets DEF Style enemies for 97% chance of Halve DEF (14 s); targets all enemies for ATK x 11 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 29% reduction and 97% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets Striker/Driven class and [World Government] teammates for ATK Up Lv.6 (20 s), Damage Reflect status to reduce damage by 70% and reflect x 1.5 the damage reduced (10 s); targets all enemies ignoring DEF for ATK x 1.5 damage; targets DEF Style enemies for 100% chance of Halve DEF (15 s); targets all enemies for ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies); if 4 or more [World Government] characters are on the team, targets ATK Style enemies with Special CT 70% or more for Special CT 30% reduction and 100% chance of Haste"
+            }
+        ],
+        festAbilityGP: [
+            {
+                festGPAbility: "[STR]/[QCK] and [World Government] [Elbaph Arc] teammates SPD, HP Up Lv.2, DEF Up Lv.1; Striker/Driven class and [World Government] [Elbaph Arc] teammates ATK, SPD, HP Up Lv.2; if the difference between remaining team and remaining enemies is 1 or more, [STR]/[QCK]/Striker/Driven class and [World Government] [Elbaph Arc] teammates DEF Up Lv.1, Special CT Speed Up Lv.2",
+                festGPSpecial: "When remaining team is more than remaining enemies, targets Striker/Driven class and [World Government] [Elbaph Arc] teammates for Damage Reflect status to reduce damage by 70% and reflect x 0.3 the damage reduced (17 s); when remaining team is equal to remaining enemies, Damage Reflect status to reduce damage by 60% and reflect x 0.6 the damage reduced (16 s); when remaining team is less than remaining enemies, Damage Reflect status to reduce damage by 50% and reflect x 0.9 the damage reduced (15 s); targets all enemies ignoring DEF for Leader base ATK x 1 damage",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR]/[QCK] and [World Government] [Elbaph Arc] teammates SPD, HP Up Lv.3, DEF Up Lv.2; Striker/Driven class and [World Government] [Elbaph Arc] teammates ATK, SPD, HP Up Lv.3; if the difference between remaining team and remaining enemies is 1 or more, [STR]/[QCK]/Striker/Driven class and [World Government] [Elbaph Arc] teammates DEF Up Lv.2, Special CT Speed Up Lv.3",
+                festGPSpecial: "When remaining team is more than remaining enemies, targets Striker/Driven class and [World Government] [Elbaph Arc] teammates for Damage Reflect status to reduce damage by 70% and reflect x 0.35 the damage reduced (19 s); when remaining team is equal to remaining enemies, Damage Reflect status to reduce damage by 60% and reflect x 0.7 the damage reduced (17 s); when remaining team is less than remaining enemies, Damage Reflect status to reduce damage by 50% and reflect x 1.05 the damage reduced (15 s); targets all enemies ignoring DEF for Leader base ATK x 1.25 damage",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR]/[QCK] and [World Government] [Elbaph Arc] teammates SPD, HP Up Lv.4, DEF Up Lv.3; Striker/Driven class and [World Government] [Elbaph Arc] teammates ATK, SPD, HP Up Lv.4; if the difference between remaining team and remaining enemies is 1 or more, [STR]/[QCK]/Striker/Driven class and [World Government] [Elbaph Arc] teammates DEF Up Lv.3, Special CT Speed Up Lv.4",
+                festGPSpecial: "When remaining team is more than remaining enemies, targets Striker/Driven class and [World Government] [Elbaph Arc] teammates for Damage Reflect status to reduce damage by 70% and reflect x 0.4 the damage reduced (21 s); when remaining team is equal to remaining enemies, Damage Reflect status to reduce damage by 60% and reflect x 0.8 the damage reduced (18 s); when remaining team is less than remaining enemies, Damage Reflect status to reduce damage by 50% and reflect x 1.2 the damage reduced (15 s); targets all enemies ignoring DEF for Leader base ATK x 1.5 damage",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR]/[QCK] and [World Government] [Elbaph Arc] teammates SPD, HP Up Lv.5, DEF Up Lv.3; Striker/Driven class and [World Government] [Elbaph Arc] teammates ATK, SPD, HP Up Lv.5; if the difference between remaining team and remaining enemies is 1 or more, [STR]/[QCK]/Striker/Driven class and [World Government] [Elbaph Arc] teammates DEF Up Lv.3, Special CT Speed Up Lv.5",
+                festGPSpecial: "When remaining team is more than remaining enemies, targets Striker/Driven class and [World Government] [Elbaph Arc] teammates for Damage Reflect status to reduce damage by 70% and reflect x 0.45 the damage reduced (23 s); when remaining team is equal to remaining enemies, Damage Reflect status to reduce damage by 60% and reflect x 0.9 the damage reduced (19 s); when remaining team is less than remaining enemies, Damage Reflect status to reduce damage by 50% and reflect x 1.35 the damage reduced (15 s); targets all enemies ignoring DEF for Leader base ATK x 1.75 damage",
+                uses: 3
+            },
+            {
+                festGPAbility: "[STR]/[QCK] and [World Government] [Elbaph Arc] teammates SPD, HP Up Lv.6, DEF Up Lv.4; Striker/Driven class and [World Government] [Elbaph Arc] teammates ATK, SPD, HP Up Lv.6; if the difference between remaining team and remaining enemies is 1 or more, [STR]/[QCK]/Striker/Driven class and [World Government] [Elbaph Arc] teammates DEF Up Lv.4, Special CT Speed Up Lv.6",
+                festGPSpecial: "When remaining team is more than remaining enemies, targets Striker/Driven class and [World Government] [Elbaph Arc] teammates for Damage Reflect status to reduce damage by 70% and reflect x 0.5 the damage reduced (25 s); when remaining team is equal to remaining enemies, Damage Reflect status to reduce damage by 60% and reflect x 1 the damage reduced (20 s); when remaining team is less than remaining enemies, Damage Reflect status to reduce damage by 50% and reflect x 1.5 the damage reduced (15 s); targets all enemies ignoring DEF for Leader base ATK x 2 damage",
+                uses: 3
+            }
+        ],
+        festAbilityGPCondition: "After dealing 50,000 damage"
+    },
+    4702: {//Loki
+        captain: "Reduces [PSY], Striker, and Driven characters' Special charge time by 2 turns and VS Effect gauge and Switch Effect by 2 at start of quest, boosts their ATK by 6x, HP by 1.65x, and crew cannot be blown away by attack [If field has \"Territory: Striker class\"] Boosts Striker characters' ATK by approximately 7x [If 6 Striker characters are on the crew] When crew launches Specials to boost damage dealt to enemies with a certain status effect, increases that effect by +0.25 (stackable with other further raising effects) [If 4 or more [Elbaph Arc] [Giant] [Ancient Giant] [Royalty] characters are on the crew and character is a Captain (Friend/Helper Captain does not count) and performs EXCELLENT for the Action Special] Boosts Striker characters' ATK by a further 1.25x for 1 turn",
+        special: "Deals 2,000,000 damage to one enemy (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect), reduces all enemies' DEF Up duration by 15 turns, and boosts [PSY], Striker, and Driven characters' type effects up to 5x based on the result of the Action Special for 1 turn (MISS 4x; GOOD 4.2x; GREAT 4.4x; PERFECT 4.7x; EXCELLENT 5x) [If field has \"Territory: Striker class\" when Special is launched and 6 Striker characters are on the crew] Allows crew to stack up to 2 different damage boosting effects for 1 turn [After that] Applies \"Territory: Striker class\" to the field for 3 turns [If character is a Captain/Friend Captain/Helper Captain and 2 or more [Ancient Giant] [Giant] [Royalty] characters are on the crew] Boosts damage dealt to enemies with Paralysis by 3.75x for 1 turn [Otherwise] Boosts damage dealt to enemies with Paralysis by 2.5x for 1 turn",
+        specialName: "An Encounter on a Snowfield",
+        sailor: {
+            base: "Boosts character's base ATK by 300 when attacking last out of all available characters",
+            level1: "Character cannot be blown away by attack"
+        },
+        superSpecialCriteria: "When 3 or more [Elbaph Arc] [Giant] [Ancient Giant] [Royalty] characters are on the crew not including self (except as Double Characters in inactive state)",
+        superSpecial: "Applies Paralysis to all enemies for 1 turn ignoring immunity to status effects (60% chance that the enemy's action turn countdown will not decrease), changes crew's [BLOCK][PSY][TND] slots to Super [PSY] slots, changes Striker characters to Super Striker, and changes Driven characters to Super Driven",
+        support: [
+            {
+                Characters: "Characters with the following Character Tag: [Elbaph Arc]",
+                description: [
+                    "Adds 11% of character's base stats to supported character's base stats",
+                    "Adds 12% of character's base stats to supported character's base stats",
+                    "Adds 13% of character's base stats to supported character's base stats",
+                    "Adds 14% of character's base stats to supported character's base stats",
+                    "Adds 15% of character's base stats to supported character's base stats"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base RCV by 10",
+            "Acquire Potential 1: Special Use Limit",
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 10",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 20",
+            "Acquire Potential 2: Damage Limit Break: Type",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 50",
+            "Boosts base HP by 50",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Acquire Sailor Ability 2: Character cannot be blown away by attack",
+            "Boosts base HP by 80",
+            "Boosts base RCV by 40",
+            "Boosts base HP by 80",
+            "Boosts base ATK by 40",
+            "Acquire Potential 3: Last Tap",
+            "LOCKED WITH KEY",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 50",
+            "Boosts base RCV by 50",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 50",
+            "Boosts base ATK by 50",
+            "Boosts base ATK by 50",
+            "Boosts base HP by 200",
+            "Reduce base Special Cooldown by 1 turn"
+        ],
+        potential: [
+            {
+                Name: "Special Use Limit",
+                description: [
+                    "Reduces Special Use Limit duration by 1 turn",
+                    "Reduces Special Use Limit duration by 1 turn",
+                    "Reduces Special Use Limit duration by 2 turns",
+                    "Reduces Special Use Limit duration by 2 turns",
+                    "Reduces Special Use Limit duration by 3 turns"
+                ]
+            },
+            {
+                Name: "Damage Limit Break: Type",
+                description: [
+                    "Boosts Damage Limit Break effect based on number of [PSY] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.1 for 3, +0.1 for 4, +0.2 for 5, +0.3 for 6",
+                    "Boosts Damage Limit Break effect based on number of [PSY] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.1 for 3, +0.2 for 4, +0.3 for 5, +0.4 for 6",
+                    "Boosts Damage Limit Break effect based on number of [PSY] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.2 for 3, +0.3 for 4, +0.4 for 5, +0.5 for 6",
+                    "Boosts Damage Limit Break effect based on number of [PSY] characters on the crew (except as Support Characters): +0.1 for 1, +0.1 for 2, +0.2 for 3, +0.4 for 4, +0.5 for 5, +0.6 for 6",
+                    "Boosts Damage Limit Break effect based on number of [PSY] characters on the crew (except as Support Characters): +0.2 for 1, +0.3 for 2, +0.4 for 3, +0.5 for 4, +0.6 for 5, +0.75 for 6"
+                ]
+            },
+            {
+                Name: "Last Tap",
+                description: [
+                    "Obtain Last Tap Lv.1",
+                    "Obtain Last Tap Lv.2",
+                    "Obtain Last Tap Lv.3",
+                    "Obtain Last Tap Lv.4",
+                    "Obtain Last Tap Lv.5"
+                ]
+            }
+        ],
+        lastTap: {
+            condition: "When character's slot is any type of Super slot and 5 Striker characters are on the crew not including self",
+            description: [
+                "Adds 0.3x of damage dealt by normal attacks of other characters this turn on top of the final damage",
+                "Adds 0.5x of damage dealt by normal attacks of other characters this turn on top of the final damage",
+                "Adds 0.7x of damage dealt by normal attacks of other characters this turn on top of the final damage",
+                "Adds 0.9x of damage dealt by normal attacks of other characters this turn on top of the final damage",
+                "Adds 1.0x of damage dealt by normal attacks of other characters this turn on top of the final damage"
+            ]
+        },
+        festStats: {
+            def: 185,
+            spd: 155,
+            style: "ATK"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Normal Attack",
+            "Full Attack",
+            "Full Attack"
+        ],
+        festAttackTarget: "Targets enemies with high ATK",
+        festResistance: "Completely evades Special Bind/Confusion, reduce damage taken from [INT] by 30%",
+        festAbility: [
+            "[PSY]/Striker class and [Elbaph Arc] [Giant] teammates HP Up Lv.3, DEF Up Lv.3; if 4 or more [Elbaph Arc] [Giant] characters are on the team, self HP Up Lv.6, DEF Up Lv.6; after receiving damage, up to 10 times self ATK Up Lv.1, SPD Up Lv.1, DEF Down Lv.1, Special CT 6% reduction; when HP becomes 50% or below, after appearing on the field up to 1 time targets Striker class and [Giant] teammates for 60% chance of Haste",
+            "[PSY]/Striker class and [Elbaph Arc] [Giant] teammates HP Up Lv.4, DEF Up Lv.4; if 4 or more [Elbaph Arc] [Giant] characters are on the team, self HP Up Lv.7, DEF Up Lv.7; after receiving damage, up to 10 times self ATK Up Lv.1, SPD Up Lv.1, DEF Down Lv.1, Special CT 7% reduction; when HP becomes 50% or below, after appearing on the field up to 1 time targets Striker class and [Giant] teammates for 70% chance of Haste",
+            "[PSY]/Striker class and [Elbaph Arc] [Giant] teammates HP Up Lv.5, DEF Up Lv.5; if 4 or more [Elbaph Arc] [Giant] characters are on the team, self HP Up Lv.8, DEF Up Lv.8; after receiving damage, up to 10 times self ATK Up Lv.1, SPD Up Lv.1, DEF Down Lv.1, Special CT 8% reduction; when HP becomes 50% or below, after appearing on the field up to 1 time targets Striker class and [Giant] teammates for 80% chance of Haste",
+            "[PSY]/Striker class and [Elbaph Arc] [Giant] teammates HP Up Lv.6, DEF Up Lv.6; if 4 or more [Elbaph Arc] [Giant] characters are on the team, self HP Up Lv.9, DEF Up Lv.9; after receiving damage, up to 10 times self ATK Up Lv.1, SPD Up Lv.1, DEF Down Lv.1, Special CT 9% reduction; when HP becomes 50% or below, after appearing on the field up to 1 time targets Striker class and [Giant] teammates for 90% chance of Haste",
+            "[PSY]/Striker class and [Elbaph Arc] [Giant] teammates HP Up Lv.7, DEF Up Lv.7; if 4 or more [Elbaph Arc] [Giant] characters are on the team, self HP Up Lv.10, DEF Up Lv.10; after receiving damage, up to 10 times self ATK Up Lv.2, SPD Up Lv.1, DEF Down Lv.1, Special CT 10% reduction; when HP becomes 50% or below, after appearing on the field up to 1 time targets Striker class and [Giant] teammates for 100% chance of Haste"
+        ],
+        festSpecial: [
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 73% chance of Forced Out (6 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 26% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 1.5 damage; targets all enemies for ATK x 6 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 76% chance of Forced Out (6 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 27% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 1.6 damage; targets all enemies for ATK x 7 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 79% chance of Forced Out (7 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 28% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 1.7 damage; targets all enemies for ATK x 8 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 82% chance of Forced Out (7 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 29% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 1.8 damage; targets all enemies for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 85% chance of Forced Out (8 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 30% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 1.9 damage; targets all enemies for ATK x 10 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 88% chance of Forced Out (8 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 31% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 2 damage; targets all enemies for ATK x 11 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 91% chance of Forced Out (9 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 32% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 2.1 damage; targets all enemies for ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 94% chance of Forced Out (9 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 33% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 2.2 damage; targets all enemies for ATK x 13 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 97% chance of Forced Out (10 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 34% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 2.3 damage; targets all enemies for ATK x 14 spread damage (damage on each enemy reduced based on number of total enemies)"
+            },
+            {
+                cooldown: 32,
+                description: "If 4 or more [Elbaph Arc] [Giant] characters are on the team, targets 1 enemy with high current HP for 100% chance of Forced Out (10 s); if 3 or more [Elbaph Arc] [Giant] characters are on the team, targets enemies within large range for HP 35% reduction; if 2 or more [Elbaph Arc] [Giant] characters are on the team, targets 2 enemies with low current HP ignoring DEF for ATK x 2.5 damage; targets all enemies for ATK x 15 spread damage (damage on each enemy reduced based on number of total enemies)"
+            }
+        ],
+        festAbilityGP: [
+            {
+                festGPAbility: "[PSY] and [Elbaph Arc] [Giant] teammates RCV, HP Up Lv.2, DEF Up Lv.1; Striker/Driven class and [Giant] teammates ATK, SPD Up Lv.2, Special CT Speed Up Lv.1; when remaining time is 90 s or less, targets [Giant] teammates for Special CT 2% reduction; when remaining time is 80 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 7% reduction; when remaining time is 50 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 12% reduction",
+                festGPSpecial: "Targets team for Action Bind/Confusion reduction (12 s); targets all enemies ignoring DEF for Leader base ATK x 1.5 damage; targets [World Government] enemies ignoring DEF for Leader base ATK x 0.5 damage; targets all enemies for Leader base ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies)",
+                uses: 3
+            },
+            {
+                festGPAbility: "[PSY] and [Elbaph Arc] [Giant] teammates RCV, HP Up Lv.3, DEF Up Lv.2; Striker/Driven class and [Giant] teammates ATK, SPD Up Lv.3, Special CT Speed Up Lv.2; when remaining time is 90 s or less, targets [Giant] teammates for Special CT 4% reduction; when remaining time is 80 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 9% reduction; when remaining time is 50 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 14% reduction",
+                festGPSpecial: "Targets team for Action Bind/Confusion reduction (14 s); targets all enemies ignoring DEF for Leader base ATK x 1.75 damage; targets [World Government] enemies ignoring DEF for Leader base ATK x 0.75 damage; targets all enemies for Leader base ATK x 10.5 spread damage (damage on each enemy reduced based on number of total enemies)",
+                uses: 3
+            },
+            {
+                festGPAbility: "[PSY] and [Elbaph Arc] [Giant] teammates RCV, HP Up Lv.4, DEF Up Lv.3; Striker/Driven class and [Giant] teammates ATK, SPD Up Lv.4, Special CT Speed Up Lv.2; when remaining time is 90 s or less, targets [Giant] teammates for Special CT 6% reduction; when remaining time is 80 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 11% reduction; when remaining time is 50 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 16% reduction",
+                festGPSpecial: "Targets team for Action Bind/Confusion reduction (16 s); targets all enemies ignoring DEF for Leader base ATK x 2 damage; targets [World Government] enemies ignoring DEF for Leader base ATK x 1 damage; targets all enemies for Leader base ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies)",
+                uses: 3
+            },
+            {
+                festGPAbility: "[PSY] and [Elbaph Arc] [Giant] teammates RCV, HP Up Lv.5, DEF Up Lv.3; Striker/Driven class and [Giant] teammates ATK, SPD Up Lv.5, Special CT Speed Up Lv.3; when remaining time is 90 s or less, targets [Giant] teammates for Special CT 8% reduction; when remaining time is 80 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 13% reduction; when remaining time is 50 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 18% reduction",
+                festGPSpecial: "Targets team for Action Bind/Confusion reduction (18 s); targets all enemies ignoring DEF for Leader base ATK x 2.25 damage; targets [World Government] enemies ignoring DEF for Leader base ATK x 1.25 damage; targets all enemies for Leader base ATK x 13.5 spread damage (damage on each enemy reduced based on number of total enemies)",
+                uses: 3
+            },
+            {
+                festGPAbility: "[PSY] and [Elbaph Arc] [Giant] teammates RCV, HP Up Lv.6, DEF Up Lv.4; Striker/Driven class and [Giant] teammates ATK, SPD Up Lv.6, Special CT Speed Up Lv.3; when remaining time is 90 s or less, targets [Giant] teammates for Special CT 10% reduction; when remaining time is 80 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 15% reduction; when remaining time is 50 s or less, targets [Elbaph Arc] [Giant] teammates for Special CT 20% reduction",
+                festGPSpecial: "Targets team for Action Bind/Confusion reduction (20 s); targets all enemies ignoring DEF for Leader base ATK x 2.5 damage; targets [World Government] enemies ignoring DEF for Leader base ATK x 1.5 damage; targets all enemies for Leader base ATK x 15 spread damage (damage on each enemy reduced based on number of total enemies)",
+                uses: 3
+            }
+        ],
+        festAbilityGPCondition: "After receiving damage 20 times"
+    },
+    4703: {//St. Killingham & St. Sommers
+        captain: {
+            character1: "Reduces crew's VS Effect gauge and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by 5x, HP by 1.3x, reduces damage taken by 20%, heals crew by 0.5x character's RCV for every PERFECT at end of turn, and reduces crew's Fear duration by 10 turns [If 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew] Boosts [STR], [PSY], and Driven characters' ATK by 1.1x",
+            character2: "Reduces crew's VS Effect gauge and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by approximately 5.25x when slots match (4.5x otherwise), HP by 1.3x, reduces damage taken by 20%, heals crew by 0.5x character's RCV for every PERFECT at end of turn, and reduces crew's Fear duration by 10 turns [If 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew] Boosts [STR], [PSY], and Driven characters' ATK by 1.1x",
+            combined: "Reduces crew's VS Effect gauge and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by approximately 5.75x when slots match (5.5x otherwise), HP by 1.3x, reduces damage taken by 20%, heals crew by 0.5x character's RCV for every PERFECT at end of turn, and reduces crew's Fear duration by 10 turns [If 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew] Boosts [STR], [PSY], and Driven characters' ATK by 1.1x"
+        },
+        special: "Reduces crew's ATK Down duration by 10 turns [If crew has lock chain multiplier status when Special is launched] Further increases crew's lock chain multiplier effect by +0.5 [Otherwise] Sets the chain multiplier's minimum value at 3.5 and maximum value at 35.0 for 3 turns [If field has \"Territory: [STR]\" and \"Territory: Striker class\", or \"Territory: [PSY]\" and \"Territory: Striker class\", or \"Territory: Crew\" when Special is launched] Applies Weakened status (increase damage taken by 1.6x for all enemies, damage further increased by 1.3x if enemy has Increase Damage Taken) to all enemies for 1 turn ignoring immunity to status effects, and reduces all enemies' damage reduction from certain slots effect duration by 4 turns [Otherwise] Applies Weakened status (increase damage taken by 1.4x for all enemies, damage further increased by 1.3x if enemy has Increase Damage Taken) to all enemies for 1 turn [After that] Becomes \"St. Killingham & St. Sommers\" for 3 turns",
+        specialName: "Trampling Attacks of the Holy Knights",
+        sailor: {
+            character1: "[If 2 or more [Holy Knights] characters are on the crew] If enemy activates Resilience effect, reduces all enemies' Resilience duration by 5 turns at start of crew's next turn (only once per quest)",
+            character2: "[If 2 or more [Holy Knights] characters are on the crew] If enemy activates Resilience effect, reduces all enemies' Resilience duration by 5 turns at start of crew's next turn (only once per quest)",
+            combined: "[If 2 or more [Holy Knights] characters are on the crew] If enemy activates Resilience effect, reduces all enemies' Resilience duration by 5 turns at start of crew's next turn (only once per quest)",
+            level1: "Boosts Striker and Driven characters' base ATK by 1.1x"
+        },
+        superSpecialCriteria: "When character becomes \"St. Killingham & St. Sommers\" with Super Switch effect and 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew not including self (except as Double Characters in inactive state; can be launched when character is a crewmate)",
+        superSpecial: "Further increases all enemies' increase damage taken effect by 1.2x (up to a maximum of 6x), and changes Striker characters to Super Striker",
+        swap: {
+            base: "Changes adjacent slots to character's own type, and applies -15% [STR] and [PSY] Resistance to all enemies for 1 turn",
+            super: "Changes character's slot and adjacent slots to character's own type, applies -35% [STR] and [PSY] Resistance to all enemies for 1 turn, and becomes \"St. Killingham & St. Sommers\" for 3 turns",
+            superTurns: 6
+        },
+        limit: [
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base RCV by 10",
+            "Acquire Potential 1: Special Use Limit",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 20",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 40",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 40",
+            "Boosts base RCV by 20",
+            "Acquire Potential 2: Pinch Healing",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base HP by 40",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 50",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 50",
+            "Boosts base ATK by 40",
+            "Boosts base HP by 60",
+            "Acquire Sailor Ability 2: Boosts Striker and Driven characters' base ATK by 1.1x",
+            "Boosts base ATK by 40",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 60",
+            "Boosts base HP by 80",
+            "Acquire Potential 3: Super Tandem Boost",
+            "LOCKED WITH KEY",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 50",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 150",
+            "Boosts base ATK by 50",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 200",
+            "Boosts base ATK by 100",
+            "Reduce base Special Cooldown by 1 turn"
+        ],
+        lLimit: [
+            null,
+            null,
+            null,
+            null,
+            {
+                rSuperSpecial: true
+            }
+        ],
+        potential: [
+            {
+                Name: "Special Use Limit",
+                description: [
+                    "Reduces Special Use Limit duration by 1 turn",
+                    "Reduces Special Use Limit duration by 1 turn",
+                    "Reduces Special Use Limit duration by 2 turns",
+                    "Reduces Special Use Limit duration by 2 turns",
+                    "Reduces Special Use Limit duration by 3 turns"
+                ]
+            },
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 40% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            },
+            {
+                Name: "Super Tandem Boost",
+                description: [
+                    "Obtain Super Tandem Boost Lv.1",
+                    "Obtain Super Tandem Boost Lv.2",
+                    "Obtain Super Tandem Boost Lv.3",
+                    "Obtain Super Tandem Boost Lv.4",
+                    "Obtain Super Tandem Boost Lv.5"
+                ]
+            }
+        ],
+        superTandemBoost: {
+            characterCondition: [
+                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem"
+            ],
+            description: [
+                "Raises Boost Level of [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters by 1 for 1 turn",
+                "Raises Boost Level of [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters by 2 for 1 turn",
+                "Raises Boost Level of [World Government] [Elbaph Arc] [Celestial Dragon] characters by 2 and raises Boost Level of [Holy Knights] [Paramythia-type] [Mythical Zoan-type] characters by 4 for 1 turn",
+                "Raises Boost Level of [World Government] [Elbaph Arc] [Celestial Dragon] characters by 3 and raises Boost Level of [Holy Knights] [Paramythia-type] [Mythical Zoan-type] characters by 5 for 1 turn",
+                "Raises Boost Level of [World Government] [Elbaph Arc] [Celestial Dragon] characters by 4 and raises Boost Level of [Holy Knights] [Paramythia-type] [Mythical Zoan-type] characters by 6 for 1 turn"
+            ]
+        },
+        festStats: {
+            def: 207,
+            spd: 164,
+            style: "DBF"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Heal Self Lv.2",
+            "Power Attack",
+            "Normal Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "Completely evades Special Bind, reduce damage taken from Slasher/Powerhouse by 30%",
+        festAbility: [
+            "Driven/Striker class and [World Government] teammates HP Up Lv.2, DEF Up Lv.1; after receiving damage, up to 10 times RCV/DBF Style enemies Special CT Speed Down Lv.1; if the difference between remaining team and remaining enemies is 1 or more, self Special CT Speed Up Lv.2",
+            "Driven/Striker class and [World Government] teammates HP Up Lv.3, DEF Up Lv.1; after receiving damage, up to 10 times RCV/DBF Style enemies Special CT Speed Down Lv.1; if the difference between remaining team and remaining enemies is 1 or more, self Special CT Speed Up Lv.3",
+            "Driven/Striker class and [World Government] teammates HP Up Lv.4, DEF Up Lv.2; after receiving damage, up to 10 times RCV/DBF Style enemies Special CT Speed Down Lv.1; if the difference between remaining team and remaining enemies is 1 or more, self Special CT Speed Up Lv.4",
+            "Driven/Striker class and [World Government] teammates HP Up Lv.5, DEF Up Lv.3; after receiving damage, up to 10 times RCV/DBF Style enemies Special CT Speed Down Lv.1; if the difference between remaining team and remaining enemies is 1 or more, self Special CT Speed Up Lv.5",
+            "Driven/Striker class and [World Government] teammates HP Up Lv.6, DEF Up Lv.4; after receiving damage, up to 10 times RCV/DBF Style enemies Special CT Speed Down Lv.1; if the difference between remaining team and remaining enemies is 1 or more, self Special CT Speed Up Lv.6"
+        ],
+        festSpecial: [
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 5% delay; targets RCV/DBF Style enemies for DEF Down Lv.1 (11 s), Special CT 11% delay, Damage Over Time Lv.1 (21 s); if 4 or more [World Government] characters are on the team, targets all enemies for 42% chance of Paralysis (21 s), Damage Over Time Lv.1 (21 s); targets 1 enemy for ATK x 3.2 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 6 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 2.2 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 5% delay; targets RCV/DBF Style enemies for DEF Down Lv.1 (12 s), Special CT 12% delay, Damage Over Time Lv.1 (22 s); if 4 or more [World Government] characters are on the team, targets all enemies for 44% chance of Paralysis (22 s), Damage Over Time Lv.1 (22 s); targets 1 enemy for ATK x 3.4 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 7 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 2.4 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 6% delay; targets RCV/DBF Style enemies for DEF Down Lv.1 (13 s), Special CT 13% delay, Damage Over Time Lv.1 (23 s); if 4 or more [World Government] characters are on the team, targets all enemies for 46% chance of Paralysis (23 s), Damage Over Time Lv.1 (23 s); targets 1 enemy for ATK x 3.6 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 8 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 2.6 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 6% delay; targets RCV/DBF Style enemies for DEF Down Lv.2 (14 s), Special CT 14% delay, Damage Over Time Lv.2 (24 s); if 4 or more [World Government] characters are on the team, targets all enemies for 48% chance of Paralysis (24 s), Damage Over Time Lv.2 (24 s); targets 1 enemy for ATK x 3.8 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 2.8 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 7% delay; targets RCV/DBF Style enemies for DEF Down Lv.2 (15 s), Special CT 15% delay, Damage Over Time Lv.2 (25 s); if 4 or more [World Government] characters are on the team, targets all enemies for 50% chance of Paralysis (25 s), Damage Over Time Lv.2 (25 s); targets 1 enemy for ATK x 4 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 10 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 3 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 7% delay; targets RCV/DBF Style enemies for DEF Down Lv.3 (16 s), Special CT 16% delay, Damage Over Time Lv.2 (26 s); if 4 or more [World Government] characters are on the team, targets all enemies for 52% chance of Paralysis (26 s), Damage Over Time Lv.2 (26 s); targets 1 enemy for ATK x 4.2 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 11 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 3.2 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 8% delay; targets RCV/DBF Style enemies for DEF Down Lv.3 (17 s), Special CT 17% delay, Damage Over Time Lv.2 (27 s); if 4 or more [World Government] characters are on the team, targets all enemies for 54% chance of Paralysis (27 s), Damage Over Time Lv.2 (27 s); targets 1 enemy for ATK x 4.4 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 3.4 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 8% delay; targets RCV/DBF Style enemies for DEF Down Lv.3 (18 s), Special CT 18% delay, Damage Over Time Lv.2 (28 s); if 4 or more [World Government] characters are on the team, targets all enemies for 56% chance of Paralysis (28 s), Damage Over Time Lv.2 (28 s); targets 1 enemy for ATK x 4.6 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 13 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 3.6 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 9% delay; targets RCV/DBF Style enemies for DEF Down Lv.4 (19 s), Special CT 19% delay, Damage Over Time Lv.2 (29 s); if 4 or more [World Government] characters are on the team, targets all enemies for 58% chance of Paralysis (29 s), Damage Over Time Lv.2 (29 s); targets 1 enemy for ATK x 4.8 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 14 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 3.8 damage"
+            },
+            {
+                cooldown: 29,
+                description: "Targets all enemies for Special CT 10% delay; targets RCV/DBF Style enemies for DEF Down Lv.5 (20 s), Special CT 20% delay, Damage Over Time Lv.3 (30 s); if 4 or more [World Government] characters are on the team, targets all enemies for 60% chance of Paralysis (30 s), Damage Over Time Lv.3 (30 s); targets 1 enemy for ATK x 5 damage; if the difference between remaining team and remaining enemies is 1 or more when Rumble Special is launched, targets enemies within large range for ATK x 15 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 4 damage"
+            }
+        ],
+        festSuperSpecial: {
+            base: {
+                condition: "When remaining time is 50s or less",
+                description: "Targets all enemies for Special CT 15% delay; targets RCV/DBF Style enemies for DEF Down Lv.6 (25 s), Special CT 25% delay, Damage Over Time Lv.4 (35 s); if 4 or more [World Government] characters are on the team, targets all enemies for 70% chance of Paralysis (35 s), Damage Over Time Lv.4 (35 s); targets 1 enemy for ATK x 5.5 damage 2 times; if the difference between remaining team and remaining enemies is 1 or more when Super Rumble Special is launched, targets enemies within large range for ATK x 18 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 4.5 damage"
+            },
+            llbbase: {
+                condition: "When remaining time is 60s or less",
+                description: "Targets all enemies for Special CT 20% delay; targets RCV/DBF Style enemies for DEF Down Lv.7 (30 s), Special CT 30% delay, Damage Over Time Lv.5 (40 s); if 4 or more [World Government] characters are on the team, targets all enemies for 80% chance of Paralysis (40 s), Damage Over Time Lv.5 (40 s); targets 1 enemy for ATK x 6 damage 3 times; if the difference between remaining team and remaining enemies is 1 or more when Super Rumble Special is launched, targets enemies within large range for ATK x 20 spread damage (damage on each enemy reduced based on number of total enemies); during Assault Rumble, targets enemies with Paralysis for ATK x 5 damage"
+            }
+        }
+    },
+    4704: {//Scopper Gaban
+        special: "Boosts [PSY], Striker, and Slasher characters' slot effects by 2.5x for 3 turns [If 4 or more [Roger Pirates] [Elbaph Arc] characters are on the crew] For 1 turn, carries over 20% of the final chain multiplier of this turn to the next turn (minimum 0.2; maximum 2.0) [After that] Reduces crew's Burn duration by 6 turns [During \"Blitz Battle\" when facing enemies in the Mid-Boss encounter, if any crewmember has Bind status, 4 or more [Roger Pirates] [Elbaph Arc] characters are on the crew, and enemy's Resilience is completely removed after last enemy action when Special is launched] Deals 25,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions) [After that] Reduces crew's Bind duration by 6 turns",
+        specialName: "Long-Awaited Encounter with the Celestial Dragon",
+        sailor: {
+            base: "Boosts [Roger Pirates] [Elbaph Arc] characters' base ATK by 250",
+            level1: "Reduces the duration of Remove SFX by 5 turns"
+        },
+        support: [
+            {
+                Characters: "Characters with the following Character Tag: [Former / Roger Pirates], [Elbaph Arc]",
+                description: [
+                    "Adds 6% of character's base ATK to supported character's base ATK",
+                    "Adds 7% of character's base ATK to supported character's base ATK",
+                    "Adds 8% of character's base ATK to supported character's base ATK",
+                    "Adds 9% of character's base ATK to supported character's base ATK",
+                    "Adds 10% of character's base ATK to supported character's base ATK"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base RCV by 10",
+            "Boosts base HP by 60",
+            "Boosts base RCV by 10",
+            "Acquire Potential 1: Pinch Healing",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Acquire 1 additional Socket slot",
+            "Boosts base RCV by 10",
+            "Boosts base ATK by 40",
+            "Boosts base RCV by 20",
+            "Acquire Sailor Ability 2: Reduces the duration of Remove SFX by 5 turns",
+            "Boosts base HP by 80",
+            "Reduce base Special Cooldown by 1 turn",
+            "Acquire Potential 2: Enrage/Increase Damage Taken"
+        ],
+        potential: [
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 40% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            },
+            {
+                Name: "Enrage/Increase Damage Taken",
+                description: [
+                    "Boosts base ATK by 50 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 75 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 100 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 150 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 200 the turn after taking damage and reduces Increase Damage Taken duration by 2 turns"
+                ]
+            }
+        ],
+        festStats: {
+            def: 133,
+            spd: 191,
+            style: "ATK"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Normal Attack",
+            "Power Attack",
+            "Full Attack"
+        ],
+        festAttackTarget: "Targets enemies with high DEF",
+        festResistance: "Completely evades Special Bind, reduce damage taken from [INT] by 20%",
+        festAbility: [
+            "[PSY]/Striker class and [Giant] teammates HP Up Lv.2, SPD Up Lv.2; if \"Collun\" is on the team, when appearing on the field, self Special CT 30% reduction; during Assault Rumble, self HP Up Lv.6, Special CT Speed Up Lv.2",
+            "[PSY]/Striker class and [Giant] teammates HP Up Lv.3, SPD Up Lv.3; if \"Collun\" is on the team, when appearing on the field, self Special CT 35% reduction; during Assault Rumble, self HP Up Lv.7, Special CT Speed Up Lv.3",
+            "[PSY]/Striker class and [Giant] teammates HP Up Lv.4, SPD Up Lv.4; if \"Collun\" is on the team, when appearing on the field, self Special CT 40% reduction; during Assault Rumble, self HP Up Lv.8, Special CT Speed Up Lv.4",
+            "[PSY]/Striker class and [Giant] teammates HP Up Lv.5, SPD Up Lv.5; if \"Collun\" is on the team, when appearing on the field, self Special CT 45% reduction; during Assault Rumble, self HP Up Lv.9, Special CT Speed Up Lv.5",
+            "[PSY]/Striker class and [Giant] teammates HP Up Lv.6, SPD Up Lv.6; if \"Collun\" is on the team, when appearing on the field, self Special CT 50% reduction; during Assault Rumble, self HP Up Lv.10, Special CT Speed Up Lv.6"
+        ],
+        festSpecial: [
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 55% chance of RCV Bind (11 s); targets 1 high DEF enemy for DEF Down Lv.6 (5 s); targets 1 low DEF enemy for ATK x 2.3 damage; targets enemies within large range for ATK x 1.65 damage; if \"Collun\" is on the team, targets self for Special CT 16% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 6.6 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 55% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 60% chance of RCV Bind (12 s); targets 1 high DEF enemy for DEF Down Lv.7 (5 s); targets 1 low DEF enemy for ATK x 2.6 damage; targets enemies within large range for ATK x 1.8 damage; if \"Collun\" is on the team, targets self for Special CT 18% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 7.2 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 60% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 65% chance of RCV Bind (13 s); targets 1 high DEF enemy for DEF Down Lv.8 (5 s); targets 1 low DEF enemy for ATK x 2.9 damage; targets enemies within large range for ATK x 1.95 damage; if \"Collun\" is on the team, targets self for Special CT 19% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 7.8 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 65% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 70% chance of RCV Bind (14 s); targets 1 high DEF enemy for DEF Down Lv.9 (5 s); targets 1 low DEF enemy for ATK x 3.2 damage; targets enemies within large range for ATK x 2.1 damage; if \"Collun\" is on the team, targets self for Special CT 21% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 8.4 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 70% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 75% chance of RCV Bind (15 s); targets 1 high DEF enemy for DEF Down Lv.10 (5 s); targets 1 low DEF enemy for ATK x 3.5 damage; targets enemies within large range for ATK x 2.25 damage; if \"Collun\" is on the team, targets self for Special CT 22% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 9 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 75% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 80% chance of RCV Bind (16 s); targets 1 high DEF enemy for DEF Down Lv.11 (5 s); targets 1 low DEF enemy for ATK x 3.8 damage; targets enemies within large range for ATK x 2.4 damage; if \"Collun\" is on the team, targets self for Special CT 24% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 9.6 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 80% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 85% chance of RCV Bind (17 s); targets 1 high DEF enemy for DEF Down Lv.12 (5 s); targets 1 low DEF enemy for ATK x 4.1 damage; targets enemies within large range for ATK x 2.55 damage; if \"Collun\" is on the team, targets self for Special CT 25% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 10.2 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 85% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 90% chance of RCV Bind (18 s); targets 1 high DEF enemy for DEF Down Lv.13 (5 s); targets 1 low DEF enemy for ATK x 4.4 damage; targets enemies within large range for ATK x 2.7 damage; if \"Collun\" is on the team, targets self for Special CT 27% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 10.8 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 90% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 95% chance of RCV Bind (19 s); targets 1 high DEF enemy for DEF Down Lv.14 (5 s); targets 1 low DEF enemy for ATK x 4.7 damage; targets enemies within large range for ATK x 2.85 damage; if \"Collun\" is on the team, targets self for Special CT 28% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 11.4 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 95% chance of Haste"
+            },
+            {
+                cooldown: 35,
+                description: "Targets enemies within large range for 100% chance of RCV Bind (20 s); targets 1 high DEF enemy for DEF Down Lv.15 (5 s); targets 1 low DEF enemy for ATK x 5 damage; targets enemies within large range for ATK x 3 damage; if \"Collun\" is on the team, targets self for Special CT 30% reduction; during Assault Rumble, targets [INT]/Slasher class enemies for ATK x 12 spread damage (damage on each enemy reduced based on number of total enemies); targets 1 [Giant] teammate with high Special CT for 100% chance of Haste"
+            }
+        ]
+    },
+    4705: {//Ripley
+        special: "Boosts the chain multiplier by 1.5x for 3 turns [If 4 or more [Elbaph Arc] [Giant] characters are on the crew] After 1 turn, boosts the ATK of the next final tap performed by [STR], Striker, and Slasher characters by 30% [After that] Reduces crew's Despair duration by 6 turns [During \"Pirate King Adventures\" when facing enemies in the Mid-Boss encounter, if any crewmember has Paralysis status, 4 or more [Elbaph Arc] [Giant] characters are on the crew, and enemy's Resilience is completely removed after last enemy action when Special is launched] Deals 25,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions) [After that] Reduces crew's Paralysis duration by 6 turns",
+        specialName: "Mother Praising Her Son's Strike",
+        sailor: {
+            base: "Boosts [Elbaph Arc] [Giant] characters' base ATK by 250",
+            level1: "Character cannot be blown away by attack"
+        },
+        support: [
+            {
+                Characters: "Characters with the following Character Tag: [Elbaph Arc], [Giant]",
+                description: [
+                    "Adds 6% of character's base HP to supported character's base HP",
+                    "Adds 7% of character's base HP to supported character's base HP",
+                    "Adds 8% of character's base HP to supported character's base HP",
+                    "Adds 9% of character's base HP to supported character's base HP",
+                    "Adds 10% of character's base HP to supported character's base HP [AUTO+] At battle 4, activates supported character's Special"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base HP by 40",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 50",
+            "Acquire Potential 1: Pinch Healing",
+            "Boosts base ATK by 20",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 30",
+            "Acquire 1 additional Socket slot",
+            "Boosts base RCV by 30",
+            "Boosts base HP by 50",
+            "Boosts base ATK by 30",
+            "Acquire Sailor Ability 2: Character cannot be blown away by attack",
+            "Boosts base HP by 60",
+            "Reduce base Special Cooldown by 1 turn",
+            "Acquire Potential 2: Slot Bind"
+        ],
+        potential: [
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 40% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            },
+            {
+                Name: "Slot Bind",
+                description: [
+                    "Reduces Slot Bind duration by 1 turn on this character",
+                    "Reduces Slot Bind duration by 2 turns on this character",
+                    "Reduces Slot Bind duration by 3 turns on this character",
+                    "Reduces Slot Bind duration by 4 turns on this character",
+                    "Reduces Slot Bind duration by 5 turns on this character"
+                ]
+            }
+        ],
+        festStats: {
+            def: 138,
+            spd: 186,
+            style: "RCV"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Heal Lv.2 (Medium Range)",
+            "Normal Attack",
+            "Heal Lv.2 (Small Range)"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "Completely evades Special Bind, reduce damage taken from [DEX] by 20%",
+        festAbility: [
+            "[STR]/Striker class and [Giant] teammates ATK Up Lv.2, RCV Up Lv.2; if \"Collun\" is on the team and after receiving damage, up to 10 times targets [STR]/Striker class and [Giant] teammates for RCV x 0.6 healing; during Assault Rumble, self HP Up Lv.6, Special CT Speed Up Lv.2",
+            "[STR]/Striker class and [Giant] teammates ATK Up Lv.3, RCV Up Lv.3; if \"Collun\" is on the team and after receiving damage, up to 10 times targets [STR]/Striker class and [Giant] teammates for RCV x 0.7 healing; during Assault Rumble, self HP Up Lv.7, Special CT Speed Up Lv.3",
+            "[STR]/Striker class and [Giant] teammates ATK Up Lv.4, RCV Up Lv.4; if \"Collun\" is on the team and after receiving damage, up to 10 times targets [STR]/Striker class and [Giant] teammates for RCV x 0.8 healing; during Assault Rumble, self HP Up Lv.8, Special CT Speed Up Lv.4",
+            "[STR]/Striker class and [Giant] teammates ATK Up Lv.5, RCV Up Lv.5; if \"Collun\" is on the team and after receiving damage, up to 10 times targets [STR]/Striker class and [Giant] teammates for RCV x 0.9 healing; during Assault Rumble, self HP Up Lv.9, Special CT Speed Up Lv.5",
+            "[STR]/Striker class and [Giant] teammates ATK Up Lv.6, RCV Up Lv.6; if \"Collun\" is on the team and after receiving damage, up to 10 times targets [STR]/Striker class and [Giant] teammates for RCV x 1 healing; during Assault Rumble, self HP Up Lv.10, Special CT Speed Up Lv.6"
+        ],
+        festSpecial: [
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 73% chance of Halve DEF (6 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.1 (11 s), SPD Up Lv.1 (11 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 6% reduction; targets \"Scopper Gaban\" teammate for 73% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 420 HP per interval healing (11 s), Shield Lv.1 (11 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 76% chance of Halve DEF (7 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.1 (12 s), SPD Up Lv.1 (12 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 7% reduction; targets \"Scopper Gaban\" teammate for 76% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 440 HP per interval healing (12 s), Shield Lv.1 (12 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 79% chance of Halve DEF (8 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.2 (13 s), SPD Up Lv.2 (13 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 8% reduction; targets \"Scopper Gaban\" teammate for 79% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 460 HP per interval healing (13 s), Shield Lv.1 (13 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 82% chance of Halve DEF (9 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.2 (14 s), SPD Up Lv.2 (14 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 9% reduction; targets \"Scopper Gaban\" teammate for 82% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 480 HP per interval healing (14 s), Shield Lv.1 (14 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 85% chance of Halve DEF (10 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.3 (15 s), SPD Up Lv.3 (15 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 10% reduction; targets \"Scopper Gaban\" teammate for 85% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 500 HP per interval healing (15 s), Shield Lv.2 (15 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 88% chance of Halve DEF (11 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.3 (16 s), SPD Up Lv.3 (16 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 11% reduction; targets \"Scopper Gaban\" teammate for 88% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 520 HP per interval healing (16 s), Shield Lv.2 (16 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 91% chance of Halve DEF (12 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.4 (17 s), SPD Up Lv.4 (17 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 12% reduction; targets \"Scopper Gaban\" teammate for 91% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 540 HP per interval healing (17 s), Shield Lv.2 (17 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 94% chance of Halve DEF (13 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.4 (18 s), SPD Up Lv.4 (18 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 13% reduction; targets \"Scopper Gaban\" teammate for 94% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 560 HP per interval healing (18 s), Shield Lv.2 (18 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 97% chance of Halve DEF (14 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.5 (19 s), SPD Up Lv.5 (19 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 14% reduction; targets \"Scopper Gaban\" teammate for 97% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 580 HP per interval healing (19 s), Shield Lv.2 (19 s)"
+            },
+            {
+                cooldown: 30,
+                description: "Targets 3 enemies for 100% chance of Halve DEF (15 s); targets [STR]/Striker class and [Giant] teammates for ATK Up Lv.6 (20 s), SPD Up Lv.6 (20 s); if \"Collun\" is on the team, targets [STR]/Striker class and [Giant] teammates for Special CT 15% reduction; targets \"Scopper Gaban\" teammate for 100% chance of Haste; during Assault Rumble, targets [STR]/Striker class and [Giant] teammates for 600 HP per interval healing (20 s), Shield Lv.3 (20 s)"
+            }
+        ]
+    },
+    4706: {////5* PKA Silvers Rayleigh
+        special: "Removes all Poison effects on the crew, reduces all enemies' DEF Up duration by 6 turns, and boosts [STR], Striker, and Slasher characters' ATK by 2.5x for 1 turn [If 3 or more [Roger Pirates] [Sabaody Archipelago Arc] characters are on the crew] Applies -15% Striker and Slasher Resistance to all enemies for 1 turn, and deals 120x character's ATK in [STR] damage to all enemies at end of turn for 3 turns",
+        specialName: "Light-Slashing Strike of Aid",
+        sailor: {
+            base: "Boosts Striker and Slasher characters' base ATK and HP by 130",
+            level1: "Makes crew's [STR] slots have matching slot effects"
+        },
+        support: [
+            {
+                Characters: "[STR] characters with the following Character Tag: [Giant]",
+                description: [
+                    "Adds 2% of character's base HP to supported character's base HP",
+                    "Adds 4% of character's base HP to supported character's base HP",
+                    "Adds 6% of character's base HP to supported character's base HP",
+                    "Adds 8% of character's base HP to supported character's base HP",
+                    "Adds 10% of character's base HP to supported character's base HP [AUTO+] At battle 4, activates supported character's Special"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base ATK by 10",
+            "Boosts base ATK by 20",
+            "Boosts base RCV by 10",
+            "Acquire Potential 1: Critical Hit",
+            "Boosts base HP by 20",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 40",
+            "Acquire Potential 2: Enrage/Increase Damage Taken",
+            "Acquire 1 additional Socket slot",
+            "Boosts base HP by 60",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 40",
+            "Boosts base HP by 80",
+            "Reduce base Special Cooldown by 1 turn",
+            "LOCKED WITH KEY",
+            "Boosts base RCV by 10",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 100",
+            "Boosts base HP by 200",
+            "Boosts base RCV by 20",
+            "Acquire Potential 3: Pinch Healing",
+            "Boosts base HP by 300",
+            "Boosts base ATK by 100",
+            "Acquire Sailor Ability 2: Makes crew's [STR] slots have matching slot effects"
+        ],
+        potential: [
+            {
+                Name: "Critical Hit",
+                description: [
+                    "If you hit a PERFECT with this character, there is a 30% chance to deal 4% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 40% chance to deal 5% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 50% chance to deal 6% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 60% chance to deal 7% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 80% chance to deal 8% of this character's attack in extra damage"
+                ]
+            },
+            {
+                Name: "Enrage/Increase Damage Taken",
+                description: [
+                    "Boosts base ATK by 75 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 100 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 125 the turn after taking damage and reduces Increase Damage Taken duration by 2 turns",
+                    "Boosts base ATK by 150 the turn after taking damage and reduces Increase Damage Taken duration by 2 turns",
+                    "Boosts base ATK by 200 the turn after taking damage and reduces Increase Damage Taken duration by 3 turns"
+                ]
+            },
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 40% at the start of the turn, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            }
+        ],
+        festStats: {
+            def: 115,
+            spd: 158,
+            style: "DBF"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Power Attack",
+            "Heal Self Lv.2",
+            "Power Attack"
+        ],
+        festAttackTarget: "Targets closest enemies",
+        festResistance: "60% chance to evade Special Bind",
+        festAbility: [
+            "[STR]/Slasher class and [Roger Pirates] teammates ATK Up Lv.1, HP Up Lv.1; if 3 or more [Roger Pirates] characters are on the team, when appearing on the field, targets 1 enemy with high current Special CT for 6% delay, self Special CT 12% reduction; during Assault Rumble, self HP Up Lv.1, Special CT Speed Up Lv.1",
+            "[STR]/Slasher class and [Roger Pirates] teammates ATK Up Lv.2, HP Up Lv.2; if 3 or more [Roger Pirates] characters are on the team, when appearing on the field, targets 1 enemy with high current Special CT for 7% delay, self Special CT 14% reduction; during Assault Rumble, self HP Up Lv.1, Special CT Speed Up Lv.1",
+            "[STR]/Slasher class and [Roger Pirates] teammates ATK Up Lv.3, HP Up Lv.3; if 3 or more [Roger Pirates] characters are on the team, when appearing on the field, targets 1 enemy with high current Special CT for 8% delay, self Special CT 16% reduction; during Assault Rumble, self HP Up Lv.2, Special CT Speed Up Lv.1",
+            "[STR]/Slasher class and [Roger Pirates] teammates ATK Up Lv.4, HP Up Lv.4; if 3 or more [Roger Pirates] characters are on the team, when appearing on the field, targets 1 enemy with high current Special CT for 9% delay, self Special CT 18% reduction; during Assault Rumble, self HP Up Lv.3, Special CT Speed Up Lv.1",
+            "[STR]/Slasher class and [Roger Pirates] teammates ATK Up Lv.5, HP Up Lv.5; if 3 or more [Roger Pirates] characters are on the team, when appearing on the field, targets 1 enemy with high current Special CT for 10% delay, self Special CT 20% reduction; during Assault Rumble, self HP Up Lv.4, Special CT Speed Up Lv.2"
+        ],
+        festSpecial: [
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 11% delay, SPD Down Lv.1 (11 s), 2200 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.2 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 53% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 12% delay, SPD Down Lv.1 (12 s), 2400 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.3 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 56% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 13% delay, SPD Down Lv.1 (13 s), 2600 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.4 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 59% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 14% delay, SPD Down Lv.2 (14 s), 2800 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.5 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 62% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 15% delay, SPD Down Lv.2 (15 s), 3000 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.6 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 65% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 16% delay, SPD Down Lv.3 (16 s), 3200 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.7 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 68% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 17% delay, SPD Down Lv.3 (17 s), 3400 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.8 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 71% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 18% delay, SPD Down Lv.3 (18 s), 3600 damage; targets [Logia-type] enemies ignoring DEF for ATK x 0.9 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 74% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 19% delay, SPD Down Lv.4 (19 s), 3800 damage; targets [Logia-type] enemies ignoring DEF for ATK x 1 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 77% chance of Forced Out (6 s), switches character with 1st sub character"
+            },
+            {
+                cooldown: 32,
+                description: "Targets 1 high ATK enemy for Special CT 20% delay, SPD Down Lv.5 (20 s), 4000 damage; targets [Logia-type] enemies ignoring DEF for ATK x 1.2 damage; if 3 or more [Roger Pirates] characters are on the team, targets 1 high ATK enemy for 80% chance of Forced Out (6 s), switches character with 1st sub character"
+            }
+        ]
+    },
+    4708: {//Portgas D. Ace
+        captain: "Boosts [QCK], Free Spirit, and Striker characters' ATK by 5.5x and HP by 1.3x. When taking damage from the enemy, applies Ignited status to all enemies for 3 turns ignoring all status effects (deals 100x enemy ATK in non-type damage at end of enemy turn; Ignited damage effect will not be applied after an enemy's preemptive action) [If 3 or more [Spade Pirates] [Land of Wano Arc] [Logia-type] characters are on the crew] Boosts damage dealt by [QCK], Free Spirit, and Striker characters to Ignited enemies by 1.2x",
+        special: "Reduces crew's Bind duration by 7 turns, doubles Free Spirit and Striker characters' advantageous class effect for 1 turn, and applies Ignited status to all enemies for 2 turns (deals 100x enemy ATK in non-type damage at end of enemy turn; Ignited damage effect will not be applied after an enemy's preemptive action) [If 5 or more Free Spirit characters are on the crew] Boosts damage dealt to Ignited enemies by 3x for 1 turn, and reduces crew's Bind duration by a further 3 turns",
+        specialName: "Strike Wrapped in Flames",
+        sailor: {
+            base: "Boosts [QCK], Free Spirit, and Striker characters' base stats by 100",
+            level1: "Boosts Free Spirit and Striker characters' base ATK by 1.1x"
+        },
+        support: [
+            {
+                Characters: "Characters with the following Character Tag: [Spade Pirates], [Land of Wano Arc], [Logia-type / Devil Fruit User]",
+                description: [
+                    "Adds 12% of character's base ATK to supported character's base ATK",
+                    "Adds 14% of character's base ATK to supported character's base ATK",
+                    "Adds 16% of character's base ATK to supported character's base ATK",
+                    "Adds 18% of character's base ATK to supported character's base ATK",
+                    "Adds 20% of character's base ATK to supported character's base ATK"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Acquire Potential 1: Ship Bind",
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Boosts base RCV by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 40",
+            "Boosts base RCV by 10",
+            "Boosts base ATK by 20",
+            "Acquire Potential 2: Critical Hit",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base HP by 50",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 60",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 70",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 80",
+            "Boosts base RCV by 30",
+            "Acquire Sailor Ability 2: Boosts Free Spirit and Striker characters' base ATK by 1.1x",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 100",
+            "Boosts base ATK by 30",
+            "Boosts base RCV by 30",
+            "Acquire Potential 3: Pinch Healing",
+            "LOCKED WITH KEY",
+            "Boosts base HP by 100",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 100",
+            "Boosts base HP by 200",
+            "Boosts base RCV by 30",
+            "Boosts base ATK by 100",
+            "Boosts base HP by 200",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base RCV by 50"
+        ],
+        potential: [
+            {
+                Name: "Ship Bind",
+                description: [
+                    "Reduces Ship Bind duration by 1 turn",
+                    "Reduces Ship Bind duration by 2 turns",
+                    "Reduces Ship Bind duration by 3 turns",
+                    "Reduces Ship Bind duration by 4 turns",
+                    "Reduces Ship Bind duration by 5 turns"
+                ]
+            },
+            {
+                Name: "Critical Hit",
+                description: [
+                    "If you hit a PERFECT with this character, there is a 40% chance to deal 4% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 50% chance to deal 5% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 60% chance to deal 6% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 70% chance to deal 8% of this character's attack in extra damage",
+                    "If you hit a PERFECT with this character, there is a 80% chance to deal 10% of this character's attack in extra damage"
+                ]
+            },
+            {
+                Name: "Pinch Healing",
+                description: [
+                    "If HP is below 10% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 20% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 30% at the start of the turn, recovers 1x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 40% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character",
+                    "If HP is below 50% at the start of the turn, recovers 1.5x this character's RCV at the end of the turn for each time you hit a PERFECT with this character"
+                ]
+            }
+        ],
+        festStats: {
+            def: 121,
+            spd: 193,
+            style: "ATK"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Normal Attack",
+            "Power Attack",
+            "Full Attack"
+        ],
+        festAttackTarget: "Targets enemies with high remaining HP",
+        festResistance: "Completely evades Special Bind, reduce damage taken from [STR] by 30%, increase damage dealt to [STR] by 30%",
+        festAbility: [
+            "[QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.2, DEF Up Lv.2, Special CT Speed Up Lv.1; after dealing damage, up to 10 times targets ATK Style teammates for Special CT 3% reduction; when self is KO'd, launches Rumble Special 1 time",
+            "[QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.3, DEF Up Lv.3, Special CT Speed Up Lv.1; after dealing damage, up to 10 times targets ATK Style teammates for Special CT 3.5% reduction; when self is KO'd, launches Rumble Special 1 time",
+            "[QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.4, DEF Up Lv.4, Special CT Speed Up Lv.2; after dealing damage, up to 10 times targets ATK Style teammates for Special CT 4% reduction; when self is KO'd, launches Rumble Special 1 time",
+            "[QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.5, DEF Up Lv.5, Special CT Speed Up Lv.2; after dealing damage, up to 10 times targets ATK Style teammates for Special CT 4.5% reduction; when self is KO'd, launches Rumble Special 1 time",
+            "[QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.6, DEF Up Lv.6, Special CT Speed Up Lv.3; after dealing damage, up to 10 times targets ATK Style teammates for Special CT 5% reduction; when self is KO'd, launches Rumble Special 1 time"
+        ],
+        festSpecial: [
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 73% chance to evade Action Bind/Paralysis (6 s), ATK Up Lv.1 (11 s); targets 3 high ATK enemies for 53% chance of Action Bind (3 s); targets enemies within large range (horizontal) for ATK x 2 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 73% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 76% chance to evade Action Bind/Paralysis (7 s), ATK Up Lv.1 (12 s); targets 3 high ATK enemies for 56% chance of Action Bind (4 s); targets enemies within large range (horizontal) for ATK x 2.1 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.1 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 76% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 79% chance to evade Action Bind/Paralysis (8 s), ATK Up Lv.2 (13 s); targets 3 high ATK enemies for 59% chance of Action Bind (4 s); targets enemies within large range (horizontal) for ATK x 2.2 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.2 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 79% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 82% chance to evade Action Bind/Paralysis (9 s), ATK Up Lv.2 (14 s); targets 3 high ATK enemies for 62% chance of Action Bind (5 s); targets enemies within large range (horizontal) for ATK x 2.3 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.3 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 82% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 85% chance to evade Action Bind/Paralysis (10 s), ATK Up Lv.3 (15 s); targets 3 high ATK enemies for 65% chance of Action Bind (5 s); targets enemies within large range (horizontal) for ATK x 2.4 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.4 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 85% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 88% chance to evade Action Bind/Paralysis (11 s), ATK Up Lv.3 (16 s); targets 3 high ATK enemies for 68% chance of Action Bind (6 s); targets enemies within large range (horizontal) for ATK x 2.5 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.5 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 88% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 91% chance to evade Action Bind/Paralysis (12 s), ATK Up Lv.4 (17 s); targets 3 high ATK enemies for 71% chance of Action Bind (6 s); targets enemies within large range (horizontal) for ATK x 2.6 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.6 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 91% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 94% chance to evade Action Bind/Paralysis (13 s), ATK Up Lv.4 (18 s); targets 3 high ATK enemies for 74% chance of Action Bind (7 s); targets enemies within large range (horizontal) for ATK x 2.7 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.7 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 94% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 97% chance to evade Action Bind/Paralysis (14 s), ATK Up Lv.5 (19 s); targets 3 high ATK enemies for 77% chance of Action Bind (7 s); targets enemies within large range (horizontal) for ATK x 2.8 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.8 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 97% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [QCK]/Striker/Free Spirit class and [Land of Wano Arc] teammates for 100% chance to evade Action Bind/Paralysis (15 s), ATK Up Lv.6 (20 s); targets 3 high ATK enemies for 80% chance of Action Bind (8 s); targets enemies within large range (horizontal) for ATK x 3 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 2 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 100% chance of Haste"
+            }
+        ]
+    },
+    4709: {//Yamato
+        captain: "Boosts [STR], Striker, and Free Spirit characters' ATK by 5.5x, boosts their ATK by approximately 5.75x when they have [WANO] slots, boosts their HP by 1.3x, changes crew's [STR] slots into [WANO] slots, and reduces damage taken by 15% [If 3 or more [Land of Wano Arc] [Mythical Zoan-type] characters are on the crew] Boosts [STR] characters' ATK by a further 1.1x",
+        special: "Deals 150x character's ATK in non-type damage to all enemies (ignoring all defensive effects and DEF), reduces crew's Burn duration by 7 turns, boosts crew's chain multiplier growth rate of normal attacks up to +0.6 (GOOD +0.2; GREAT +0.4; PERFECT +0.6) for 1 turn, and changes crew's slots (including [BLOCK] slots) to [STR] [If 3 or more [Land of Wano Arc] [Mythical Zoan-type] characters are on the crew] Boosts the type effects of normal attacks for Striker and Free Spirit characters by 3.25x for 1 turn, and reduces crew's Burn duration by a further 3 turns",
+        specialName: "Iron Mace Swung by the Child of Ogres",
+        sailor: {
+            base: "Boosts [STR], Striker, and Free Spirit characters' base stats by 100",
+            level1: "Tapping on this character with a [WANO] slot will apply -5% [STR] and Striker Resistance to all enemies for 1 turn"
+        },
+        support: [
+            {
+                Characters: "Characters with the following Character Tag: [Land of Wano Arc], [Mythical Zoan-type / Devil Fruit User]",
+                description: [
+                    "Adds 12% of character's base HP to supported character's base HP",
+                    "Adds 14% of character's base HP to supported character's base HP",
+                    "Adds 16% of character's base HP to supported character's base HP",
+                    "Adds 18% of character's base HP to supported character's base HP",
+                    "Adds 20% of character's base HP to supported character's base HP"
+                ]
+            }
+        ],
+        limit: [
+            "Boosts base HP by 20",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 20",
+            "Acquire Potential 1: Slot Bind",
+            "Boosts base ATK by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 10",
+            "Boosts base RCV by 10",
+            "Boosts base HP by 30",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 40",
+            "Boosts base ATK by 20",
+            "Boosts base RCV by 10",
+            "Boosts base HP by 50",
+            "Acquire Potential 2: Enrage/Increase Damage Taken",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 60",
+            "Boosts base RCV by 20",
+            "Boosts base HP by 70",
+            "Boosts base ATK by 20",
+            "Boosts base HP by 80",
+            "Boosts base ATK by 30",
+            "Boosts base RCV by 30",
+            "Acquire Sailor Ability 2: Tapping on this character with a [WANO] slot will apply -5% [STR] and Striker Resistance to all enemies for 1 turn",
+            "Boosts base RCV by 30",
+            "Boosts base ATK by 30",
+            "Boosts base HP by 100",
+            "Boosts base ATK by 30",
+            "Acquire Potential 3: No Healing",
+            "LOCKED WITH KEY",
+            "Boosts base HP by 100",
+            "Boosts base RCV by 20",
+            "Boosts base ATK by 100",
+            "Boosts base HP by 200",
+            "Boosts base RCV by 30",
+            "Boosts base ATK by 100",
+            "Boosts base HP by 200",
+            "Reduce base Special Cooldown by 1 turn",
+            "Boosts base RCV by 50"
+        ],
+        potential: [
+            {
+                Name: "Slot Bind",
+                description: [
+                    "Reduces Slot Bind duration by 1 turn on this character",
+                    "Reduces Slot Bind duration by 3 turns on this character",
+                    "Reduces Slot Bind duration by 5 turns on this character",
+                    "Reduces Slot Bind duration by 7 turns on this character",
+                    "Reduces Slot Bind duration by 10 turns on this character"
+                ]
+            },
+            {
+                Name: "Enrage/Increase Damage Taken",
+                description: [
+                    "Boosts base ATK by 75 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 100 the turn after taking damage and reduces Increase Damage Taken duration by 1 turn",
+                    "Boosts base ATK by 150 the turn after taking damage and reduces Increase Damage Taken duration by 2 turns",
+                    "Boosts base ATK by 225 the turn after taking damage and reduces Increase Damage Taken duration by 2 turns",
+                    "Boosts base ATK by 300 the turn after taking damage and reduces Increase Damage Taken duration by 3 turns"
+                ]
+            },
+            {
+                Name: "No Healing",
+                description: [
+                    "Reduces No Healing duration by 3 turns",
+                    "Reduces No Healing duration by 4 turns",
+                    "Reduces No Healing duration by 5 turns",
+                    "Reduces No Healing duration by 7 turns",
+                    "Reduces No Healing duration by 10 turns"
+                ]
+            }
+        ],
+        festStats: {
+            def: 123,
+            spd: 191,
+            style: "ATK"
+        },
+        festAttackPattern: [
+            "Normal Attack",
+            "Normal Attack",
+            "Power Attack",
+            "Full Attack"
+        ],
+        festAttackTarget: "Targets enemies with low remaining HP",
+        festResistance: "Completely evades Special Bind, reduce damage taken from [DEX] by 30%, increase damage dealt to [DEX] by 30%",
+        festAbility: [
+            "[STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.2, DEF Up Lv.2, HP Up Lv.2; after dealing damage, up to 10 times targets 1 enemy with high current Special CT for Special CT 11% delay; when self is KO'd, launches Rumble Special 1 time",
+            "[STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.3, DEF Up Lv.3, HP Up Lv.3; after dealing damage, up to 10 times targets 1 enemy with high current Special CT for Special CT 12% delay; when self is KO'd, launches Rumble Special 1 time",
+            "[STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.4, DEF Up Lv.4, HP Up Lv.4; after dealing damage, up to 10 times targets 1 enemy with high current Special CT for Special CT 13% delay; when self is KO'd, launches Rumble Special 1 time",
+            "[STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.5, DEF Up Lv.5, HP Up Lv.5; after dealing damage, up to 10 times targets 1 enemy with high current Special CT for Special CT 14% delay; when self is KO'd, launches Rumble Special 1 time",
+            "[STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates ATK Up Lv.6, DEF Up Lv.6, HP Up Lv.6; after dealing damage, up to 10 times targets 1 enemy with high current Special CT for Special CT 15% delay; when self is KO'd, launches Rumble Special 1 time"
+        ],
+        festSpecial: [
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.1 (11 s); targets 3 low ATK enemies for 53% chance of Paralysis (3 s); targets 3 high ATK enemies for 73% chance of Halve ATK (6 s); targets enemies within large range (frontal) for ATK x 2 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 73% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.1 (12 s); targets 3 low ATK enemies for 56% chance of Paralysis (4 s); targets 3 high ATK enemies for 76% chance of Halve ATK (7 s); targets enemies within large range (frontal) for ATK x 2.1 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.1 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 76% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.2 (13 s); targets 3 low ATK enemies for 59% chance of Paralysis (4 s); targets 3 high ATK enemies for 79% chance of Halve ATK (8 s); targets enemies within large range (frontal) for ATK x 2.2 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.2 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 79% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.2 (14 s); targets 3 low ATK enemies for 62% chance of Paralysis (5 s); targets 3 high ATK enemies for 82% chance of Halve ATK (9 s); targets enemies within large range (frontal) for ATK x 2.3 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.3 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 82% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.3 (15 s); targets 3 low ATK enemies for 65% chance of Paralysis (5 s); targets 3 high ATK enemies for 85% chance of Halve ATK (10 s); targets enemies within large range (frontal) for ATK x 2.4 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.4 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 85% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.3 (16 s); targets 3 low ATK enemies for 68% chance of Paralysis (6 s); targets 3 high ATK enemies for 88% chance of Halve ATK (11 s); targets enemies within large range (frontal) for ATK x 2.5 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.5 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 88% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.4 (17 s); targets 3 low ATK enemies for 71% chance of Paralysis (6 s); targets 3 high ATK enemies for 91% chance of Halve ATK (12 s); targets enemies within large range (frontal) for ATK x 2.6 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.6 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 91% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.4 (18 s); targets 3 low ATK enemies for 74% chance of Paralysis (7 s); targets 3 high ATK enemies for 94% chance of Halve ATK (13 s); targets enemies within large range (frontal) for ATK x 2.7 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.7 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 94% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.5 (19 s); targets 3 low ATK enemies for 77% chance of Paralysis (7 s); targets 3 high ATK enemies for 97% chance of Halve ATK (14 s); targets enemies within large range (frontal) for ATK x 2.8 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 1.8 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 97% chance of Haste"
+            },
+            {
+                cooldown: 30,
+                description: "Targets [STR]/Striker/Free Spirit class and [Land of Wano Arc] teammates for ATK Up Lv.6 (20 s); targets 3 low ATK enemies for 80% chance of Paralysis (8 s); targets 3 high ATK enemies for 100% chance of Halve ATK (15 s); targets enemies within large range (frontal) for ATK x 3 damage; targets enemies with Action Bind/Paralysis ignoring DEF for ATK x 2 damage; targets 1 [Land of Wano Arc] teammate with high current Special CT for 100% chance of Haste"
+            }
+        ]
+    },
     5013: {//Kung Fu Luffy
         captain: "Boosts ATK of all characters by 3.5x after the 2nd PERFECTs in a row, by 4x after the 5th PERFECTs in a row and boosts HP of all characters by 1.5x",
         special: "Deals 120x character's ATK in Typeless damage to all enemies, changes orbs of adjacent characters into Matching Orbs, boosts ATK of all characters by 1.75x for 2 turns, reduces any damage received above 5,656 HP by 97% for 2 turns and makes PERFECTs easier to hit for 2 turns",
