@@ -196306,24 +196306,25 @@ window.details = {
         ]
     },
     4698: {//Straw Hat Pirates
-        captain: "Reduces crew's Special charge time by 2 turns and VS Effect gauge and Switch Effect by 2 at start of quest, boosts crew's ATK by approximately 5.75x when slots match (5.5x otherwise), HP and RCV by 1.3x, nullifies the application of enemy's Territory 1 time, and reduces crew's Special Reverse by 10 turns [If field has any applicable type Territory for the crew] Boosts that type's ATK by 1.2x [If 6 Fighter characters or 6 Striker characters are on the crew] Makes character's [STR][DEX][QCK][PSY][INT][RCV][TND] slots have matching slot effects, and makes character's normal attacks effective against all enemy types [If 3 or more [Four Emperors] [Royalty] [Mythical Zoan-type] [Paramythia-type] [Zoan-type] characters are on the crew and character is a Captain (Friend/Helper Captain does not count) and performs EXCELLENT for the Action Special] Boosts Striker characters' ATK by 1.25x for 1 turn",
-        special: "Deals 300x character's ATK in non-type damage to one enemy (ignoring all defensive effects and DEF), reduces all enemies' Percent Damage Reduction and Threshold Damage Reduction duration by 8 turns, and boosts crew's base ATK up to +3000 based on outcome of Action Special (+1500 for MISS, +2000 for GOOD, +2250 for GREAT, +2500 for PERFECT, +3000 for EXCELLENT) for 1 turn [If character is a Captain/Friend Captain/Helper Captain and 4 or more characters of the same type are on the crew] Applies \"Territory\" of that type to the field for 3 turns, changes crew's [BLOCK][TND] slots and slots of that type to Super slots of that type, and boosts Super effects of that type and damage dealt to effective types by 3x for 1 turn<hidden> (normally 2.5x when effective)</hidden> [If character is a Captain/Friend Captain/Helper Captain and 3 or more [Four Emperors] [Royalty] [Mythical Zoan-type] [Paramythia-type] [Zoan-type] characters are on the crew] Boosts Striker and Fighter characters' advantageous class effect by 3x for 1 turn, and further reduces all enemies' Percent Damage Reduction and Threshold Damage Reduction duration by 2 turns [Otherwise] Doubles Striker and Fighter characters' advantageous class effect for 1 turn",
+        captain: "Launches the following effects at start of fight: reduces Special Cooldown of all characters by 2 turns, and reduces VS Gauge and Switch Effect of all characters by 2. Boosts ATK of all characters by 5.5x, by 5.75x instead if they have a beneficial orb, boosts HP and RCV of all characters by 1.3x, nullifies the application of enemy's territory 1 time, and restores Special Cooldown of all characters by 10 turns when they are rewinded. If field has Territory: Any Type, further boosts ATK of that Type characters by 1.2x. If your crew has 6 Fighter characters or 6 Striker characters, makes [STR], [DEX], [QCK], [PSY], [INT], [RCV] and [TND] orbs beneficial for this character, and makes this character's normal attacks count as Type Effective against all Types. If your crew has 3+ [Four Emperors], [Royalty], [Mythical Zoan-type], [Paramythia-type] or [Zoan-type] characters and this character is your Captain and performs EXCELLENT with their Action Special, for 1 turn further boosts ATK of Striker characters by 1.25x.",
+        special: "Deals 300x character's ATK in Typeless Fixed True damage to one enemy, and boosts Base ATK of all characters by 1,500-3,000 for 1 turn depending on the outcome of Action Special. If this character is your Captain or Friend Captain and your crew has 4 or more characters of the same Type, applies Territory: Dominant Type to the field for 3 turns, changes [TND] and [BLOCK] orbs into Super Dominant Type orbs, and boosts Super Type Effects of Dominant Type characters to 3x for 1 turn. If this character is your Captain or Friend Captain and your crew has 3+ [Four Emperors], [Royalty], [Mythical Zoan-type], [Paramythia-type] or [Zoan-type] characters, reduces enemies' Percent Damage Reduction and Threshold Damage Reduction duration by 10 turns, and boosts Advantageous Class Effect of Striker and Fighter characters by 3x for 1 turn; otherwise reduces enemies' Percent Damage Reduction and Threshold Damage Reduction duration by 8 turns, and boosts Advantageous Class Effect of Striker and Fighter characters by 2x for 1 turn.",
+        specialNotes: "<b>MISS:</b> 1,500; <b>GOOD:</b> 2,000; <b>GREAT:</b> 2,250; <b>PERFECT:</b> 2,500; <b>EXCELLENT:</b> 3,000",
         specialName: "Ten Pirates Landing on Elbaph",
         sailor: {
-            base: "Boosts Striker characters' base ATK by 1.1x",
-            level1: "Adds +0.1 to the minimum chain multiplier value (this effect can stack) when Captain is a Striker or Fighter class"
+            base: "Boosts base ATK of Striker characters by 1.1x.",
+            level1: "If your Captain is a Striker or Fighter character, adds 0.1x to chain multiplier."
         },
-        superSpecialCriteria: "When 2 or more [Four Emperors] [Royalty] [Mythical Zoan-type] [Paramythia-type] [Zoan-type] characters are on the crew not including self (except as Double Characters in inactive state)",
-        superSpecial: "Changes the ATK multiplier of crew's [STR][DEX][QCK][PSY][INT][RCV][TND] slots to 3x when slots match<hidden>, 1.0x otherwise, 0.5x when unfavorable (normally 2x when matching)</hidden> for 1 turn, if a character's 2nd class is Cerebral, Free Spirit, or Driven, changes their 2nd class to Striker for 2 turns<hidden> (unless character is already a Striker as a 1st class)</hidden>, and changes all types to Super Type",
+        superSpecialCriteria: "This character must be captain. Your crew must consist of any 3 of the following, excluding supports and counting only 1 per unit: [Four Emperors], [Royalty], [Mythical Zoan-type], [Paramythia-type], [Zoan-type] characters",
+        superSpecial: "Increases Orb Effects of beneficial [STR], [DEX], [QCK], [PSY], [INT], [RCV] and [TND] orbs to 3x for 1 turn, changes Class 2 of all non-Striker Class 2 Cerebral, Free Spirit and Driven characters to Striker class for 2 turns, and transforms [STR], [DEX], [QCK], [PSY] and [INT] characters into Super [STR], Super [DEX], Super [QCK], Super [PSY] and Super [INT] characters.",
         support: [
             {
-                Characters: "Characters with the following Character Tag: [Elbaph Arc]",
+                Characters: "[Elbaph Arc] characters",
                 description: [
-                    "Adds 11% of character's base stats to supported character's base stats",
-                    "Adds 12% of character's base stats to supported character's base stats",
-                    "Adds 13% of character's base stats to supported character's base stats",
-                    "Adds 14% of character's base stats to supported character's base stats",
-                    "Adds 15% of character's base stats to supported character's base stats"
+                    "Adds 11% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 12% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 13% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 14% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 15% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV."
                 ]
             }
         ],
@@ -196403,25 +196404,25 @@ window.details = {
         ],
         rush: {
             characterCondition: [
-                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
-                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
-                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
-                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack",
-                "If 5 Striker characters are on the crew not including self, character's slot is any type of Super slot, and character performs the 1st tap or 6th tap of an attack"
+                "When this character has a Super [STR], Super [DEX], Super [QCK], Super [PSY] or Super [INT] orb, performs the 1st tap or 6th tap of an attack, and your crew must consist of 6 Striker characters",
+                "When this character has a Super [STR], Super [DEX], Super [QCK], Super [PSY] or Super [INT] orb, performs the 1st tap or 6th tap of an attack, and your crew must consist of 6 Striker characters",
+                "When this character has a Super [STR], Super [DEX], Super [QCK], Super [PSY] or Super [INT] orb, performs the 1st tap or 6th tap of an attack, and your crew must consist of 6 Striker characters",
+                "When this character has a Super [STR], Super [DEX], Super [QCK], Super [PSY] or Super [INT] orb, performs the 1st tap or 6th tap of an attack, and your crew must consist of 6 Striker characters",
+                "When this character has a Super [STR], Super [DEX], Super [QCK], Super [PSY] or Super [INT] orb, performs the 1st tap or 6th tap of an attack, and your crew must consist of 6 Striker characters"
             ],
             description: [
-                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.4 chain multiplier; Rush ATK boost 1.3x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.6 chain multiplier; Rush ATK boost 1.7x)",
-                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.4 chain multiplier; Rush ATK boost 1.4x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.8 chain multiplier; Rush ATK boost 1.9x)",
-                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.5 chain multiplier; Rush ATK boost 1.6x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.8 chain multiplier; Rush ATK boost 2.0x)",
-                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.6 chain multiplier; Rush ATK boost 1.8x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +0.8 chain multiplier; Rush ATK boost 2.2x)",
-                "Activates a different effect depending on the conditions of activation: [Activated on the 1st tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of [STR], Fighter, and Striker characters (up to +0.8 chain multiplier; Rush ATK boost 2.0x); [Activated on the 6th tap of an attack] Reduces HP by a certain amount, but allows to perform a Rush. As the Rush tap connects, cumulatively boosts the chain, and boosts the ATK of the Finish tap of character (up to +1.0 chain multiplier; Rush ATK boost 2.5x)"
+                "<b>Activated on the 1st tap of an attack:</b><br>Performs a Rush up to 6 times. Adds 0.1x-0.4x to Chain multiplier for 1 turn and boosts Rush ATK of [STR], Fighter and Striker characters by 1.1x-1.3x.<br><b>Activated on the 6th tap of an attack:</b><br>Performs a Rush up to 5 times. Adds 0.2x-0.6x to Chain multiplier for 1 turn and boosts Rush ATK of this character by 1.4x-1.7x.",
+                "<b>Activated on the 1st tap of an attack:</b><br>Performs a Rush up to 6 times. Adds 0.1x-0.4x to Chain multiplier for 1 turn and boosts Rush ATK of [STR], Fighter and Striker characters by 1.2x-1.4x.<br><b>Activated on the 6th tap of an attack:</b><br>Performs a Rush up to 6 times. Adds 0.2x-0.8x to Chain multiplier for 1 turn and boosts Rush ATK of this character by 1.5x-1.9x.",
+                "<b>Activated on the 1st tap of an attack:</b><br>Performs a Rush up to 7 times. Adds 0.1x-0.5x to Chain multiplier for 1 turn and boosts Rush ATK of [STR], Fighter and Striker characters by 1.2x-1.6x.<br><b>Activated on the 6th tap of an attack:</b><br>Performs a Rush up to 6 times. Adds 0.2x-0.8x to Chain multiplier for 1 turn and boosts Rush ATK of this character by 1.6x-2.0x.",
+                "<b>Activated on the 1st tap of an attack:</b><br>Performs a Rush up to 8 times. Adds 0.1x-0.6x to Chain multiplier for 1 turn and boosts Rush ATK of [STR], Fighter and Striker characters by 1.4x-1.8x.<br><b>Activated on the 6th tap of an attack:</b><br>Performs a Rush up to 6 times. Adds 0.2x-0.8x to Chain multiplier for 1 turn and boosts Rush ATK of this character by 1.8x-2.2x.",
+                "<b>Activated on the 1st tap of an attack:</b><br>Performs a Rush up to 10 times. Adds 0.1x-0.8x to Chain multiplier for 1 turn and boosts Rush ATK of [STR], Fighter and Striker characters by 1.4x-2.0x.<br><b>Activated on the 6th tap of an attack:</b><br>Performs a Rush up to 7 times. Adds 0.2x-1.0x to Chain multiplier for 1 turn and boosts Rush ATK of this character by 2.0x-2.5x."
             ],
             stats: [
-                "[Activated on the 1st tap of an attack]\nHP Cost: 22,500\nMax Rush: 6 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.1x\nEach successful chain adds +0.1 (up to 1.3)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 22,500\nMax Rush: 5 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.4x\nEach successful chain adds +0.1 (up to 1.7)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.5",
-                "[Activated on the 1st tap of an attack]\nHP Cost: 20,000\nMax Rush: 6 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.2x\nEach successful chain adds +0.1 (up to 1.4)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 20,000\nMax Rush: 6 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.5x\nEach successful chain adds +0.1 (up to 1.9)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.6",
-                "[Activated on the 1st tap of an attack]\nHP Cost: 17,500\nMax Rush: 7 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.2x\nEach successful chain adds +0.1 (up to 1.6)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 17,500\nMax Rush: 6 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.6x\nEach successful chain adds +0.1 (up to 2.0)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.7",
-                "[Activated on the 1st tap of an attack]\nHP Cost: 15,000\nMax Rush: 8 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.4x\nEach successful chain adds +0.1 (up to 1.8)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 15,000\nMax Rush: 6 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 1.8x\nEach successful chain adds +0.1 (up to 2.2)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 2.8",
-                "[Activated on the 1st tap of an attack]\nHP Cost: 12,500\nMax Rush: 10 times\nChain Multiplier Growth: +0.1\nFinish Tap Effect: [STR], Fighter, and Striker Rush ATK boost 1.4x\nEach successful chain adds +0.1 (up to 2.0)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.1\nFinish Tap Multiplier: 0.8\n[Activated on the 6th tap of an attack]\nHP Cost: 12,500\nMax Rush: 7 times\nChain Multiplier Growth: +0.2\nFinish Tap Effect: Self Rush ATK boost 2x\nEach successful chain adds +0.1 (up to 2.5)\nFirst Tap Multiplier: 0.5\nRush Multiplier: 0.05\nFinish Tap Multiplier: 3"
+                "<b>Activated on the 1st tap of an attack:</b><br>HP Cost: 22,500<br>Max Rush: 6 times<br>Chain Multiplier Growth: +0.1<br>Finish Tap Effect: Boosts Rush ATK of [STR], Fighter and Striker characters by 1.1x-1.3x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.1<br>Finish Tap Multiplier: 0.8<br><b>Activated on the 6th tap of an attack:</b><br>HP Cost: 22,500<br>Max Rush: 5 times<br>Chain Multiplier Growth: +0.2<br>Finish Tap Effect: Boosts Rush ATK of this character by 1.4x-1.7x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.05<br>Finish Tap Multiplier: 2.5",
+                "<b>Activated on the 1st tap of an attack:</b><br>HP Cost: 20,000<br>Max Rush: 6 times<br>Chain Multiplier Growth: +0.1<br>Finish Tap Effect: Boosts Rush ATK of [STR], Fighter and Striker characters by 1.2x-1.4x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.1<br>Finish Tap Multiplier: 0.8<br><b>Activated on the 6th tap of an attack:</b><br>HP Cost: 20,000<br>Max Rush: 6 times<br>Chain Multiplier Growth: +0.2<br>Finish Tap Effect: Boosts Rush ATK of this character by 1.5x-1.9x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.05<br>Finish Tap Multiplier: 2.6",
+                "<b>Activated on the 1st tap of an attack:</b><br>HP Cost: 17,500<br>Max Rush: 7 times<br>Chain Multiplier Growth: +0.1<br>Finish Tap Effect: Boosts Rush ATK of [STR], Fighter and Striker characters by 1.2x-1.6x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.1<br>Finish Tap Multiplier: 0.8<br><b>Activated on the 6th tap of an attack:</b><br>HP Cost: 17,500<br>Max Rush: 6 times<br>Chain Multiplier Growth: +0.2<br>Finish Tap Effect: Boosts Rush ATK of this character by 1.6x-2.0x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.05<br>Finish Tap Multiplier: 2.7",
+                "<b>Activated on the 1st tap of an attack:</b><br>HP Cost: 15,000<br>Max Rush: 8 times<br>Chain Multiplier Growth: +0.1<br>Finish Tap Effect: Boosts Rush ATK of [STR], Fighter and Striker characters by 1.4x-1.8x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.1<br>Finish Tap Multiplier: 0.8<br><b>Activated on the 6th tap of an attack:</b><br>HP Cost: 15,000<br>Max Rush: 6 times<br>Chain Multiplier Growth: +0.2<br>Finish Tap Effect: Boosts Rush ATK of this character by 1.8x-2.2x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.05<br>Finish Tap Multiplier: 2.8",
+                "<b>Activated on the 1st tap of an attack:</b><br>HP Cost: 12,500<br>Max Rush: 10 times<br>Chain Multiplier Growth: +0.1<br>Finish Tap Effect: Boosts Rush ATK of [STR], Fighter and Striker characters by 1.4x-2.0x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.1<br>Finish Tap Multiplier: 0.8<br><b>Activated on the 6th tap of an attack:</b><br>HP Cost: 12,500<br>Max Rush: 7 times<br>Chain Multiplier Growth: +0.2<br>Finish Tap Effect: Boosts Rush ATK of this character by 2.0x-2.5x<br>Each successful chain adds +0.1<br>First Tap Multiplier: 0.5<br>Rush Multiplier: 0.05<br>Finish Tap Multiplier: 3.0"
             ]
         },
         festStats: {
@@ -196517,23 +196518,24 @@ window.details = {
     },
     4701: {//St. Shamrock & St. Gunko
         captain: {
-            character1: "Boosts [STR], [PSY], and Striker characters' ATK by 6x, makes crew's [STR][PSY][TND] slots have matching slot effects, and tapping on this character with a [STR][PSY][TND] slot will apply -10% Striker Resistance to all enemies for 1 turn [If 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Launches the following effect at start of quest: \"Reduces crew's VS Effect gauge and Switch Effect by 2, and boosts Striker and Slasher characters' ATK based on the Percent Damage Reduction effect applied on the crew (e.g. if crew has 90% damage reduction, boosts ATK by 1.9x) for 6 turns\", and boosts [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters' ATK by 1.1x",
-            character2: "Boosts [STR], [PSY], and Striker characters' ATK by 6x, makes crew's [STR][PSY][TND] slots have matching slot effects, and tapping on this character with a [STR][PSY][TND] slot will apply -10% Striker Resistance to all enemies for 1 turn [If 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Launches the following effect at start of quest: \"Reduces crew's VS Effect gauge and Switch Effect by 2, and boosts Striker and Driven characters' advantageous class effect by 2.25x for 6 turns\", and boosts [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters' ATK by 1.1x",
-            combined: "Boosts [STR], [PSY], and Striker characters' ATK by 7x, makes crew's [STR][PSY][TND] slots have matching slot effects, and tapping on this character with a [STR][PSY][TND] slot will apply -20% Striker Resistance to all enemies for 1 turn [If 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Launches the following effect at start of quest: \"Reduces crew's VS Effect gauge and Switch Effect by 2\", and boosts [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters' ATK by 1.2x"
+            character1: "Boosts ATK of [STR], [PSY] and Striker characters by 6x, makes [STR], [PSY] and [TND] orbs beneficial for all characters, and when tapping on this character with a [STR], [PSY] or [TND] orb, reduces enemies' Striker Resistance by -10% for 1 turn. If your crew has 4+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] or [Paramythia-type] characters, boosts ATK of [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] and [Paramythia-type] characters by 1.1x, and launches the following effects at start of fight: reduces VS Gauge and Switch Effect of all characters by 2, and boosts Crew Damage Reduction to ATK of all characters by 1x-2x, proportional to the strength of crew's Percent Damage Reduction buff, for 6 turns.",
+            character2: "Boosts ATK of [STR], [PSY] and Striker characters by 6x, makes [STR], [PSY] and [TND] orbs beneficial for all characters, and when tapping on this character with a [STR], [PSY] or [TND] orb, reduces enemies' Striker Resistance by -10% for 1 turn. If your crew has 4+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] or [Paramythia-type] characters, boosts ATK of [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] and [Paramythia-type] characters by 1.1x, and launches the following effects at start of fight: reduces VS Gauge and Switch Effect of all characters by 2, and boosts Advantageous Class Effect of Striker and Driven characters by 2.25x for 6 turns.",
+            combined: "Boosts ATK of [STR], [PSY] and Striker characters by 7x, makes [STR], [PSY] and [TND] orbs beneficial for all characters, and when tapping on this character with a [STR], [PSY] or [TND] orb, reduces enemies' Striker Resistance by -20% for 1 turn. If your crew has 4+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] or [Paramythia-type] characters, boosts ATK of [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] and [Paramythia-type] characters by 1.2x, and launches the following effects at start of fight: reduces VS Gauge and Switch Effect of all characters by 2."
         },
-        special: "Reduces the duration of all enemy barriers and damage nullification by 3 turns [If character is a Captain/Friend Captain/Helper Captain and 4 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew] Applies Set Target status to all enemies for 1 turn ([STR], [PSY], and Striker characters will deal 3x damage, and their Special charge time will be reduced by 2 turns for every enemy with Set Target status defeated by normal attacks and Specials) [Otherwise] Applies Set Target status to all enemies for 1 turn ([STR], [PSY], and Striker characters will deal 2x damage, and their Special charge time will be reduced by 2 turns for every enemy with Set Target status defeated by normal attacks and Specials) [If field has \"Territory: [STR]\" and \"Territory: Striker class\", or \"Territory: [PSY]\" and \"Territory: Striker class\", or \"Territory: Crew\" when Special is launched] Increases all enemies' damage taken by 3x for 2 turns ignoring immunity to status effects, and activates HP Guard of 100% effect for 1 turn [Otherwise] Increases all enemies' damage taken by 2.5x for 1 turn ignoring immunity to status effects [After that] Becomes \"St. Shamrock & St. Gunko\" for 3 turns",
+        special: "Reduces enemies' Barrier and Damage Nullification duration by 3 turns. If this character is your Captain or Friend Captain and your crew has 4+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon] or [Paramythia-type] characters, inflicts all enemies with Set Target, increasing damage taken from [STR], [PSY] and Striker characters by 3x and reducing Special Cooldown of [STR], [PSY] and Striker characters by 2 turns when they defeat an enemy, for 1 turn; otherwise, inflicts all enemies with Set Target, increasing damage taken from [STR], [PSY] and Striker characters by 2x and reducing Special Cooldown of [STR], [PSY] and Striker characters by 2 turns when they defeat an enemy, for 1 turn. If field has Territory: [STR] and Striker, Territory: [PSY] and Striker or Territory: Crew when the special is activated, activates HP Guard of 100% effect for 1 turn, and ignores Debuff Protection and inflicts all enemies with Increase Damage Taken by 3x for 2 turns; otherwise ignores Debuff Protection and inflicts all enemies with Increase Damage Taken by 2.5x for 1 turn. Becomes St. Shamrock & St. Gunko for 3 turns.",
         specialName: "Overwhelming Flashes of the Holy Knights",
         sailor: {
-            character1: "Boosts [STR] and [PSY] characters' base ATK by 1.1x",
-            character2: "Boosts [STR] and [PSY] characters' base ATK by 1.1x",
-            combined: "Boosts [STR] and [PSY] characters' base ATK by 1.1x",
-            level1: "Makes [STR] and [PSY] characters' [TND] slots have matching slot effects"
+            character1: "Boosts base ATK of [STR] and [PSY] characters by 1.1x.",
+            character2: "Boosts base ATK of [STR] and [PSY] characters by 1.1x.",
+            combined: "Boosts base ATK of [STR] and [PSY] characters by 1.1x.",
+            level1: "Makes [TND] orbs beneficial for [STR] and [PSY] characters."
         },
-        superSpecialCriteria: "When character becomes \"St. Shamrock & St. Gunko\" with Super Switch effect and 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] characters are on the crew not including self (except as Double Characters in inactive state; can be launched when character is a crewmate)",
-        superSpecial: "Allows crew to perform Super Tandem with [STR][PSY] slots for 3 turns, boosts [STR] and [PSY] characters' chain multiplier growth rate of normal attacks up to +0.7 (GOOD +0.1; GREAT +0.3; PERFECT +0.7) for 1 turn, changes [STR] characters to Super [STR], and changes [PSY] characters to Super [PSY]",
+        superSpecialCriteria: "Can be launched as crewmate. When this character is in Combined Form from Super Swap Effect and your crew must consist of any 4 of the following, excluding supports and counting only 1 per unit: [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] characters",
+        superSpecial: "Allows all characters to perform Super Tandem with [STR] and [PSY] orbs for 3 turns, increases Chain Tap Timing Bonus of [STR] and [PSY] characters to +0.1x-0.7x for 1 turn depending on Tap Timing, and transforms [STR] and [PSY] characters into Super [STR] and Super [PSY] characters.",
+        superSpecialNotes: "<b>GOOD:</b> +0.1, <b>GREAT:</b> +0.3, <b>PERFECT:</b> +0.7",
         swap: {
-            base: "Changes adjacent slots to character's own type, and boosts [STR], [PSY], and Striker characters' ATK by 1.5x for 1 turn (effect can be overwritten with other ATK boost effects)",
-            super: "Changes character's slot and adjacent slots to character's own type, boosts [STR], [PSY], and Striker characters' ATK by 2.5x for 1 turn (effect can be overwritten with other ATK boost effects), reduces damage taken by 90% for 1 turn, and becomes \"St. Shamrock & St. Gunko\" for 3 turns",
+            base: "Changes orbs of adjacent characters into matching orbs, and boosts ATK of [STR], [PSY] and Striker characters by 1.5x, allowing override, for 1 turn.",
+            super: "Changes orbs of this and adjacent characters into matching orbs, boosts ATK of [STR], [PSY] and Striker characters by 2.5x, allowing override, for 1 turn, reduces damage received by 90% for 1 turn, and becomes St. Shamrock & St. Gunko for 3 turns.",
             superTurns: 6
         },
         limit: [
@@ -196612,18 +196614,18 @@ window.details = {
         ],
         superTandem: {
             characterCondition: [
-                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
-                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
-                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
-                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
-                "When 1 or more Striker or Driven characters (not including self) plus any of the following characters are on the crew (total of 2 or more required): Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars"
+                "2 of the following is required: Striker, Driven characters. Your crew must consist of any 2 of the following, excluding supports and counting only 1 per unit: Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "2 of the following is required: Striker, Driven characters. Your crew must consist of any 2 of the following, excluding supports and counting only 1 per unit: Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "2 of the following is required: Striker, Driven characters. Your crew must consist of any 2 of the following, excluding supports and counting only 1 per unit: Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "2 of the following is required: Striker, Driven characters. Your crew must consist of any 2 of the following, excluding supports and counting only 1 per unit: Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars",
+                "2 of the following is required: Striker, Driven characters. Your crew must consist of any 2 of the following, excluding supports and counting only 1 per unit: Imu, St. Shepherd Sommers, St. Rimoshifu Killingham, St. Figarland Garling, St. Topman Warcury, St. Ethanbaron V. Nusjuro, St. Shepherd Ju Peter, St. Marcus Mars"
             ],
             description: [
-                "Applies ATK Boost (Tandem) of 1.75x to [STR], [PSY], and Striker characters for 1 turn",
-                "Applies ATK Boost (Tandem) of 2x to [STR], [PSY], and Striker characters for 1 turn",
-                "Applies ATK Boost (Tandem) of 2.25x to [STR], [PSY], and Striker characters for 1 turn, and applies -10% Striker Resistance to all enemies for 1 turn",
-                "Applies ATK Boost (Tandem) of 2.5x to [STR], [PSY], and Striker characters for 1 turn, and applies -20% Striker Resistance to all enemies for 1 turn",
-                "Applies ATK Boost (Tandem) of 3x to [STR], [PSY], and Striker characters for 1 turn, and applies -30% Striker Resistance to all enemies for 1 turn"
+                "Boosts Tandem ATK of [STR], [PSY] and Striker characters by 1.75x for 1 turn.",
+                "Boosts Tandem ATK of [STR], [PSY] and Striker characters by 2x for 1 turn.",
+                "Boosts Tandem ATK of [STR], [PSY] and Striker characters by 2.25x for 1 turn, and reduces enemies' Striker Resistance by -10% for 1 turn.",
+                "Boosts Tandem ATK of [STR], [PSY] and Striker characters by 2.5x for 1 turn, and reduces enemies' Striker Resistance by -20% for 1 turn.",
+                "Boosts Tandem ATK of [STR], [PSY] and Striker characters by 3x for 1 turn, and reduces enemies' Striker Resistance by -30% for 1 turn."
             ]
         },
         festStats: {
@@ -196718,24 +196720,25 @@ window.details = {
         festAbilityGPCondition: "After dealing 50,000 damage"
     },
     4702: {//Loki
-        captain: "Reduces [PSY], Striker, and Driven characters' Special charge time by 2 turns and VS Effect gauge and Switch Effect by 2 at start of quest, boosts their ATK by 6x, HP by 1.65x, and crew cannot be blown away by attack [If field has \"Territory: Striker class\"] Boosts Striker characters' ATK by approximately 7x [If 6 Striker characters are on the crew] When crew launches Specials to boost damage dealt to enemies with a certain status effect, increases that effect by +0.25 (stackable with other further raising effects) [If 4 or more [Elbaph Arc] [Giant] [Ancient Giant] [Royalty] characters are on the crew and character is a Captain (Friend/Helper Captain does not count) and performs EXCELLENT for the Action Special] Boosts Striker characters' ATK by a further 1.25x for 1 turn",
-        special: "Deals 2,000,000 damage to one enemy (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect), reduces all enemies' DEF Up duration by 15 turns, and boosts [PSY], Striker, and Driven characters' type effects up to 5x based on the result of the Action Special for 1 turn (MISS 4x; GOOD 4.2x; GREAT 4.4x; PERFECT 4.7x; EXCELLENT 5x) [If field has \"Territory: Striker class\" when Special is launched and 6 Striker characters are on the crew] Allows crew to stack up to 2 different damage boosting effects for 1 turn [After that] Applies \"Territory: Striker class\" to the field for 3 turns [If character is a Captain/Friend Captain/Helper Captain and 2 or more [Ancient Giant] [Giant] [Royalty] characters are on the crew] Boosts damage dealt to enemies with Paralysis by 3.75x for 1 turn [Otherwise] Boosts damage dealt to enemies with Paralysis by 2.5x for 1 turn",
+        captain: "Launches the following effects at start of fight: reduces Special Cooldown of [PSY], Striker and Driven characters by 2 turns, and reduces VS Gauge and Switch Effect of [PSY], Striker and Driven characters by 2. Boosts ATK of [PSY], Striker and Driven characters by 6x, boosts HP of [PSY], Striker and Driven characters by 1.65x, and makes crew immune to Blow Away. If field has Territory: Striker, boosts ATK of Striker characters by 7x instead. If your crew has 6 Striker characters, increases boost effects of Status ATK Boost buffs applied by specials by +0.25x. If your crew has 4+ [Elbaph Arc], [Giant], [Ancient Giant] or [Royalty] characters and this character is your Captain and performs EXCELLENT with their Action Special, for 1 turn further boosts ATK of Striker characters by 1.25x.",
+        special: "Deals 2,000,000 Fixed True damage, ignoring Normal Attack Only, to one enemy, reduces enemies' Increased Defense duration by 15 turns, and boosts Color Affinity of [PSY], Striker and Driven characters by 4x-5x for 1 turn depending on the outcome of Action Special. If your crew has 6 Striker characters and field has Territory: Striker when the special is activated, allows crew to stack 2 different Status ATK Boost buffs for 1 turn. Then applies Territory: Striker to the field for 3 turns. If this character is your Captain or Friend Captain and your crew has 2+ [Ancient Giant], [Giant] or [Royalty] characters, boosts ATK against paralyzed enemies by 3.75x for 1 turn; boosts ATK against paralyzed enemies by 2.5x for 1 turn otherwise.",
+        specialNotes: "<b>MISS:</b> 4.0x; <b>GOOD:</b> 4.2x; <b>GREAT:</b> 4.4x; <b>PERFECT:</b> 4.7x; <b>EXCELLENT:</b> 5.0x",
         specialName: "An Encounter on a Snowfield",
         sailor: {
-            base: "Boosts character's base ATK by 300 when attacking last out of all available characters",
-            level1: "Character cannot be blown away by attack"
+            base: "Boosts base ATK of this character by 300 if this character is the last in the chain to attack.",
+            level1: "This character cannot be Blown Away."
         },
-        superSpecialCriteria: "When 3 or more [Elbaph Arc] [Giant] [Ancient Giant] [Royalty] characters are on the crew not including self (except as Double Characters in inactive state)",
-        superSpecial: "Applies Paralysis to all enemies for 1 turn ignoring immunity to status effects (60% chance that the enemy's action turn countdown will not decrease), changes crew's [BLOCK][PSY][TND] slots to Super [PSY] slots, changes Striker characters to Super Striker, and changes Driven characters to Super Driven",
+        superSpecialCriteria: "This character must be captain. Your crew must consist of any 4 of the following, excluding supports and counting only 1 per unit: [Elbaph Arc], [Giant], [Ancient Giant], [Royalty] characters",
+        superSpecial: "Ignores Debuff Protection and paralyzes (60%) all enemies for 1 turn, changes [PSY], [TND] and [BLOCK] orbs into Super [PSY] orbs, and transforms Striker and Driven characters into Super Striker and Super Driven characters.",
         support: [
             {
-                Characters: "Characters with the following Character Tag: [Elbaph Arc]",
+                Characters: "[Elbaph Arc] characters",
                 description: [
-                    "Adds 11% of character's base stats to supported character's base stats",
-                    "Adds 12% of character's base stats to supported character's base stats",
-                    "Adds 13% of character's base stats to supported character's base stats",
-                    "Adds 14% of character's base stats to supported character's base stats",
-                    "Adds 15% of character's base stats to supported character's base stats"
+                    "Adds 11% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 12% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 13% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 14% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV.",
+                    "Adds 15% of this character's base ATK, HP and RCV to the supported character's base ATK, HP and RCV."
                 ]
             }
         ],
@@ -196814,13 +196817,13 @@ window.details = {
             }
         ],
         lastTap: {
-            condition: "When character's slot is any type of Super slot and 5 Striker characters are on the crew not including self",
+            condition: "When this character has a Super [STR], Super [DEX], Super [QCK], Super [PSY] or Super [INT] orb, and your crew must consist of 6 Striker characters.",
             description: [
-                "Adds 0.3x of damage dealt by normal attacks of other characters this turn on top of the final damage",
-                "Adds 0.5x of damage dealt by normal attacks of other characters this turn on top of the final damage",
-                "Adds 0.7x of damage dealt by normal attacks of other characters this turn on top of the final damage",
-                "Adds 0.9x of damage dealt by normal attacks of other characters this turn on top of the final damage",
-                "Adds 1.0x of damage dealt by normal attacks of other characters this turn on top of the final damage"
+                "Adds 0.3x of damage dealt by normal attacks of other characters this turn on top of the final damage.",
+                "Adds 0.5x of damage dealt by normal attacks of other characters this turn on top of the final damage.",
+                "Adds 0.7x of damage dealt by normal attacks of other characters this turn on top of the final damage.",
+                "Adds 0.9x of damage dealt by normal attacks of other characters this turn on top of the final damage.",
+                "Adds 1.0x of damage dealt by normal attacks of other characters this turn on top of the final damage."
             ]
         },
         festStats: {
@@ -196916,23 +196919,23 @@ window.details = {
     },
     4703: {//St. Killingham & St. Sommers
         captain: {
-            character1: "Reduces crew's VS Effect gauge and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by 5x, HP by 1.3x, reduces damage taken by 20%, heals crew by 0.5x character's RCV for every PERFECT at end of turn, and reduces crew's Fear duration by 10 turns [If 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew] Boosts [STR], [PSY], and Driven characters' ATK by 1.1x",
-            character2: "Reduces crew's VS Effect gauge and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by approximately 5.25x when slots match (4.5x otherwise), HP by 1.3x, reduces damage taken by 20%, heals crew by 0.5x character's RCV for every PERFECT at end of turn, and reduces crew's Fear duration by 10 turns [If 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew] Boosts [STR], [PSY], and Driven characters' ATK by 1.1x",
-            combined: "Reduces crew's VS Effect gauge and Switch Effect by 2 at start of quest, boosts [STR], [PSY], and Striker characters' ATK by approximately 5.75x when slots match (5.5x otherwise), HP by 1.3x, reduces damage taken by 20%, heals crew by 0.5x character's RCV for every PERFECT at end of turn, and reduces crew's Fear duration by 10 turns [If 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew] Boosts [STR], [PSY], and Driven characters' ATK by 1.1x"
+            character1: "Launches the following effects at start of fight: reduces VS Gauge and Switch Effect of all characters by 2. Boosts ATK of [STR], [PSY] and Striker characters by 5x, boosts HP of [STR], [PSY] and Striker characters by 1.3x, reduces damage received by 20%, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT, and reduces Fear duration by 10 turns. If your crew has 3+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] characters, further boosts ATK of [STR], [PSY] and Driven characters by 1.1x.",
+            character2: "Launches the following effects at start of fight: reduces VS Gauge and Switch Effect of all characters by 2. Boosts ATK of [STR], [PSY] and Striker characters by 4.5x, by 5.25x instead if they have a beneficial orb, boosts HP of [STR], [PSY] and Striker characters by 1.3x, reduces damage received by 20%, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT, and reduces Fear duration by 10 turns. If your crew has 3+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] characters, further boosts ATK of [STR], [PSY] and Driven characters by 1.1x.",
+            combined: "Launches the following effects at start of fight: reduces VS Gauge and Switch Effect of all characters by 2. Boosts ATK of [STR], [PSY] and Striker characters by 5.5x, by 5.75x instead if they have a beneficial orb, boosts HP of [STR], [PSY] and Striker characters by 1.3x, reduces damage received by 20%, recovers 0.5x this character's RCV at the end of the turn for each time you hit a PERFECT, and reduces Fear duration by 10 turns. If your crew has 3+ [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] characters, further boosts ATK of [STR], [PSY] and Driven characters by 1.1x."
         },
-        special: "Reduces crew's ATK Down duration by 10 turns [If crew has lock chain multiplier status when Special is launched] Further increases crew's lock chain multiplier effect by +0.5 [Otherwise] Sets the chain multiplier's minimum value at 3.5 and maximum value at 35.0 for 3 turns [If field has \"Territory: [STR]\" and \"Territory: Striker class\", or \"Territory: [PSY]\" and \"Territory: Striker class\", or \"Territory: Crew\" when Special is launched] Applies Weakened status (increase damage taken by 1.6x for all enemies, damage further increased by 1.3x if enemy has Increase Damage Taken) to all enemies for 1 turn ignoring immunity to status effects, and reduces all enemies' damage reduction from certain slots effect duration by 4 turns [Otherwise] Applies Weakened status (increase damage taken by 1.4x for all enemies, damage further increased by 1.3x if enemy has Increase Damage Taken) to all enemies for 1 turn [After that] Becomes \"St. Killingham & St. Sommers\" for 3 turns",
+        special: "Reduces ATK Down duration by 10 turns. If your crew has Chain Lock when the special is activated, increases boost effects of Chain Lock buffs by +0.5x; otherwise sets Chain Boundaries to 3.5x and 35.0x for 3 turns. If field has Territory: [STR] and Striker, Territory: [PSY] and Striker or Territory: Crew when the special is activated, reduces enemies' Orb-Based Damage Reduction duration by 4 turns, and ignores Debuff Protection and inflicts all enemies with Weaken by 1.6x, by 2.08x instead if enemies are inflicted with Increase Damage Taken, for 1 turn; otherwise inflicts all enemies with Weaken by 1.4x, by 1.82x instead if enemies are inflicted with Increase Damage Taken, for 1 turn. Becomes St. Killingham & St. Sommers for 3 turns.",
         specialName: "Trampling Attacks of the Holy Knights",
         sailor: {
-            character1: "[If 2 or more [Holy Knights] characters are on the crew] If enemy activates Resilience effect, reduces all enemies' Resilience duration by 5 turns at start of crew's next turn (only once per quest)",
-            character2: "[If 2 or more [Holy Knights] characters are on the crew] If enemy activates Resilience effect, reduces all enemies' Resilience duration by 5 turns at start of crew's next turn (only once per quest)",
-            combined: "[If 2 or more [Holy Knights] characters are on the crew] If enemy activates Resilience effect, reduces all enemies' Resilience duration by 5 turns at start of crew's next turn (only once per quest)",
-            level1: "Boosts Striker and Driven characters' base ATK by 1.1x"
+            character1: "If your crew has 2+ [Holy Knights] characters, once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 5 turns.",
+            character2: "If your crew has 2+ [Holy Knights] characters, once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 5 turns.",
+            combined: "If your crew has 2+ [Holy Knights] characters, once per adventure, when the enemy gains a Resilience buff, reduces enemies' Resilience duration by 5 turns.",
+            level1: "Boosts base ATK of Striker and Driven characters by 1.1x."
         },
-        superSpecialCriteria: "When character becomes \"St. Killingham & St. Sommers\" with Super Switch effect and 3 or more [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters are on the crew not including self (except as Double Characters in inactive state; can be launched when character is a crewmate)",
-        superSpecial: "Further increases all enemies' increase damage taken effect by 1.2x (up to a maximum of 6x), and changes Striker characters to Super Striker",
+        superSpecialCriteria: "Can be launched as crewmate. When this character is in Combined Form from Super Swap Effect and your crew must consist of any 4 of the following, excluding supports and counting only 1 per unit: [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type], [Mythical Zoan-type] characters",
+        superSpecial: "Increases boost effects of enemies' Increase Damage Taken debuffs by 1.2x (up to 6x), and transforms Striker characters into Super Striker characters.",
         swap: {
-            base: "Changes adjacent slots to character's own type, and applies -15% [STR] and [PSY] Resistance to all enemies for 1 turn",
-            super: "Changes character's slot and adjacent slots to character's own type, applies -35% [STR] and [PSY] Resistance to all enemies for 1 turn, and becomes \"St. Killingham & St. Sommers\" for 3 turns",
+            base: "Changes orbs of adjacent characters into matching orbs, and reduces enemies' [STR] and [PSY] Resistance by -15% for 1 turn.",
+            super: "Changes orbs of this and adjacent characters into matching orbs, reduces enemies' [STR] and [PSY] Resistance by -35% for 1 turn, and becomes St. Killingham & St. Sommers for 3 turns.",
             superTurns: 6
         },
         limit: [
@@ -197020,18 +197023,18 @@ window.details = {
         ],
         superTandemBoost: {
             characterCondition: [
-                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
-                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
-                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
-                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem",
-                "When a [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] character performs Super Tandem"
+                "When a [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] character performs Super Tandem",
+                "When a [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] or [Mythical Zoan-type] character performs Super Tandem"
             ],
             description: [
-                "Raises Boost Level of [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters by 1 for 1 turn",
-                "Raises Boost Level of [World Government] [Holy Knights] [Elbaph Arc] [Celestial Dragon] [Paramythia-type] [Mythical Zoan-type] characters by 2 for 1 turn",
-                "Raises Boost Level of [World Government] [Elbaph Arc] [Celestial Dragon] characters by 2 and raises Boost Level of [Holy Knights] [Paramythia-type] [Mythical Zoan-type] characters by 4 for 1 turn",
-                "Raises Boost Level of [World Government] [Elbaph Arc] [Celestial Dragon] characters by 3 and raises Boost Level of [Holy Knights] [Paramythia-type] [Mythical Zoan-type] characters by 5 for 1 turn",
-                "Raises Boost Level of [World Government] [Elbaph Arc] [Celestial Dragon] characters by 4 and raises Boost Level of [Holy Knights] [Paramythia-type] [Mythical Zoan-type] characters by 6 for 1 turn"
+                "Raises Boost Level of [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] and [Mythical Zoan-type] characters by 1 for 1 turn.",
+                "Raises Boost Level of [World Government], [Holy Knights], [Elbaph Arc], [Celestial Dragon], [Paramythia-type] and [Mythical Zoan-type] characters by 2 for 1 turn.",
+                "Raises Boost Level of [World Government], [Elbaph Arc] and [Celestial Dragon] characters by 2 for 1 turn, and raises Boost Level of [Holy Knights], [Paramythia-type] and [Mythical Zoan-type] characters by 4 for 1 turn.",
+                "Raises Boost Level of [World Government], [Elbaph Arc] and [Celestial Dragon] characters by 3 for 1 turn, and raises Boost Level of [Holy Knights], [Paramythia-type] and [Mythical Zoan-type] characters by 5 for 1 turn.",
+                "Raises Boost Level of [World Government], [Elbaph Arc] and [Celestial Dragon] characters by 4 for 1 turn, and raises Boost Level of [Holy Knights], [Paramythia-type] and [Mythical Zoan-type] characters by 6 for 1 turn."
             ]
         },
         festStats: {
@@ -197108,21 +197111,22 @@ window.details = {
         }
     },
     4704: {//Scopper Gaban
-        special: "Boosts [PSY], Striker, and Slasher characters' slot effects by 2.5x for 3 turns [If 4 or more [Roger Pirates] [Elbaph Arc] characters are on the crew] For 1 turn, carries over 20% of the final chain multiplier of this turn to the next turn (minimum 0.2; maximum 2.0) [After that] Reduces crew's Burn duration by 6 turns [During \"Blitz Battle\" when facing enemies in the Mid-Boss encounter, if any crewmember has Bind status, 4 or more [Roger Pirates] [Elbaph Arc] characters are on the crew, and enemy's Resilience is completely removed after last enemy action when Special is launched] Deals 25,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions) [After that] Reduces crew's Bind duration by 6 turns",
+        special: "Boosts Orb Effects of [PSY], Striker and Slasher characters by 2.5x for 3 turns, and reduces Burn duration by 6 turns. If your crew has 4+ [Roger Pirates] or [Elbaph Arc] characters, carries over 0.2x-2.0x of Chain Multiplier on this turn to the next turn. During Blitz Battle, when facing a Mid Boss enemy, 4+ [Roger Pirates] or [Elbaph Arc] characters are on the crew, any character has Bind status, and enemies Resilience status has been completely removed since last enemy action, launches the following effect: deals 25,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions. Reduces Bind duration by 6 turns.",
+        specialNotes: "Carried-over chain amount is equal to 0.2 ✕ final chain multiplier this turn and will be added into the next turn's chain multiplier; in order to get +2.0 chain carried over, you need to reach 10x or higher chain multiplier.",
         specialName: "Long-Awaited Encounter with the Celestial Dragon",
         sailor: {
-            base: "Boosts [Roger Pirates] [Elbaph Arc] characters' base ATK by 250",
-            level1: "Reduces the duration of Remove SFX by 5 turns"
+            base: "Boosts base ATK of [Roger Pirates] and [Elbaph Arc] characters by 250.",
+            level1: "Reduces Blindness duration by 5 turns."
         },
         support: [
             {
-                Characters: "Characters with the following Character Tag: [Former / Roger Pirates], [Elbaph Arc]",
+                Characters: "[Roger Pirates], [Elbaph Arc] characters",
                 description: [
-                    "Adds 6% of character's base ATK to supported character's base ATK",
-                    "Adds 7% of character's base ATK to supported character's base ATK",
-                    "Adds 8% of character's base ATK to supported character's base ATK",
-                    "Adds 9% of character's base ATK to supported character's base ATK",
-                    "Adds 10% of character's base ATK to supported character's base ATK"
+                    "Adds 6% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 7% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 8% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 9% of this character's base ATK to the supported character's base ATK.",
+                    "Adds 10% of this character's base ATK to the supported character's base ATK."
                 ]
             }
         ],
@@ -197229,21 +197233,21 @@ window.details = {
         ]
     },
     4705: {//Ripley
-        special: "Boosts the chain multiplier by 1.5x for 3 turns [If 4 or more [Elbaph Arc] [Giant] characters are on the crew] After 1 turn, boosts the ATK of the next final tap performed by [STR], Striker, and Slasher characters by 30% [After that] Reduces crew's Despair duration by 6 turns [During \"Pirate King Adventures\" when facing enemies in the Mid-Boss encounter, if any crewmember has Paralysis status, 4 or more [Elbaph Arc] [Giant] characters are on the crew, and enemy's Resilience is completely removed after last enemy action when Special is launched] Deals 25,000,000 damage to all enemies (ignoring all defensive effects, DEF, and Non-Normal Attacks Deal 1 Damage effect; if at least 1 enemy is defeated, effect will not trigger enemies' defeated or interrupting actions) [After that] Reduces crew's Paralysis duration by 6 turns",
+        special: "Boosts Chain Multiplier Growth Rate by 1.5x for 3 turns, and reduces Despair duration by 6 turns. If your crew has 4+ [Elbaph Arc] or [Giant] characters, after 1 turn, boosts Final Tap ATK of [STR], Striker and Slasher characters by 30%. During Pirate King Adventures, when facing a Mid Boss enemy, 4+ [Elbaph Arc] or [Giant] characters are on the crew, any character has Paralysis status, and enemies Resilience status has been completely removed since last enemy action, launches the following effect: deals 25,000,000 Fixed True damage, ignoring Normal Attack Only, to all enemies; if at least 1 enemy is defeated, this effect will not trigger enemies' defeat or interrupt actions. Reduces Paralysis duration by 6 turns.",
         specialName: "Mother Praising Her Son's Strike",
         sailor: {
-            base: "Boosts [Elbaph Arc] [Giant] characters' base ATK by 250",
-            level1: "Character cannot be blown away by attack"
+            base: "Boosts base ATK of [Elbaph Arc] and [Giant] characters by 250.",
+            level1: "This character cannot be Blown Away."
         },
         support: [
             {
-                Characters: "Characters with the following Character Tag: [Elbaph Arc], [Giant]",
+                Characters: "[Elbaph Arc], [Giant] characters",
                 description: [
-                    "Adds 6% of character's base HP to supported character's base HP",
-                    "Adds 7% of character's base HP to supported character's base HP",
-                    "Adds 8% of character's base HP to supported character's base HP",
-                    "Adds 9% of character's base HP to supported character's base HP",
-                    "Adds 10% of character's base HP to supported character's base HP [AUTO+] At battle 4, activates supported character's Special"
+                    "Adds 6% of this character's base HP to the supported character's base HP.",
+                    "Adds 7% of this character's base HP to the supported character's base HP.",
+                    "Adds 8% of this character's base HP to the supported character's base HP.",
+                    "Adds 9% of this character's base HP to the supported character's base HP.",
+                    "Adds 10% of this character's base HP to the supported character's base HP. <b>[AUTO+]</b> When you reach the 4th stage, activates supported character's Special."
                 ]
             }
         ],
@@ -197350,21 +197354,21 @@ window.details = {
         ]
     },
     4706: {////5* PKA Silvers Rayleigh
-        special: "Removes all Poison effects on the crew, reduces all enemies' DEF Up duration by 6 turns, and boosts [STR], Striker, and Slasher characters' ATK by 2.5x for 1 turn [If 3 or more [Roger Pirates] [Sabaody Archipelago Arc] characters are on the crew] Applies -15% Striker and Slasher Resistance to all enemies for 1 turn, and deals 120x character's ATK in [STR] damage to all enemies at end of turn for 3 turns",
+        special: "Removes Poison duration completely, reduces enemies' Increased Defense duration by 6 turns, and boosts ATK of [STR], Striker and Slasher characters by 2.5x for 1 turn. If your crew has 3+ [Roger Pirates] or [Sabaody Archipelago Arc] characters, reduces enemies' Striker and Slasher Resistance by -15% for 1 turn, and deals 120x character's ATK in [STR] damage to all enemies at the end of each turn for 3 turns.",
         specialName: "Light-Slashing Strike of Aid",
         sailor: {
-            base: "Boosts Striker and Slasher characters' base ATK and HP by 130",
-            level1: "Makes crew's [STR] slots have matching slot effects"
+            base: "Boosts base ATK and HP of Striker and Slasher characters by 130.",
+            level1: "Makes [STR] orbs beneficial for all characters."
         },
         support: [
             {
-                Characters: "[STR] characters with the following Character Tag: [Giant]",
+                Characters: "[STR] [Giant] characters",
                 description: [
-                    "Adds 2% of character's base HP to supported character's base HP",
-                    "Adds 4% of character's base HP to supported character's base HP",
-                    "Adds 6% of character's base HP to supported character's base HP",
-                    "Adds 8% of character's base HP to supported character's base HP",
-                    "Adds 10% of character's base HP to supported character's base HP [AUTO+] At battle 4, activates supported character's Special"
+                    "Adds 2% of this character's base HP to the supported character's base HP.",
+                    "Adds 4% of this character's base HP to the supported character's base HP.",
+                    "Adds 6% of this character's base HP to the supported character's base HP.",
+                    "Adds 8% of this character's base HP to the supported character's base HP.",
+                    "Adds 10% of this character's base HP to the supported character's base HP. <b>[AUTO+]</b> When you reach the 4th stage, activates supported character's Special."
                 ]
             }
         ],

@@ -5118,6 +5118,46 @@
 				regex: /when facing an?([^.]+?)Mid Boss enemy/i,
 			},
 
+			{
+				name: "Mode",
+				targets: ["special"],
+				regex: /During ([^,]+)/i,
+				submatchers: [
+					{
+						type: "option",
+						description: "PKA",
+						regex: /Pirate King Adventures/i,
+						groups: [1],
+						radioGroup: "modes",
+						cssClasses: ["min-width-4"],
+					},
+					{
+						type: "option",
+						description: "TM",
+						regex: /Treasure Map/i,
+						groups: [1],
+						radioGroup: "modes",
+						cssClasses: ["min-width-4"],
+					},
+					{
+						type: "option",
+						description: "Kizuna",
+						regex: /Kizuna/i,
+						groups: [1],
+						radioGroup: "modes",
+						cssClasses: ["min-width-4"],
+					},
+					{
+						type: "option",
+						description: "Blitz",
+						regex: /Blitz Battle/i,
+						groups: [1],
+						radioGroup: "modes",
+						cssClasses: ["min-width-4"],
+					},
+				],
+			},
+
 		],
 		Survivability: [
 			{
@@ -6151,7 +6191,7 @@
 					{
 						type: "option",
 						description: "Super",
-						regex: /Super \[(?:STR|DEX|QCK|PSY|INT)\]/,
+						regex: /Super /i,
 						radioGroup: "targets",
 						groups: [4],
 						cssClasses: ["min-width-12"],
@@ -7063,7 +7103,7 @@
 				name: "Fear (IGN: Sailor Despair)",
 				targets: ["captain", "special", "superSpecial", "swap", "support"],
 				regex:
-					/(?:reduces|removes)[^."]+?sailor despair[^."]+?duration (?:by ([?\d]+)(?:-([?\d]+))? turns?|(completely))(?: on ([^."]+?)characters?)?(?:, by ([?\d]+)(?:-([?\d]+))? turns?)?/i,
+					/(?:reduces|removes)[^."]+?(?:Sailor Despair|Fear)[^."]+?duration (?:by ([?\d]+)(?:-([?\d]+))? turns?|(completely))(?: on ([^."]+?)characters?)?(?:, by ([?\d]+)(?:-([?\d]+))? turns?)?/i,
 				submatchers: [
 					{
 						type: "number",
@@ -8761,7 +8801,7 @@
 
 			{
 				name: "Resilience",
-				targets: ["captain", "special", "superSpecial", "swap", "support"],
+				targets: ["captain", "special", "superSpecial", "swap", "support", "sailor"],
 				regex:
 					/(?:reduces|removes) enemies'[^."]+?Resilience[^."]+?duration (?:by ([?\d]+)(?:-([?\d]+))? turns?|(completely))(?:, by ([?\d]+)(?:-([?\d]+))? turns?)?/i,
 				submatchers: [
