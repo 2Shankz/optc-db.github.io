@@ -21,6 +21,7 @@ angular.module('optc').config(function($stateProvider, $urlRouterProvider) {
         .state('main.search.view',{
             url: '^/view/:id?query',
             params: { previous: [ ] },
+            resolve: { details: function() { return CharUtils.loadDetails(true); } },
             views: {
                 'popup@': {
                     templateUrl: 'views/details.html',

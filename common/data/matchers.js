@@ -7038,7 +7038,7 @@
 				name: "Ship Bind",
 				targets: ["potential"],
 				regex:
-					/Reduces Ship Bind duration (?:by ([?\d]+) turns?|(completely))/i,
+					/Reduces? Ship Bind duration (?:by ([?\d]+) turns?|(completely))/i,
 				submatchers: [
 					{
 						type: "number",

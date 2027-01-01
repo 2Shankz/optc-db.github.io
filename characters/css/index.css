@@ -131,6 +131,7 @@ body, html {
 
 #pick-link:hover {
     background: var(--bg-hover);
+    color: var(--text-primary) !important;
 }
 
 @media (hover) {
@@ -539,6 +540,7 @@ input#burgerMenuState {
         width: 100vw !important;
         max-width: 100vw !important;
         height: 100vh !important;
+        height: 100dvh !important;
         top: 0 !important;
         left: 0 !important;
         padding: 0 !important;
@@ -552,6 +554,7 @@ input#burgerMenuState {
         width: 100vw !important;
         max-width: 100vw !important;
         height: 100vh !important;
+        height: 100dvh !important;
         top: 0 !important;
         left: 0 !important;
         margin: 0 !important;
@@ -595,13 +598,6 @@ input#burgerMenuState {
         flex-shrink: 0 !important;
     }
 
-    .header-buttons-right {
-        display: flex !important;
-        gap: 8px !important;
-        z-index: 1 !important;
-        flex-shrink: 0 !important;
-    }
-
     .header-title {
         position: absolute !important;
         left: 50% !important;
@@ -612,15 +608,13 @@ input#burgerMenuState {
         max-width: calc(100% - 160px) !important;
     }
 
-    .close-button,
-    .header-theme-btn {
+    .close-button {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
     }
 
-    .close-button .material-icons,
-    .header-theme-btn .material-icons {
+    .close-button .material-icons {
         font-size: 18px !important;
     }
 
@@ -631,6 +625,7 @@ input#burgerMenuState {
     .modal-body {
         overflow-y: auto !important;
         height: calc(100vh - 50px) !important;
+        height: calc(100dvh - 50px) !important;
     }
 
     /* Hide quick-nav on mobile - it causes overflow issues */
@@ -984,6 +979,53 @@ i.material-icons-chevron-rotated {
     color: var(--type-text);
 }
 
+.class-label, .type-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* One class or type per line in the table, side by side when only icons are shown. */
+.cell-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.2;
+}
+
+/* The old design is this file without css/new-design.css: words instead of icons. */
+.classic .icon-filters .exc {
+    white-space: nowrap;
+}
+
+.classic .game-icon, .classic .filter-icon, .classic .ability-slot, .classic .phone-only,
+.classic .search-icon, .classic .search-count, .classic .tag-letters, .classic .tag-letter {
+    display: none !important;
+}
+
+/* PvE and Rumble are no tabs, all sections are in one list. */
+.classic .filter-tabs-2 > .filter-tab > .filter-header {
+    display: none;
+}
+
+.classic .filter-tabs-2 > .filter-tab > .collapse {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .pick-label {
+        display: none;
+    }
+
+    /* On two lines, so the old toolbar still fits. */
+    .classic #queryContainer > #designToggle {
+        width: 46px;
+        font-size: 11px;
+        line-height: 1;
+        white-space: normal;
+    }
+}
+
 #class-filters {
     height: 0;
     overflow: hidden;
@@ -1054,9 +1096,6 @@ i.material-icons-chevron-rotated {
 .stars-5:after  { color: var(--text-secondary); content: '\2605'; }
 
 .stars-6:before { color: var(--star-6); content: '\2605\2605\2605\2605\2605\2605'; }
-
-.star-filled { color: #f7c118; }
-.star-empty { color: #ccc; }
 
 .class.filter.active, .custom.filter.active, .drop.filter.active, .exc.filter.active {
     background: var(--filter-active);
@@ -1592,8 +1631,7 @@ tr.preview td:nth-child(2) > a:after {
     border-bottom: 1px solid var(--border-color) !important;
 }
 
-.header-buttons-left,
-.header-buttons-right {
+.header-buttons-left {
     display: none;
 }
 
@@ -1687,6 +1725,31 @@ tr.preview td:nth-child(2) > a:after {
 .btn-default:hover {
     background: var(--bg-hover) !important;
     border-color: var(--text-primary) !important;
+}
+
+/* The searches under abilities, e.g. "Search for supported characters". */
+.query-button {
+    margin: 6px 0 2px;
+}
+
+/* Lv. 5: one sentence per line, all of them next to the level. */
+.ability-level {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 6px;
+}
+
+.ability-level + .ability-level {
+    margin-top: 6px;
+}
+
+[aria-expanded="true"] > .levels-icon {
+    transform: rotate(180deg);
+}
+
+.query-button .material-icons {
+    font-size: 16px;
+    vertical-align: -3px;
 }
 
 @media (min-width: 768px) {
@@ -1921,6 +1984,7 @@ unit > a {
 .tag-category-2 { background-color: rgb(87,131,27); color: white; }
 .tag-category-3 { background-color: rgb(194,47,135); color: white; }
 .tag-category-4 { background-color: rgb(4,151,138); color: white; }
+.classic .text-tag { background: none; color: inherit; }
 
 /* Dual Unit Color Coding */
 .dual-unit-group-header {
@@ -2381,51 +2445,11 @@ a { color: var(--link-color); }
     background: var(--bg-hover);
 }
 
-.quick-nav-sep {
-    height: 1px;
-    background: var(--border-color);
-    margin: 6px 0;
-}
-
-.quick-nav .modal-theme-btn.btn-default {
-    padding: 4px 4px !important;
-    font-size: 11px !important;
-    font-weight: bold !important;
-    line-height: 1.2 !important;
-    text-align: center !important;
-    width: 100% !important;
-    min-height: 30px !important;
-    border-radius: 4px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background: var(--bg-secondary) !important;
-    color: var(--text-primary) !important;
-    border: 1px solid var(--border-color) !important;
-}
-
-.quick-nav .modal-theme-btn.btn-default i {
-    font-size: 18px !important;
-    margin-bottom: 2px !important;
-    color: var(--modal-accent) !important;
-}
-
-.quick-nav .modal-theme-btn.btn-default:hover {
-    background: var(--modal-bg-tertiary) !important;
-    border-color: var(--modal-accent) !important;
-}
-
-.quick-nav .modal-theme-btn.btn-default:hover i {
-    color: var(--modal-accent-hover) !important;
-}
-
 /* Modal Theme Override Styles - Apply when modal theme classes are active */
 /*
  * Details cards live inside the character detail modal, so their colors must come
- * from the modal theme (--modal-*), not from the page theme toggled by #theme-toggle.
- * Re-map the shared theme variables locally so every rule inside the card resolves
- * against the modal palette even when both themes differ.
+ * from its palette (--modal-*). Re-map the shared theme variables locally so every
+ * rule inside the card resolves against it.
  */
 :root.modal-light .modal-content .details-card,
 :root.modal-frappe .modal-content .details-card,
@@ -2670,16 +2694,6 @@ a { color: var(--link-color); }
 }
 
 /* Quicknav separator for modal theme */
-:root.modal-light .quick-nav-sep,
-:root.modal-frappe .quick-nav-sep {
-    background: var(--modal-border) !important;
-}
-
-:root.modal-dark .quick-nav-sep,
-:root.modal-macchiato .quick-nav-sep {
-    background: var(--modal-border) !important;
-}
-
 .active-filters {
     padding: 2px 10px 6px;
     display: flex;
@@ -2701,6 +2715,13 @@ a { color: var(--link-color); }
     font-size: 11px;
     color: var(--text-primary);
     line-height: 1.4;
+}
+
+.active-filter-tag .filter-label {
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .active-filter-tag .filter-remove {
@@ -2725,4 +2746,25 @@ a { color: var(--link-color); }
 
 .clear-all-filters:hover {
     color: var(--text-primary);
+}
+
+/* While a click or filter waits for data that loads after the list, see `CharUtils.loadDetails`. */
+.data-status {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    z-index: 1060;
+    display: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: #11111b;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    transform: translateX(-50%);
+}
+
+.is-starting > .data-status,
+.waits-for-data > .data-status {
+    display: block;
 }

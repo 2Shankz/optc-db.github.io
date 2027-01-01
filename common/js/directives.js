@@ -75,26 +75,57 @@ directives.linkButton = function() {
  * Filters * 
  ***********/
 
-filters.decorate = function() {
+// What a support adds to the one it supports, "Adds 5% of this character's base ATK, HP and RCV to the supported character's base
+// ATK, HP and RCV", is in almost every support text. Only the page shortens it, the whole sentence stays in the title.
+var SUPPORT_STATS = /\badds (\d+(?:\.\d+)?%) of this character's base ((?:ATK|HP|RCV)(?:(?:, | and )(?:ATK|HP|RCV))*) to the supported character's base \2/gi;
+// With the support at hand, also what that is at its highest level.
+// shortcut: rounds down and leaves out limit breaks; check against the game if players report other numbers.
+var shortenSupportStats = function(text, share, stats, unit) {
+    var names = stats.toUpperCase().match(/ATK|HP|RCV/g);
+    var values = !unit || !unit.maxLevel ? '' : ' (Lv. ' + unit.maxLevel + ': ' + names.map(function(stat) {
+        return '+' + Math.floor(parseFloat(share) * unit['max' + stat] / 100).toLocaleString('en') + ' ' + stat;
+    }).join(', ') + ')';
+    return '<span title="' + text + '">+' + share + ' of this character\'s base ' + names.join(', ') + values + '</span>';
+};
+
+// One line per sentence, also before "<b>[AUTO+]</b>". An initial like the D in "Monkey D. Luffy" ends none.
+filters.sentences = function() {
     return function(input) {
+        return String(input || '').replace(/([^\s.]{2,}[.!?])\s+(?=[A-Z\[(<])/g, '$1\n').split('\n');
+    };
+};
+
+filters.decorate = function() {
+    // `unit`: whose text it is, for numbers that depend on it
+    return function(input, unit) {
         if (!input) return 'None';
         if (Array.isArray(input)) { input = input[0]; }
         if (input.constructor != String) return 'N/A';
-        return input
-            .replace(/\[?(STR|DEX|QCK|PSY|INT)\]?/g,'<span class="badge $1">$1</span>')
-            .replace(/\[RCV\]/g,'<span class="badge RCV">RCV</span>')
-            .replace(/\[TND\]/g,'<span class="badge TND"><i class="tnd-icon"></i>TND</span>')
-            .replace(/\[EMPTY\]/g,'<span class="badge EMPTY"><span class="material-symbols-outlined empty">circle</span>EMPTY</span>')
-            .replace(/\[BLOCK\]/g,'<span class="badge BLOCK"><i class="block-icon"></i>BLOCK</span>')
-            .replace(/\[SUPERBLOCK\]/g,'<span class="badge SUPERBLOCK"><i class="block-icon"></i>SUPERBLOCK</span>')
-            .replace(/\[BOMB\]/g,'<span class="badge BOMB"><span class="material-symbols-outlined">bomb</span>BOMB</span>')
-            .replace(/\[SUPERBOMB\]/g,'<span class="badge SUPERBOMB"><span class="material-symbols-outlined">bomb</span>SUPERBOMB</span>')
-            .replace(/\[PARALYSIS\]/g,'<span class="badge PARALYSIS"></i>PARALYSIS</span>')
-            .replace(/\[RAINBOW\]/g,'<span class="badge RAINBOW"></i>RAINBOW</span>')
-            .replace(/\[SEMLA\]/g,'<span class="badge SEMLA"></i>SEMLA</span>')
-            .replace(/\[WANO\]/g,'<span class="badge WANO"></i>WANO</span>')
-            .replace(/\[G\]/g,'<span class="badge G">G</span>');
+        return Utils.addTextIcons(input)
+            .replace(/\[([^\[\]<]+)\]/g, function(text, name) {
+                var tag = Utils.findTag(name);
+                return tag ? '<span class="text-tag tag-category-' + tag.category + '" title="' + tag.name + '"><span class="icon-separator">[</span>' +
+                    name + '<span class="icon-separator">]</span></span>' : text;
+            })
+            .replace(/\[?(STR|DEX|QCK|PSY|INT)\]?/g, '<span class="badge text-icon $1" title="$1">' + Utils.getIcon('type-$1') + '<span class="icon-name">$1</span></span>')
+            .replace(/\[(RCV|TND|EMPTY|BLOCK|SUPERBLOCK|BOMB|SUPERBOMB|PARALYSIS|RAINBOW|SEMLA|WANO|G)\]/g,
+                '<span class="badge text-icon $1" title="$1">' + Utils.getIcon('orb-$1') + '<span class="icon-name">$1</span></span>')
+            // Between two icons without words, e.g. "[STR] and [DEX]". "or" makes a difference and stays.
+            .replace(/(<\/span><\/span>)(, and |, | and )(?=<span class="[^"]*text-icon[^>]*><img[^>]*><span)/g,
+                '$1<span class="icon-separator">$2</span>')
+            // Last, as the steps before would change the icons and the title.
+            .replace(SUPPORT_STATS, function(text, share, stats) { return shortenSupportStats(text, share, stats, unit); });
     };
+};
+
+filters.classLabels = function() {
+    return function(input) {
+        return input ? Utils.getClassLabels(input) : '';
+    };
+};
+
+filters.icon = function() {
+    return Utils.getIcon;
 };
 
 filters.range = function() {

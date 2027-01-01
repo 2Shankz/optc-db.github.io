@@ -10,11 +10,10 @@
     var $container = $("#leftContainer");
     if (!$container.length) return;
 
-    // Type and Class stay open by default; close every other panel.
-    $container.find(".collapse")
-      .not("#type-filter > .collapse, #class-filter > .collapse")
-      .collapse("hide");
-    $container.find("#type-filter > .collapse, #class-filter > .collapse").collapse("show");
+    // Type, Class and the PvE tab stay open by default; close every other panel.
+    var openByDefault = "#type-filter > .collapse, #class-filter > .collapse, #pve-filters";
+    $container.find(".collapse.in").not(openByDefault).collapse("hide");
+    $container.find(openByDefault).not(".in").collapse("show");
 
     ["cost-slider", "rumble-cost-slider"].forEach(function (id) {
       var slider = document.getElementById(id);
@@ -45,16 +44,35 @@
         }, 300);
       }
 
+      function otherSource(matcher, state) {
+        var crew = $rootScope.crew;
+        if (!state.fromReplace || !crew || crew.swapping === null) return;
+        var role = crew.swapping < 2 ? 'captain' : 'sailor';
+        if (matcher.target !== 'special' && matcher.target !== role) return;
+        var other = matcher.target === 'special' ? role : 'special';
+        // Only reuse the options when both sources share the same matcher definition.
+        if (matcher.targets.includes(other)) return other;
+      }
+
+      // A filter can change before the delayed URL update catches up with the input.
+      function updateSearch() {
+        $rootScope.table.parameters = CharUtils.generateSearchParameters(
+          $scope.query,
+          jQuery.extend({}, $rootScope.filters)
+        );
+        var params = $rootScope.table.parameters;
+        if (!params || !params.filters) return;
+        params.filters.custom.forEach(function (matcher) {
+          var state = $rootScope.filters.custom[matcher.target][matcher.group].matchers[matcher.name];
+          var other = otherSource(matcher, state);
+          if (other) matcher.alternative = { ...matcher, target: other };
+        });
+      }
+
       $scope.$watch("query", function (query) {
         if (query === null || query === undefined) return;
         updateUrl(query);
-        var params = CharUtils.generateSearchParameters(
-          query,
-          jQuery.extend({}, $rootScope.filters)
-        );
-        if ($rootScope.table) {
-          $rootScope.table.parameters = params;
-        }
+        updateSearch();
       });
 
       $scope.$on("$locationChangeSuccess", function() {
@@ -71,11 +89,9 @@
           $scope.$apply(function() {
             $scope.query = '';
           });
-        } else if (e.key.length === 1) {
-          $scope.$apply(function() {
-            if (!$scope.query) $scope.query = '';
-            $scope.query += e.key;
-          });
+        } else if (e.key.length === 1 && e.key !== ' ') {
+          // The letter itself then goes into the box, which also opens the suggestions.
+          document.getElementById('picker').focus();
         }
       });
 
@@ -88,20 +104,137 @@
         $scope.query = "";
       };
 
+      $scope.screenshots = null;
+
+      // Until the player searches for something else.
+      $scope.isScreenshotShown = function () {
+        return !!$scope.screenshots && $scope.screenshots.query === $scope.query;
+      };
+
+      async function findInScreenshots(files) {
+        var search = $scope.screenshots = { query: $scope.query, previews: [], text: 'Looking for characters…' };
+        var ids = new Set(), count = 0, lost = 0, isOutdated = false;
+        for (var file of files) {
+          // The player searches for something else meanwhile.
+          if ($scope.screenshots !== search || $scope.query !== search.query) break;
+          try {
+            var result = await ImageSearch.find(file);
+            result.ids.forEach(function (id) { ids.add(id); });
+            count += result.count;
+            search.previews.push(result.preview);
+          } catch (error) {
+            console.error(error);
+            lost++;
+            isOutdated = isOutdated || error.message === ImageSearch.OUTDATED;
+          }
+        }
+        $scope.$applyAsync(function () {
+          if ($scope.screenshots !== search) return;
+          if ($scope.query !== search.query) {
+            $scope.screenshots = null;
+            return;
+          }
+          if (ids.size) $scope.query = search.query = 'units:' + Array.from(ids).join('|');
+          search.isOwnQuery = ids.size > 0;
+          search.text = isOutdated ? ImageSearch.OUTDATED
+            : lost && !search.previews.length ? 'Could not read the screenshot'
+            : (!count ? 'No characters recognized. Use an unedited screenshot of the game with whole portraits.'
+              : count + (count === 1 ? ' portrait' : ' portraits') + ' recognized')
+            + (lost ? ', ' + lost + (lost === 1 ? ' file' : ' files') + ' could not be read' : '');
+        });
+      }
+
+      $scope.pickScreenshots = function () {
+        document.getElementById('screenshotInput').click();
+      };
+
+      $scope.showScreenshots = function () {
+        document.getElementById('screenshotDialog').showModal();
+      };
+
+      $scope.closeScreenshots = function () {
+        if ($scope.screenshots.isOwnQuery) $scope.clearQuery();
+        $scope.screenshots = null;
+      };
+
+      // From the button, the clipboard or dropped onto the page.
+      function takeScreenshots(e, files) {
+        var images = Array.from(files).filter(function (file) { return file.type.startsWith('image/'); });
+        if (!images.length) return;
+        e.preventDefault();
+        $scope.$applyAsync(function () { findInScreenshots(images); });
+      }
+      document.addEventListener('change', function (e) {
+        if (e.target.id !== 'screenshotInput') return;
+        takeScreenshots(e, e.target.files);
+        e.target.value = ''; // The same file again is a change, too.
+      });
+      document.addEventListener('paste', function (e) { takeScreenshots(e, e.clipboardData.files); });
+      document.addEventListener('dragover', function (e) { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+      document.addEventListener('drop', function (e) {
+        if (!e.dataTransfer.types.includes('Files')) return;
+        e.preventDefault();
+        takeScreenshots(e, e.dataTransfer.files);
+      });
+
+      // Both the picker and Crew Check replace the text, even before the URL catches up. The picker keeps its operators.
+      $scope.keepOperators = FilterSearch.keepOperators;
+      $rootScope.applySuggestion = function (suggestion, query) {
+        $scope.query = query || "";
+        FilterSearch.apply($rootScope.filters, suggestion.chosen || suggestion[0]);
+      };
+
+      $rootScope.$watch("filtersOpen", function (isOpen) { if (isOpen) $scope.filtersWereOpen = true; });
+
+      $scope.sortOptions = CharUtils.getSortOptions($rootScope.table.columns);
+      $scope.sort = { by: $scope.sortOptions[0] };
+
+      $scope.sortTable = function () {
+        var sort = function () {
+          // The newest first among equals.
+          window.charTable.setSort([
+            { column: 'col0', dir: 'desc' },
+            { column: $scope.sort.by.field, dir: $scope.sort.by.dir }
+          ]);
+        };
+        if (CharUtils.rumbleColumns.some(function (column) { return column.field === $scope.sort.by.field; })) CharUtils.loadRumble(true).then(sort);
+        else sort();
+      };
+
+      // What the list can hide. The first one is also there in the Rumble view, the others belong to the PvE view.
+      $scope.listParts = [
+        { field: 'tags', label: 'Tags' },
+        { field: 'special', label: 'Special', icon: 'SCD' },
+        { field: 'captain', label: 'Captain', icon: 'section-captain' }
+      ];
+      // Phones have their own choice and start without all of them, as each one makes the cards higher.
+      var phone = window.matchMedia('(max-width: 768px)');
+      var getPartsKey = function () { return phone.matches ? 'optc-shown-parts-phone' : 'optc-shown-parts'; };
+      var loadParts = function () {
+        $rootScope.shownParts = Object.assign({ tags: false, special: !phone.matches, captain: !phone.matches }, $storage.get(getPartsKey(), {}));
+      };
+      loadParts();
+      phone.addEventListener('change', function () { $scope.$applyAsync(loadParts); });
+      $scope.togglePart = function (field) {
+        $rootScope.shownParts[field] = !$rootScope.shownParts[field];
+        $storage.set(getPartsKey(), $rootScope.shownParts);
+      };
+
+      $scope.toggleDesign = function () {
+        $storage.set('optc-design', $rootScope.classic ? 'new' : 'classic');
+        window.location.reload();
+      };
+
       $scope.saveFuzzy = function () {
         $storage.set("fuzzy", $rootScope.table.fuzzy);
         $rootScope.table.refresh();
       };
 
       $scope.theme = $storage.get('optc-theme', 'dark');
-      $scope.modalTheme = $storage.get('optc-modal-theme', 'light');
-
-      $rootScope.modalTheme = $scope.modalTheme;
-      $rootScope.toggleModalTheme = $scope.toggleModalTheme;
-      $rootScope.getModalThemeIcon = $scope.getModalThemeIcon;
-
       var applyTheme = function(theme, target) {
-        target.classList.remove('light-mode', 'dark-mode', 'frappe', 'macchiato');
+        target.classList.remove('light-mode', 'dark-mode', 'frappe', 'macchiato', 'modal-light', 'modal-dark', 'modal-frappe', 'modal-macchiato');
+        // The colors of the character details.
+        target.classList.add('modal-' + theme);
         if (theme === 'frappe') {
           target.classList.add('light-mode', 'frappe');
         } else if (theme === 'macchiato') {
@@ -114,9 +247,6 @@
       };
 
       applyTheme($scope.theme, document.documentElement);
-
-      document.documentElement.classList.remove('modal-dark', 'modal-light', 'modal-frappe', 'modal-macchiato');
-      document.documentElement.classList.add('modal-' + $scope.modalTheme);
 
       var themeCycle = ['light', 'frappe', 'macchiato', 'dark'];
       var themeIcons = {
@@ -134,24 +264,18 @@
         applyTheme($scope.theme, document.documentElement);
       };
 
-      $scope.toggleModalTheme = function() {
-        var modalCycle = ['light', 'frappe', 'macchiato', 'dark'];
-        var currentIndex = modalCycle.indexOf($scope.modalTheme);
-        var nextIndex = (currentIndex + 1) % modalCycle.length;
-        $scope.modalTheme = modalCycle[nextIndex];
-        $rootScope.modalTheme = $scope.modalTheme;
-        $storage.set('optc-modal-theme', $scope.modalTheme);
-        document.documentElement.classList.remove('modal-dark', 'modal-light', 'modal-frappe', 'modal-macchiato');
-        document.documentElement.classList.add('modal-' + $scope.modalTheme);
-      };
-
       $scope.getThemeIcon = function() {
         return themeIcons[$scope.theme] || 'dark_mode';
       };
 
-      $scope.getModalThemeIcon = function() {
-        return themeIcons[$scope.modalTheme] || 'light_mode';
-      };
+      // Options and values set inside an ability filter, e.g. "Free Spirit, Turns: 3".
+      function describeSubfilters(matcher, state) {
+        return (matcher.submatchers || []).reduce(function (parts, submatcher, i) {
+          var param = state.submatchers[i].param;
+          if (param) parts.push(submatcher.description + (submatcher.type === 'option' ? '' : ' ' + param));
+          return parts;
+        }, []).join(', ');
+      }
 
       function computeActiveFilters(filters) {
         var active = [];
@@ -187,6 +311,10 @@
             active.push({ id: 'excl-' + key, category: key, value: filters[key], label: label });
           }
         });
+        if (filters.debuffs) {
+          var names = filters.debuffs.names, min = filters.debuffs.min;
+          active.push({ id: 'debuffs', category: 'debuffs', label: 'Removes ' + (min < names.length ? min + '+ of ' : '') + names.join(', ') });
+        }
         Object.keys(filters.farmable || {}).forEach(function (key) {
           var val = filters.farmable[key];
           if (val !== null && val !== undefined) {
@@ -210,12 +338,12 @@
             Object.keys(filters.custom[target][group].matchers || {}).forEach(function (name) {
               var matcher = filters.custom[target][group].matchers[name];
               if (matcher.enabled) {
-                var displayName = name;
-                if (window.matchers && window.matchers[target] && window.matchers[target][group] && window.matchers[target][group][name]) {
-                  displayName = window.matchers[target][group][name].name || name;
-                }
-                active.push({ id: 'custom-' + target + '-' + group + '-' + name, category: 'custom', target: target, group: group, name: name, label: target + ': ' + displayName });
-              }
+                var definition = window.matchers[target][group][name];
+                var options = describeSubfilters(definition, matcher);
+                var other = otherSource(definition, matcher);
+                var source = other ? target + ' or ' + other : target;
+                active.push({ id: 'custom-' + target + '-' + group + '-' + name, category: 'custom', target: target, group: group, name: name, label: source + ': ' + name + (options ? ' (' + options + ')' : '') });
+              } else if (matcher.fromReplace) delete matcher.fromReplace;
             });
           });
         });
@@ -224,34 +352,33 @@
 
       // Which sidebar section owns each filter. Used twice: header badges show
       // how many active filters sit under a section, and active-filter chips
-      // jump to the section that owns them.
+      // jump to the section that owns them. Those with a `label` are the ability rows.
       var filterSections = [
         { id: 'tmkc-filter', categories: ['globalTM', 'globalKC', 'globalPKA', 'comodorevsempress'] },
         { id: 'type-filter', categories: ['types'] },
-        { id: 'class-filter', categories: ['classes', 'dualUnits', 'vsUnits', 'superTypeUnits', 'classInclusive', 'noSingleClass', 'nodualUnits'] },
+        { id: 'class-filter', categories: ['classes', 'dualUnits', 'vsUnits', 'superTypeUnits', 'exSuperUnits', 'classInclusive', 'noSingleClass', 'nodualUnits'] },
         { id: 'rarity-filter', categories: ['stars'] },
         { id: 'tag-filter', categories: ['tags', 'tagsStrict'] },
         // `banner` never reaches activeFilters: it is not an exclusiveFilterLabels key.
-        { id: 'drop-filter', categories: ['drop', 'server', 'rr', 'socket', 'inkable', 'shop', 'farmable', 'nonFarmable'], extras: ['banner'] },
-        { id: 'exclusion-filter', categories: ['noBase', 'noFodder', 'noEvos'] },
-        { id: 'limit-container', custom: 'limit' },
-        { id: 'cost-container', categories: ['cost'] },
-        { id: 'specCapt-filter', categories: ['katakuri', 'katakuriplus', 'katakuriv2', 'TMlaw', 'carrotwanda'] },
-        { id: 'captain-container', custom: 'captain' },
-        { id: 'special-container', custom: 'special' },
-        { id: 'super-criteria-container', custom: 'superSpecialCriteria' },
-        { id: 'super-container', custom: 'superSpecial' },
-        { id: 'swap-container', custom: 'swap' },
-        { id: 'sailor-container', custom: 'sailor' },
-        { id: 'potential-container', custom: 'potential' },
-        { id: 'support-container', custom: 'support' },
-        { id: 'rumble-style-filter', categories: ['styleATK', 'styleDEF', 'styleRCV', 'styleSPT', 'styleDBF', 'styleBAL'] },
-        { id: 'rumble-cost-container', categories: ['rumbleCost'] },
-        { id: 'rumble-ability-container', custom: 'rumbleAbility' },
-        { id: 'rumble-special-container', custom: 'rumbleSpecial' },
-        { id: 'rumble-resistance-container', custom: 'rumbleResistance' },
-        { id: 'gp-ability-container', custom: 'gpAbility' },
-        { id: 'gp-special-container', custom: 'gpSpecial' },
+        { id: 'drop-filter', categories: ['drop', 'server', 'rr', 'socket', 'inkable', 'shop', 'farmable', 'nonFarmable'], extras: ['banner'], niche: true },
+        { id: 'exclusion-filter', categories: ['noBase', 'noFodder', 'noEvos'], niche: true },
+        { id: 'limit-container', custom: ['limit'], niche: true },
+        { id: 'cost-container', categories: ['cost'], niche: true },
+        { id: 'specCapt-filter', categories: ['katakuri', 'katakuriplus', 'katakuriv2', 'TMlaw', 'carrotwanda'], niche: true },
+        { id: 'special-container', custom: ['special'], tab: 'pve-filters', label: 'Special', icon: 'SCD' },
+        { id: 'captain-container', custom: ['captain'], tab: 'pve-filters', label: 'Captain Ability', icon: 'section-captain' },
+        { id: 'super-container', custom: ['superSpecialCriteria', 'superSpecial'], tab: 'pve-filters', label: 'Super/VS Special', icon: 'section-vs' },
+        { id: 'swap-container', custom: ['swap'], tab: 'pve-filters', label: 'Swap', icon: 'section-swap' },
+        { id: 'sailor-container', custom: ['sailor'], tab: 'pve-filters', label: 'Sailor', icon: 'section-sailor' },
+        { id: 'potential-container', custom: ['potential'], tab: 'pve-filters', label: 'Potential', icon: 'section-potential' },
+        { id: 'support-container', custom: ['support'], tab: 'pve-filters', label: 'Support', icon: 'section-support' },
+        { id: 'rumble-style-filter', categories: ['styleATK', 'styleDEF', 'styleRCV', 'styleSPT', 'styleDBF', 'styleBAL'], tab: 'rumble-filters' },
+        { id: 'rumble-cost-container', categories: ['rumbleCost'], tab: 'rumble-filters' },
+        { id: 'rumble-ability-container', custom: ['rumbleAbility'], tab: 'rumble-filters', label: 'Rumble Ability', icon: 'style-ATK' },
+        { id: 'rumble-special-container', custom: ['rumbleSpecial'], tab: 'rumble-filters', label: 'Rumble Special', icon: 'SCD' },
+        { id: 'rumble-resistance-container', custom: ['rumbleResistance'], tab: 'rumble-filters', label: 'Rumble Resistance', icon: 'BND' },
+        { id: 'gp-ability-container', custom: ['gpAbility'], tab: 'rumble-filters', label: 'Grand Party Leader', icon: 'section-gp' },
+        { id: 'gp-special-container', custom: ['gpSpecial'], tab: 'rumble-filters', label: 'Grand Party Burst', icon: 'effect-special-charge' },
         { id: 'charLog-container', categories: ['noLog', 'noMissing'] }
       ];
 
@@ -282,15 +409,16 @@
       var panelById = {};
       dropPanels.forEach(function (panel) { panelById[panel.id] = panel; });
 
-      var countFilters = function (section) {
-        var count = 0;
-        ($scope.activeFilters || []).forEach(function (filter) {
-          if (section.custom) {
-            if (filter.category === 'custom' && filter.target === section.custom) count++;
-          } else if (section.categories.indexOf(filter.category) !== -1) {
-            count++;
-          }
+      var filtersIn = function (section) {
+        return ($scope.activeFilters || []).filter(function (filter) {
+          return section.custom
+            ? filter.category === 'custom' && section.custom.indexOf(filter.target) !== -1
+            : section.categories.indexOf(filter.category) !== -1;
         });
+      };
+
+      var countFilters = function (section) {
+        var count = filtersIn(section).length;
         (section.extras || []).forEach(function (key) {
           if ($rootScope.filters && $rootScope.filters[key]) count++;
         });
@@ -300,6 +428,51 @@
       $scope.sectionFilterCount = function (sectionId) {
         var section = sectionById[sectionId];
         return section ? countFilters(section) : 0;
+      };
+
+      $scope.filterIcon = Utils.getFilterIcon;
+      $scope.abilitySections = filterSections.filter(function (section) { return section.label; });
+      // Their filters are thousands of elements, so each section gets them when it opens for the first time.
+      $(document).on("show.bs.collapse", ".ability-row > .collapse", function () {
+        var scope = angular.element(this).scope();
+        if ($rootScope.classic || scope.section.wasOpened) return;
+        scope.section.wasOpened = true;
+        scope.$digest();
+      });
+      $scope.sectionFilters = function (sectionId) {
+        return filtersIn(sectionById[sectionId]);
+      };
+
+      // `ability` is what table.js looks for in the details of these units.
+      var unitKinds = {
+        dualUnits: { name: 'Dual', ability: 'swap' },
+        vsUnits: { name: 'VS', ability: 'VSSpecial' }
+      };
+      var missingAbilities = {};
+
+      // Why no filter in a section can match while only Dual or only VS is selected,
+      // e.g. "Dual characters have no Support". Empty if the section is usable.
+      $scope.missingAbility = function (section) {
+        var filters = $rootScope.filters;
+        if (!filters || !filters.dualUnits === !filters.vsUnits || section.id === 'potential-container') return '';
+        if (!CharUtils.detailsLoaded || section.tab === 'rumble-filters' && !CharUtils.rumbleLoaded) return '';
+        var kind = unitKinds[filters.dualUnits ? 'dualUnits' : 'vsUnits'];
+        var key = kind.name + section.id;
+        if (!missingAbilities.hasOwnProperty(key)) {
+          var usable = section.custom.some(function (target) { return CharUtils.hasMatchingUnit(kind.ability, target); });
+          missingAbilities[key] = usable ? '' : kind.name + ' characters have no ' + section.label;
+        }
+        return missingAbilities[key];
+      };
+
+      var countSections = function (condition) {
+        return filterSections.filter(condition).reduce(function (count, section) { return count + countFilters(section); }, 0);
+      };
+      $scope.tabFilterCount = function (tabId) {
+        return countSections(function (section) { return section.tab === tabId; });
+      };
+      $scope.moreFilterCount = function () {
+        return countSections(function (section) { return section.niche; });
       };
 
       $scope.dropPanelFilterCount = function (panelId) {
@@ -351,13 +524,22 @@
       };
 
       $scope.revealFilter = function (filter) {
+        if (filter.category === 'debuffs') return Object.assign($rootScope.crew, { open: true, tab: 'debuffs' });
         var section = filter.category === 'custom'
-          ? filterSections.filter(function (s) { return s.custom === filter.target; })[0]
+          ? filterSections.filter(function (s) { return s.custom && s.custom.indexOf(filter.target) !== -1; })[0]
           : sectionByCategory[filter.category];
         if (!section) return;
 
         var sectionElement = document.getElementById(section.id);
         if (!sectionElement) return;
+
+        $rootScope.filtersOpen = true;
+        if (section.label && !$rootScope.classic && !section.wasOpened) {
+          // Its filters have to be there first.
+          section.wasOpened = true;
+          $timeout(function () { $scope.revealFilter(filter); });
+          return;
+        }
 
         var opened = false;
         var children = sectionElement.children || [];
@@ -379,23 +561,26 @@
         }
 
         var item = findFilterElement(filter);
-        if (item) {
-          // Open collapsed ancestors (nested panels, custom filter groups).
-          for (var node = item.parentElement; node && node !== document.body; node = node.parentElement) {
-            if (node.classList.contains('collapse') && !node.classList.contains('in')) {
-              $(node).collapse('show');
-              opened = true;
-            }
+        if ((item || sectionElement).closest('.niche')) $rootScope.moreFilters = true;
+        // Open collapsed ancestors (PvE/Rumble tab, nested panels, custom filter groups).
+        for (var node = (item || sectionElement).parentElement; node && node !== document.body; node = node.parentElement) {
+          if (node.classList.contains('collapse') && !node.classList.contains('in')) {
+            $(node).collapse('show');
+            opened = true;
           }
+        }
+        if (item) {
           // An enabled matcher keeps its submatcher panel open, so reveal that too.
           var panels = item.querySelectorAll('.collapse');
           for (var i = 0; i < panels.length; i++) opened = showCollapse(panels[i]) || opened;
         }
 
-        var focus = item || (nestedId && document.getElementById(nestedId)) || sectionElement;
         var applyReveal = function () {
+          // A section without the selected kind of units (see missingAbility) stays closed.
+          var visibleItem = item && item.offsetParent ? item : null;
+          var focus = visibleItem || (nestedId && document.getElementById(nestedId)) || sectionElement;
           focus.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-          flashElement(focus, item ? 'filter-item-flash' : 'filter-section-flash');
+          flashElement(focus, visibleItem ? 'filter-item-flash' : 'filter-section-flash');
         };
         // Bootstrap animates collapse over ~350ms, so scrolling in the same tick
         // would measure the pre-animation layout and land at a stale offset.
@@ -411,6 +596,7 @@
             return;
           }
           $scope.activeFilters = computeActiveFilters(filters);
+          updateSearch();
         },
         true
       );
@@ -459,36 +645,26 @@
 
   app.controller(
     "SidebarCtrl",
-    function ($scope, $rootScope, $state, $stateParams, $timeout) {
-      $scope.availableClasses = window.availableClasses;
-      $scope.availableTags = window.availableTags;
+    function ($scope, $rootScope, $storage) {
+      var isRareClass = function (name) { return name === "Evolver" || name === "Booster"; };
+      $scope.moreClasses = window.availableClasses.filter(isRareClass);
+      $scope.mainClasses = window.availableClasses.filter(function (name) { return $rootScope.classic || !isRareClass(name); });
+      $scope.mainStars = $rootScope.classic ? [] : ['5', '5+', '6', '6+'];
+      $scope.moreStars = ['1', '2', '3', '4', '4+', '5', '5+', '6', '6+'].filter(function (stars) { return $scope.mainStars.indexOf(stars) < 0; });
+      $scope.showsClassOptions = function () {
+        var filters = $rootScope.filters;
+        return $rootScope.classic || filters.classes.length > 0 || filters.classInclusive || filters.noSingleClass;
+      };
+      $scope.sortTags = function (byColor) {
+        $scope.tagsByColor = byColor;
+        $scope.tagGroups = byColor ? CharUtils.groupByColor(window.availableTags) : CharUtils.groupByLetter(window.availableTags);
+        $storage.set('optc-tags-by-color', byColor);
+      };
+      $scope.sortTags(!$rootScope.classic && $storage.get('optc-tags-by-color', false));
       $scope.farmableOptions = window.farmableOptions;
       $scope.nonFarmableOptions = window.nonFarmableOptions;
       $scope.shops = window.shops;
       $scope.banners = window.banners;
-
-      $timeout(function () {
-        $scope.$watch(
-          "filters",
-          function (filters) {
-            if (
-              !$rootScope.filters ||
-              Object.keys($rootScope.filters).length === 0
-            )
-              return;
-            var data = jQuery.extend({}, $rootScope.filters);
-            var params = CharUtils.generateSearchParameters(
-              $state.params.query || '',
-              data
-            );
-            if ($rootScope.table) {
-              $rootScope.table.parameters = params;
-            }
-            if (!$scope.$$phase) $scope.$apply();
-          },
-          true
-        );
-      });
 
       $scope.clearFilters = function (resetUI) {
         if (!$rootScope.filters || Object.keys($rootScope.filters).length === 0) {
@@ -519,7 +695,8 @@
 
       $scope.toggleFilters = function () {
         var expand = !$rootScope.filters.toggle;
-        $("#leftContainer animate-collapse + div.collapse").collapse(
+        // Tabs show one panel at a time, so they keep their state.
+        $("#leftContainer animate-collapse + div.collapse").not($rootScope.classic ? ".filter-tabs-2 > * > .collapse" : ".filter-tab > .collapse").collapse(
           expand ? "show" : "hide"
         );
         $rootScope.filters.toggle = expand;
@@ -610,48 +787,11 @@
       $storage,
       $http
     ) {
-      // Fallback: If modal theme functions don't exist on rootScope (MainCtrl wasn't run), initialize them
-      if (!$rootScope.toggleModalTheme) {
-var themeCycle = ['light', 'frappe', 'macchiato', 'dark'];
-        var themeIcons = {
-          'dark': 'dark_mode',
-          'light': 'light_mode',
-          'frappe': 'brightness_medium',
-          'macchiato': 'nightlight_round'
-        };
-        $rootScope.modalTheme = $storage.get('optc-modal-theme', 'light');
-        document.documentElement.classList.add('modal-' + $rootScope.modalTheme);
-
-        $rootScope.toggleModalTheme = function() {
-          var modalCycle = ['light', 'frappe', 'macchiato', 'dark'];
-          var currentIndex = modalCycle.indexOf($rootScope.modalTheme);
-          var nextIndex = (currentIndex + 1) % modalCycle.length;
-          $rootScope.modalTheme = modalCycle[nextIndex];
-          $storage.set('optc-modal-theme', $rootScope.modalTheme);
-          document.documentElement.classList.remove('modal-dark', 'modal-light', 'modal-frappe', 'modal-macchiato');
-          document.documentElement.classList.add('modal-' + $rootScope.modalTheme);
-        };
-
-        $rootScope.getModalThemeIcon = function() {
-          return themeIcons[$rootScope.modalTheme] || 'light_mode';
-        };
-      }
-
-      // Expose to scope for template
-      $scope.modalTheme = $rootScope.modalTheme;
-      $scope.toggleModalTheme = $rootScope.toggleModalTheme;
-      $scope.getModalThemeIcon = $rootScope.getModalThemeIcon;
       $scope.characterLog = $rootScope.characterLog;
       $scope.checkLog = $rootScope.checkLog;
 
-      var rumbleRequest = {
-        method: "get",
-        url: "../common/data/rumble.json",
-        dataType: "json",
-        contentType: "application/json",
-      };
-
       $scope.rumble = undefined;
+      $scope.styleName = Utils.getStyleName;
 
       // data - use string ID for ById lookups
       var id = $stateParams.id;
@@ -691,10 +831,13 @@ var themeCycle = ['light', 'frappe', 'macchiato', 'dark'];
       $scope.farmableVersions = CharUtils.getFarmableVersions(Utils.searchEvolutionTree(id));
       $scope.displayFamily = $scope.families ? $scope.families.join(" & ") : "";
 
-      if (window.rumble[id]) {
+      var showRumble = function () {
+        if (!window.rumble[id]) return;
         $scope.rumble = window.rumble[id].character1 ? window.rumble[id].character1 : window.rumble[id];
         $scope.rumble2 = window.rumble[id].character2;
-      }
+      };
+      showRumble();
+      if (!CharUtils.rumbleLoaded) CharUtils.loadRumble().then(function () { $scope.$applyAsync(showRumble); });
 
       $scope.showAllRumbleLevels = false;
 
@@ -801,7 +944,7 @@ $scope.isSailorHybrid =
           Array.isArray($scope.details.special));
       $scope.isLLBSpecialStaged = [false, false, false, false, false];
       if ($scope.details && $scope.details.lLimit) {
-        for ([key, value] of Object.entries($scope.details.lLimit)) {
+        for (const [key, value] of Object.entries($scope.details.lLimit)) {
           $scope.isLLBSpecialStaged[key] =
             $scope.details.lLimit[key] &&
             $scope.details.lLimit[key].special &&
@@ -844,6 +987,96 @@ $scope.isSailorHybrid =
         return;
       });
 
+      if (!$rootScope.classic) addCharacterFrame();
+
+      // Data of the new design: the frame around the image, icons and cooldowns above the abilities.
+      function addCharacterFrame() {
+        var unit = $scope.unit;
+        var details = $scope.details || {};
+        var forms = $scope.dualunit ? [$scope.char1, $scope.char2] : [];
+        var name = Utils.splitUnitName(unit.name);
+        var differs = function (stage, other) {
+          return ["HP", "ATK", "RCV"].some(function (stat) { return unit[stage + stat] !== unit[other + stat]; });
+        };
+
+        $scope.stage = { llb: true };
+
+        $scope.frame = {
+          name: name[0],
+          subtitle: name[1],
+          image: Utils.getBigThumbnailUrl(unit.id, ".."),
+          forms: forms,
+          // VS units have no class of their own.
+          classOwners: unit.class ? [unit] : forms,
+          marks: [
+            { icon: "filter-dual", name: "Dual", section: "swap" },
+            // The game labels characters that can only support, no tag says so.
+            details.captain || details.special || details.sailor ?
+              { icon: "section-support-button", name: "Support", section: "support" } :
+              { icon: "card-supporter", name: "Supporter", section: "support" },
+            { icon: "card-super-tandem", name: "Super Tandem", section: "superTandem" },
+            { icon: "card-super-tandem-boost", name: "Super Tandem Boost", section: "superTandemBoost" },
+            { icon: "card-rush", name: "Rush", section: "rush" },
+            { icon: "card-final-tap", name: "Last Tap", section: "lastTap" }
+          ].filter(function (mark) {
+            var ability = details[mark.section];
+            return ability && ability.length !== 0; // a few units have an empty support list
+          }),
+          kind: getKind(details),
+          // `CharUtils.checkMatcher` appends texts without a name to the potentials.
+          potentials: [].concat(details.potential || []).filter(function (potential) { return potential.Name; })
+            .map(function (potential) {
+              return {
+                name: potential.Name,
+                icon: getPotentialIcon(potential.Name),
+                text: potential.Name.replace("Damage Limit Break:", "DMG"), // has no icon yet
+                level: potential.description.length
+              };
+            }),
+          // The stats of the last Limit Break, at the level of the unit without Level Limit Break.
+          stats: ["HP", "RCV", "ATK"].map(function (stat) {
+            return { name: stat, value: unit["limitex" + stat] || unit["max" + stat] };
+          }),
+          limitBreak: differs("limitex", "limit") ? "LB+" : differs("limit", "max") ? "LB" : "",
+          combo: unit.combo || forms.map(function (form) { return form.combo; }).join(" / "),
+          stars: "\u2605".repeat(parseInt(unit.stars, 10)),
+          plus: /\+$/.test(unit.stars),
+          // Staged specials list the cooldown of each stage in their text.
+          cooldowns: $scope.cooldown && !$scope.isSpecialStaged ? getCooldowns($scope.cooldown) : []
+        };
+
+        function getKind(details) {
+          if (details.VSSpecial) return { icon: "card-vs", name: "VS", section: "vsSpecial" };
+          if (!details.superSpecial) return null;
+          if (CharUtils.isExSuper(id)) return { icon: "card-ex-super", name: "EX Super", section: "superSpecial" };
+          // e.g. "transforms [STR] characters into Super [STR] characters", some say "to Super Shooter"
+          return /to Super \[/.test(JSON.stringify(details.superSpecial)) ?
+            { icon: "card-super-type", name: "Super Type", section: "superSpecial" } :
+            { icon: "card-super-class", name: "Super Class", section: "superSpecial" };
+        }
+
+        // Finds "[PSY] Damage Reduction" and "Reduce No Healing duration" under the names of the filters.
+        function getPotentialIcon(name) {
+          var icons = Object.assign({}, window.filterIcons.any, window.textIcons, {
+            "No Healing": "NHR", "Sailor Despair": "SDP", "Healing Reduction": "effect-healing-reduction",
+            "Ship Bind Resistance": "SHBD", "Super Tandem Boost": "STND", "Triple Special Activation": "DBS"
+          });
+          var key = name.replace(/^\[(\w+)\] (.+)/, "$2: $1").replace(/^Reduce | duration$/g, "");
+          return icons[key] || icons[key.split("/")[0]] || "";
+        }
+
+        function getCooldowns(cooldown) {
+          return [
+            { name: "", less: 0 },
+            { name: "LB", less: unit.limitCD },
+            { name: "LB+", less: unit.limitexCD }
+          ].filter(function (row, i, rows) {
+            return i === 0 || (row.less && row.less !== rows[i - 1].less);
+          }).map(function (row) {
+            return { name: row.name, turns: [].concat(cooldown).map(function (turns) { return turns - row.less; }).join(" \u2192 ") };
+          });
+        }
+      }
     }
   );
 
@@ -851,6 +1084,10 @@ $scope.isSailorHybrid =
     "ColumnsCtrl",
     function ($scope, $rootScope, $state, $stateParams, $storage) {
       $scope.columns = {
+        HP: false,
+        ATK: false,
+        RCV: false,
+        Sockets: false,
         "Limit Break HP": false,
         "Limit Break ATK": false,
         "Limit Break RCV": false,
@@ -873,6 +1110,8 @@ $scope.isSailorHybrid =
         "MAX EXP": false,
         "Limit Break Sockets": false,
       };
+
+      if ($rootScope.classic) delete $scope.columns.Sockets; // always visible there
 
       var additionalColumns = $storage.get("charColumns", []);
 

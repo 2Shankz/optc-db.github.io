@@ -1218,22 +1218,6 @@ body > .popover .popover-content {
 .popover-data .RAINBOW { background: linear-gradient(90deg,#fa8072,#ffd700,#90ee90,#87cefa, #da70d6); }
 .popover-data .G     { background: orange; }
 
-.block-icon:before, .tnd-icon:before {
-    font-style: normal;
-    font-weight: normal;
-    font-size: 11px;
-    position: relative;
-    top: 1px;
-}
-
-.block-icon:before {
-    content: "\e902";
-}
-
-.tnd-icon:before {
-    content: "\e903";
-}
-
 .mini-type {
     color: white;
     border-radius: 10px;

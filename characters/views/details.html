@@ -7,32 +7,102 @@
           <div class="modal-content animated rollIn">
             <div class="modal-header" ng-if="unit">
               <div class="header-buttons-left">
-                <div class="btn btn-default close-button" ui-sref="^" title="Close">
+                <button type="button" class="btn btn-default close-button" ui-sref="^" title="Close" aria-label="Close">
                   <span class="material-icons" style="font-size: 20px;">close</span>
-                </div>
+                </button>
                 <div class="btn btn-default back-button" ng-if="withButton" ng-click="onBackClick()">
                   <i class="material-icons">arrow_back</i>
                 </div>
               </div>
               <div class="header-title">{{::unit.name}}</div>
-              <div class="header-buttons-right">
-                <button class="btn btn-default modal-theme-btn header-theme-btn" ng-click="toggleModalTheme()" title="Toggle modal theme">
-                  <i class="material-icons">{{getModalThemeIcon()}}</i>
-                </button>
-              </div>
             </div>
             <div class="modal-header" ng-if="!unit" style="height: 50px;"></div>
 
-<div class="modal-body" id="modal-body-top">
+<div class="modal-body" id="modal-body-top" ng-class="{ 'rumble-first': $root.rumbleView && (rumble || details).festStats }">
             
+<!-- Frame around the image, like the Character Details of the game -->
+<section class="char-frame" id="card-details" ng-if="::!classic" ng-class="{ 'rumble-view': $root.rumbleView && (rumble || details).festStats }">
+    <div class="frame-art">
+        <!-- Images instead of backgrounds, which dark mode extensions tend to remove. -->
+        <div class="frame-image">
+            <img class="frame-backdrop" ng-src="{{::frame.image}}" alt="" />
+            <img ng-src="{{::frame.image}}" alt="{{::unit.name}}"
+                onerror="this.onerror = null; this.src = '../api/images/common/noimage.png'" />
+        </div>
+        <div class="frame-rumble" ng-if="$root.rumbleView && (rumble || details).festStats">
+            <div class="frame-stat"><span ng-bind-html="'style-' + (rumble || details).festStats.style | icon"></span><b>{{styleName((rumble || details).festStats.style)}}</b></div>
+            <div class="frame-stat" ng-if="rumble.festCost"><span>Cost</span><b>{{rumble.festCost}}</b></div>
+            <div class="frame-stat"><span>DEF</span><b>{{(rumble || details).festStats.def | number}}</b></div>
+            <div class="frame-stat"><span>SPD</span><b>{{(rumble || details).festStats.spd | number}}</b></div>
+        </div>
+        <div class="frame-classes">
+            <div ng-repeat="owner in ::frame.classOwners" ng-bind-html="::(owner.class | classLabels)"></div>
+        </div>
+        <div class="frame-marks">
+            <!-- Like the button of the game: the card shows the Pirate Rumble stats, and the Rumble cards come first. -->
+            <button type="button" class="frame-mode" ng-if="(rumble || details).festStats" ng-click="$root.rumbleView = !$root.rumbleView"
+                aria-label="{{$root.rumbleView ? 'Status' : 'Rumble Stats'}}"
+                ng-bind-html="($root.rumbleView ? 'card-status' : 'card-rumble-stats') | icon"></button>
+            <button type="button" class="frame-icon" ng-repeat="mark in ::frame.marks" title="{{::mark.name}}"
+                aria-label="{{::mark.name}}" scroll-to-section="card-{{::mark.section}}"><span
+                    ng-bind-html="::(mark.icon | icon)"></span></button>
+        </div>
+        <div class="frame-actions">
+            <!-- Only this button opens the image, so a tap next to something else does not leave the page. -->
+            <button type="button" class="frame-full" ng-click="openBigThumbTab(unit.id)" title="Open the full image"
+                aria-label="Open the full image"><i class="material-icons">open_in_full</i></button>
+            <label class="frame-log">
+                <input type="checkbox" ng-model="characterLog[id]" ng-change="checkLog()" />
+                In Character Log
+            </label>
+        </div>
+        <div class="frame-potentials">
+            <button type="button" class="frame-icon" ng-repeat="potential in ::frame.potentials" title="{{::potential.name}}"
+                aria-label="{{::potential.name}}" scroll-to-section="card-potential"><span ng-if="::potential.icon"
+                    ng-bind-html="::(potential.icon | icon)"></span><span class="frame-no-icon"
+                    ng-if="::!potential.icon">{{::potential.text}}</span><small>{{::potential.level}}</small></button>
+        </div>
+    </div>
+    <div class="frame-plate">
+        <span class="frame-number">No. {{::id}}</span>
+        <div class="frame-name">
+            <small ng-if="::frame.subtitle">{{::frame.subtitle}}</small>
+            <strong>{{::frame.name}}</strong>
+        </div>
+        <button type="button" class="frame-kind" ng-if="::frame.kind" title="{{::frame.kind.name}}"
+            aria-label="{{::frame.kind.name}}" scroll-to-section="card-{{::frame.kind.section}}" ng-bind-html="::(frame.kind.icon | icon)"></button>
+        <div class="frame-cost"><small>Cost</small>{{::unit.cost}}</div>
+    </div>
+    <div class="frame-stats">
+        <div class="slot small" decorate-slot uid="unit.id"></div>
+        <div class="frame-level">
+            <span>Lv</span> <b>{{::unit.maxLevel}}</b> <b ng-if="::frame.limitBreak" title="Stats with Limit Break">{{::frame.limitBreak}}</b>
+        </div>
+        <div class="frame-stat" ng-repeat="stat in ::frame.stats"><span>{{::stat.name}}</span><b>{{::stat.value | number}}</b></div>
+        <div class="frame-stat"><span>CMB</span><b>{{::frame.combo}}</b></div>
+        <div class="frame-rarity"><span>Rarity</span><b role="img" aria-label="{{::unit.stars}} stars" title="{{::unit.stars}}">{{::frame.stars}}<i
+                    ng-if="::frame.plus">+</i></b></div>
+    </div>
+    <!-- Dual and VS: type, classes, combo and tags of each character -->
+    <div class="frame-form" ng-repeat="form in ::frame.forms">
+        <div><span ng-bind-html="::(form.type | decorate)"></span> <strong>{{::form.name}}</strong> <span
+                ng-bind-html="::(form.class | classLabels)"></span> <span>CMB {{::form.combo}}</span></div>
+        <div class="frame-tags" ng-if="::getTagsForUnit(form).length"><span class="badge" ng-repeat="tag in ::getTagsForUnit(form)"
+                ng-class="::getCategoryClass(tag)">{{::tag}}</span></div>
+    </div>
+    <div class="frame-tags" ng-if="::!dualunit && getTagsForUnit(unit).length"><span class="badge"
+            ng-repeat="tag in ::getTagsForUnit(unit)" ng-class="::getCategoryClass(tag)">{{::tag}}</span></div>
+</section>
+
             <div
+            ng-if="::classic"
             ng-click="openBigThumbTab(unit.id)"
             class="slot responsive"
             decorate-slot
             big="true"
             uid="unit.id"
           ></div>
-            <div style="margin: 15px 0 5px 0; text-align: center;">
+            <div style="margin: 15px 0 5px 0; text-align: center;" ng-if="::classic">
               <label>
                 <input
                   type="checkbox"
@@ -43,7 +113,7 @@
               </label>
             </div>
 
-          <details-card title="Details" section-id="details">
+          <details-card title="Details" section-id="details" ng-if="::classic">
             <div class="panel panel-default stats-pane panel-x-scroll">
               <table class="table">
                 <thead>
@@ -114,7 +184,13 @@
             </div>
           </details-card>
 
+<!-- The new design puts Stats last and shows one stage at a time, see css/details.css -->
+<div class="ability-cards" ng-class="{ 'show-llb': stage.llb }">
                       <details-card title="Stats" section-id="stats" ng-hide="hidden.stats">
+<div class="stats-extra" ng-if="::!classic">
+    <span>Max EXP {{::unit.maxEXP | number}}</span>
+    <span>Sockets {{::unit.sockets}}<span ng-if="::unit.sockets !== unit.limitexSocket"> → {{::unit.limitexSocket}}</span></span>
+</div>
 
                             <div class="panel panel-default panel-x-scroll">
                                 <table class="table table-striped table-bordered">
@@ -191,15 +267,21 @@
 
                     <!-- Captain -->
 <details-card title="Captain" section-id="captain" ng-hide="hidden.abilities" ng-if="details.captain">
+<div class="ability-bar" ng-if="::!classic">
+    <div class="stage-switch" role="group" aria-label="Stage of the ability" ng-if="::(details.captain.llbbase || details.captain.llbcharacter1)">
+        <button type="button" ng-class="{ active: !stage.llb }" aria-pressed="{{!stage.llb}}" ng-click="stage.llb = false">Base</button>
+        <button type="button" ng-class="{ active: stage.llb }" aria-pressed="{{stage.llb}}" ng-click="stage.llb = true">Level Limit Break</button>
+    </div>
+</div>
                       <div class="panel panel-default">
                         <table class="table table-striped-column abilities">
                             <tbody>
-                                <tr ng-if="details.lLimit[2].captain">
+                                <tr class="stage-names" ng-if="details.lLimit[2].captain">
                                     <td style="width: 50%"><strong>Base</strong></td>
                                     <td style="width: 50%"><strong>Level Limit Break</strong></td>
                                 </tr>
                                 <tr>
-                                    <td colspan="{{details.captain.llbbase || details.captain.llbcharacter1 ? 1 : 2}}">
+                                    <td class="stage-base" colspan="{{details.captain.llbbase || details.captain.llbcharacter1 ? 1 : 2}}">
                                         <!-- same captain ability -->
                                         <div ng-if="!isCaptainHybrid" ng-bind-html="details.captain | decorate"></div>
                                         <!-- different captain abilities -->
@@ -240,7 +322,7 @@
                                         <span class="notes" ng-if="details.captainNotes"
                                             ng-bind-html="details.captainNotes | notes | decorate"></span>
                                     </td>
-                                    <td
+                                    <td class="stage-llb"
                                         ng-if="isCaptainHybrid && (details.captain.llbbase || details.captain.llbcharacter1)">
                                         <div ng-if="isCaptainHybrid">
                                             <span class="badge badge-base" ng-show="details.captain.llbbase">LLB Base
@@ -282,15 +364,23 @@
 
                     <!-- Special -->
 <details-card title="Special" section-id="special" ng-hide="hidden.abilities" ng-if="details.special">
+<div class="ability-bar" ng-if="::!classic">
+    <div class="ability-turns" ng-if="::frame.cooldowns.length"><small>Turns</small> <span
+            ng-repeat="cooldown in ::frame.cooldowns"><small>{{::cooldown.name}}</small> {{::cooldown.turns}}</span></div>
+    <div class="stage-switch" role="group" aria-label="Stage of the ability" ng-if="::(details.special.llbbase || details.special.llbcharacter1)">
+        <button type="button" ng-class="{ active: !stage.llb }" aria-pressed="{{!stage.llb}}" ng-click="stage.llb = false">Base</button>
+        <button type="button" ng-class="{ active: stage.llb }" aria-pressed="{{stage.llb}}" ng-click="stage.llb = true">Level Limit Break</button>
+    </div>
+</div>
                     <div class="panel panel-default">
                         <table class="table table-striped-column abilities">
                             <tbody>
-                                <tr ng-if="details.lLimit[1].special || details.lLimit[2].special || details.lLimit[4].special">
+                                <tr class="stage-names" ng-if="details.lLimit[1].special || details.lLimit[2].special || details.lLimit[4].special">
                                     <td style="width: 50%"><strong>Base</strong></td>
                                     <td style="width: 50%"><strong>Level Limit Break</strong></td>
                                 </tr>
                                 <tr>
-                                    <td colspan="{{details.special.llbbase || details.special.llbcharacter1 ? 1 : 2}}">
+                                    <td class="stage-base" colspan="{{details.special.llbbase || details.special.llbcharacter1 ? 1 : 2}}">
                                         <strong class="specialName"
                                             ng-if="details.specialName">{{::details.specialName}}</strong>
                                         <!-- same special, no stages -->
@@ -353,7 +443,7 @@
                                         <span class="notes" ng-if="details.specialNotes"
                                             ng-bind-html="details.specialNotes | notes | decorate"></span>
                                     </td>
-                                    <td ng-if="details.special.llbbase || details.special.llbcharacter1">
+                                    <td class="stage-llb" ng-if="details.special.llbbase || details.special.llbcharacter1">
                                         <strong class="specialName"
                                             ng-if="details.specialName">{{::details.specialName}}</strong>
                                         <!-- different specials -->
@@ -403,7 +493,7 @@
                                             ng-bind-html="details.specialNotes | notes | decorate"></span>
                                     </td>
                                 </tr>
-                                <tr ng-if="cooldown && !isSpecialStaged && !isCooldownHybrid">
+                                <tr class="cooldown-row" ng-if="cooldown && !isSpecialStaged && !isCooldownHybrid">
                                     <td width="5%">Cooldown <span ng-if="unit.limitCD != 0"><br>CD + LB</span><span
                                             ng-if="unit.limitexCD != 0 && unit.limitCD != unit.limitexCD"><br>CD +
                                             LB+</span></td>
@@ -466,6 +556,8 @@
                         </table>
                     </div>
                 </details-card>
+
+</div>
 
                     <!-- Super Special -->
 <details-card title="Super Special" section-id="superSpecial" ng-hide="hidden.abilities" ng-if="details.superSpecial">
@@ -729,9 +821,13 @@
                                     <div ng-repeat="stage in details.support track by $index">
                                         <strong>Supported Characters:</strong> <span
                                             ng-bind-html="stage.Characters | decorate"></span>
-                                        <div ng-repeat="item in stage.description track by $index"><strong>Lv.
-                                                {{::$index + 1}}:</strong>
-                                            <span ng-bind-html="item | decorate"></span><br>
+                                        <!-- The highest level, the ones before it on request. -->
+                                        <button type="button" class="btn btn-default btn-sm query-button" ng-show="stage.description.length > 1"
+                                            ng-click="allLevels = !allLevels" aria-expanded="{{!!allLevels}}"><i class="material-icons levels-icon">expand_more</i>
+                                            Lv. 1 to {{stage.description.length - 1}}</button>
+                                        <div class="ability-level" ng-repeat="item in stage.description track by $index" ng-if="$last || allLevels">
+                                            <strong>Lv. {{::$index + 1}}:</strong>
+                                            <div><div ng-repeat="sentence in item | sentences track by $index" ng-bind-html="sentence | decorate:unit"></div></div>
                                         </div>
                                         <add-support-query criteria="stage.Characters"
                                             excluded-families="families"></add-support-query>
@@ -954,10 +1050,10 @@
                                             </span>
                                             <div ng-if="stage.rResilience" class="badge badge-slevel">Rumble Resilience</div><br ng-if="stage.rResilience"><div ng-if="stage.rResilience" ng-repeat="item in rumble.festResistance.llbbase"><span ng-bind-html="item | decorate"></span></div>
                                             <div ng-if="stage.rAbility" class="badge badge-slevel">Rumble Ability</div><br ng-if="stage.rAbility"><div ng-if="stage.rAbility" ng-repeat="item in rumble.festAbility.llbbase[rumble.festAbility.llbbase.length-1]"><span ng-bind-html="item | decorate"></span></div>
-                                            <div ng-if="stage.rSpecial" class="badge badge-slevel">Rumble Special</div><br ng-if="stage.rSpecial"><div ng-if="stage.rSpecial" ng-repeat="item in rumble.festSpecial.llbbase.descriptions[rumble.festSpecial.llbbase.descriptions.length-1]"><span ng-bind-html="item | decorate"></span></div>
-                                            <div ng-if="stage.rSuperSpecial" class="badge badge-slevel">Rumble Super Special</div><br ng-if="stage.rSuperSpecial"><div ng-if="stage.rSuperSpecial" ng-repeat="item in rumble.festSuperSpecial.llbbase.description"><span ng-bind-html="item | decorate"></span></div>
+                                            <div ng-if="stage.rSpecial" class="badge badge-slevel">Rumble Special</div><br ng-if="stage.rSpecial"><div ng-if="stage.rSpecial" ng-repeat="item in rumble.festSpecial.llbbase.descriptions[rumble.festSpecial.llbbase.descriptions.length-1] track by $index"><span ng-bind-html="item | decorate"></span></div>
+                                            <div ng-if="stage.rSuperSpecial" class="badge badge-slevel">Rumble Super Special</div><br ng-if="stage.rSuperSpecial"><div ng-if="stage.rSuperSpecial" ng-repeat="item in rumble.festSuperSpecial.llbbase.description track by $index"><span ng-bind-html="item | decorate"></span></div>
                                             <div ng-if="stage.gpAbility" class="badge badge-slevel">Grand Party Abilty</div><br ng-if="stage.gpAbility"><div ng-if="stage.gpAbility" ng-repeat="item in rumble.festGPAbility.llbbase[rumble.festGPAbility.llbbase.length-1]"><span ng-bind-html="item | decorate"></span></div>
-                                            <div ng-if="stage.gpSpecial" class="badge badge-slevel">Grand Party Special</div><br ng-if="stage.gpSpecial"><div ng-if="stage.gpSpecial" ng-repeat="item in rumble.festGPSpecial.llbbase.descriptions[rumble.festGPSpecial.llbbase.descriptions.length-1]"><span ng-bind-html="item | decorate"></span></div>
+                                            <div ng-if="stage.gpSpecial" class="badge badge-slevel">Grand Party Special</div><br ng-if="stage.gpSpecial"><div ng-if="stage.gpSpecial" ng-repeat="item in rumble.festGPSpecial.llbbase.descriptions[rumble.festGPSpecial.llbbase.descriptions.length-1] track by $index"><span ng-bind-html="item | decorate"></span></div>
                                             <br ng-if="$index != 4">
                                         </div>
                                         <div ng-repeat="x in [].constructor(5) track by $index" ng-if="!details.lLimit">
@@ -981,7 +1077,7 @@
                          - rumble.* (primary - more detailed data)
                          - details.* (fallback - less detailed data)
                          ========================================================================== -->
-                    <details-card title="Pirate Rumble" section-id="rumble" ng-hide="hidden.abilities" 
+                    <details-card title="Pirate Rumble" section-id="rumble" open-when="$root.rumbleView" ng-hide="hidden.abilities" 
                         ng-if="rumble || (!rumble && (details.festAttackPattern || details.festAttackTarget || details.festResistance || details.festAbility || details.festSpecial || details.festSuperSpecial))">
                         <div class="panel panel-default">
                             
@@ -1311,19 +1407,24 @@
                                     
                                     <!-- Rumble Ability -->
                                     <tr ng-if="details.festAbility">
-                                        <td width="5%">Rumble Ability</td>
+                                        <td width="5%">
+                                            Rumble Ability
+                                            <label style="font-weight: normal; display: block; margin-top: 4px; font-size: 0.8em; text-align: center;">
+                                                <input type="checkbox" ng-model="showAllRumbleLevels"> All Levels
+                                            </label>
+                                        </td>
                                         <td ng-if="!details.festAbility.hasOwnProperty('base')">
-                                            <div ng-repeat="item in details.festAbility track by $index">
+                                            <div ng-repeat="item in details.festAbility track by $index" ng-if="$last || showAllRumbleLevels">
                                                 <strong>Lv. {{$index + 1}}:</strong> <span ng-bind-html="item | decorate"></span><br>
                                             </div>
                                         </td>
                                         <td ng-if="details.festAbility.hasOwnProperty('base')">
-                                            <div ng-repeat="item in details.festAbility.base track by $index">
+                                            <div ng-repeat="item in details.festAbility.base track by $index" ng-if="$last || showAllRumbleLevels">
                                                 <strong>Lv. {{$index + 1}}:</strong> <span ng-bind-html="item | decorate"></span><br>
                                             </div>
                                         </td>
                                         <td ng-if="details.festAbility.hasOwnProperty('llbbase')">
-                                            <div ng-repeat="item in details.festAbility.llbbase track by $index">
+                                            <div ng-repeat="item in details.festAbility.llbbase track by $index" ng-if="$last || showAllRumbleLevels">
                                                 <strong>Lv. {{$index + 1}}:</strong> <span ng-bind-html="item | decorate"></span><br>
                                             </div>
                                         </td>
@@ -1331,19 +1432,24 @@
                                     
                                     <!-- Rumble Special -->
                                     <tr ng-if="details.festSpecial">
-                                        <td width="5%">Rumble Special</td>
+                                        <td width="5%">
+                                            Rumble Special
+                                            <label style="font-weight: normal; display: block; margin-top: 4px; font-size: 0.8em; text-align: center;">
+                                                <input type="checkbox" ng-model="showAllRumbleLevels"> All Levels
+                                            </label>
+                                        </td>
                                         <td ng-if="!details.festSpecial.hasOwnProperty('base')">
-                                            <div ng-repeat="item in details.festSpecial track by $index">
+                                            <div ng-repeat="item in details.festSpecial track by $index" ng-if="$last || showAllRumbleLevels">
                                                 <strong>Lv. {{$index + 1}}: [{{item.cooldown}} seconds]</strong> <span ng-bind-html="item.description | decorate"></span><br>
                                             </div>
                                         </td>
                                         <td ng-if="details.festSpecial.hasOwnProperty('base')">
-                                            <div ng-repeat="item in details.festSpecial.base track by $index">
+                                            <div ng-repeat="item in details.festSpecial.base track by $index" ng-if="$last || showAllRumbleLevels">
                                                 <strong>Lv. {{$index + 1}}: [{{item.cooldown}} seconds]</strong> <span ng-bind-html="item.description | decorate"></span><br>
                                             </div>
                                         </td>
                                         <td ng-if="details.festSpecial.hasOwnProperty('llbbase')">
-                                            <div ng-repeat="item in details.festSpecial.llbbase track by $index">
+                                            <div ng-repeat="item in details.festSpecial.llbbase track by $index" ng-if="$last || showAllRumbleLevels">
                                                 <strong>Lv. {{$index + 1}}: [{{item.cooldown}} seconds]</strong> <span ng-bind-html="item.description | decorate"></span><br>
                                             </div>
                                         </td>
@@ -1787,10 +1893,6 @@
 </div>
 
 <div class="quick-nav">
-<button class="btn btn-default modal-theme-btn" ng-click="toggleModalTheme()" title="Toggle modal theme">
-    <i class="material-icons">{{getModalThemeIcon()}}</i>
-</button>
-<div class="quick-nav-sep"></div>
 <button class="btn btn-default" title="Details" scroll-to-section="modal-body-top">
 <i class="material-icons">arrow_upward</i>
 </button>
