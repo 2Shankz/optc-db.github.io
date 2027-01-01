@@ -12,7 +12,8 @@
 		$rootScope,
 		$timeout,
 		$state,
-		$compile
+		$compile,
+		$storage
 	) {
 		return {
 			restrict: "E",
@@ -21,8 +22,91 @@
 			link: function (scope, element, attrs) {
                 scope.characterLog = $rootScope.characterLog;
                 scope.checkLog = $rootScope.checkLog;
+				var classic = $rootScope.classic;
+				var showsSockets = classic || $storage.get('charColumns', []).includes('Sockets');
+				var phone = window.matchMedia('(max-width: 768px)');
+				var showsCards = function() { return phone.matches && !classic; };
+				// The open filter tab decides whether the table shows PvE or Rumble.
+				var rumbleView = false;
+
+				// "+N" for what has no room, with the names in its title.
+				var getRest = function(titles) {
+					return titles.length ? '<span title="' + titles.join('\n') + '">+' + titles.length + '</span>' : '';
+				};
+
+				var getIconList = function(icons, max) {
+					var shown = icons.length > max ? icons.slice(0, max - 1) : icons;
+					return '<div class="ability-icons">' + shown.map(function(item) {
+						return '<span title="' + item.title + '">' + (item.icon ? Utils.getIcon(item.icon) + '<span class="icon-name">' + item.title + '</span>' : item.text) + '</span>';
+					}).join('') + getRest(icons.slice(shown.length).map(function(item) { return item.title; })) + '</div>';
+				};
+
+				var getTypeLabels = function(types) {
+					return types ? '<div class="cell-labels">' + types.split(',').map(function(type) {
+						return '<span class="type-label cell-' + type + '">' + Utils.getIcon('type-' + type) + '<span class="icon-name">' + type + '</span></span>';
+					}).join('') + '</div>' : '';
+				};
+
+				var getClassLabels = function(classes) {
+					return classes ? '<div class="cell-labels">' + Utils.getClassLabels(classes.split('\n')) + '</div>' : '';
+				};
+
+				var getStyleIcon = function(style) {
+					// There is no icon for BAL.
+					return '<span title="' + style + '">' + (style === 'BAL' ? style : Utils.getIcon('style-' + style) + '<span class="icon-name">' + style + '</span>') + '</span>';
+				};
+
+				// Phones show a card per unit instead of columns, with the chosen additional columns at its end.
+				var getFacts = function(data, dtColumns) {
+					return '<div class="unit-facts icons-only">' + getTypeLabels(data.col2) + getClassLabels(data.col3) +
+						(!rumbleView ? '<span>' + data.col6 + '★</span>' + (showsSockets ? '<span>Sockets ' + data.col5 + '</span>' : '') :
+							data.style ? getStyleIcon(data.style) + '<span>SPD ' + data.spd + '</span><span>DEF ' + data.def + '</span>' : '') +
+						dtColumns.slice(7, -1).map(function(col, i) {
+							return '<span>' + col.title + ' ' + data['col' + (i + 7)] + '</span>';
+						}).join('') + '</div>';
+				};
+
+				// The tags fit next to the facts unless there are additional ones.
+				var getFactsAndTags = function(id, data, dtColumns, width) {
+					if (rumbleView || showsSockets || dtColumns.length > 8) return getFacts(data, dtColumns) + getTagList(id, width);
+					var icons = (data.col2 || '').split(',').length + (data.col3 || '').split('\n').length;
+					return '<div class="unit-line">' + getFacts(data, dtColumns) + getTagList(id, width - icons * 19 - 48) + '</div>';
+				};
+
+				// One line of tags. About 5px per letter, a wrong guess only shortens the pills.
+				var getTagList = function(id, width) {
+					var tags = Utils.getUnitTags(id);
+					var shown = tags.filter(function(tag, i) {
+						width -= tag.length * 5 + 13;
+						return i === 0 || width > 0;
+					});
+					return tags.length ? '<div class="unit-tags">' + shown.map(function(tag) {
+						return '<span class="unit-tag ' + Utils.getTagClass(tag) + '" title="' + tag + '">' + tag + '</span>';
+					}).join('') + getRest(tags.slice(shown.length)) + '</div>' : '';
+				};
+
+				// Display only: in the row data they would shift the positions of the other columns.
+				var getAbilityColumn = function(title, iconsPerLine, getIcons) {
+					var cache = {};
+					return {
+						title: title,
+						field: title.toLowerCase(),
+						headerSort: false,
+						headerTooltip: true,
+						vertAlign: 'middle',
+						cssClass: 'icons-only',
+						widthGrow: 1,
+						minWidth: iconsPerLine * 25 + 9,
+						formatter: function(cell) {
+							var id = parseInt(cell.getData().col0, 10);
+							if (!(id in cache)) cache[id] = window.details[id] ? getIconList(getIcons(id), 2 * iconsPerLine) : '';
+							return cache[id];
+						}
+					};
+				};
+
 				var convertColumns = function(dtColumns) {
-					return dtColumns.map(function(col, index) {
+					var columns = dtColumns.map(function(col, index) {
 						var tabCol = {
 							title: col.title,
 							field: "col" + index,
@@ -41,20 +125,30 @@
 							tabCol.width = 50;
 							tabCol.minWidth = 50;
 						} else if (index === 1) {
-							tabCol.widthGrow = 1;
+							tabCol.widthGrow = 2;
 							tabCol.minWidth = 220;
-							tabCol.formatter = "textarea";
-						} else if (index === 2 || index === 3 || index === 8 || index === 10) {
-							tabCol.width = 80;
-							tabCol.minWidth = 70;
-						} else if (index >= 4 && index <= 7) {
-							tabCol.width = 60;
+						} else if (index === 2) {
+							tabCol.width = classic ? 80 : 56;
+							tabCol.minWidth = 50;
+							tabCol.cssClass = 'icons-only';
+						} else if (index === 3) {
+							tabCol.width = classic ? 90 : 64;
+							tabCol.minWidth = 60;
+							tabCol.cssClass = 'icons-only';
+						} else if (index === 4) {
+							tabCol.width = 56;
 							tabCol.minWidth = 55;
-						} else if (index === 9) {
-							tabCol.width = 100;
-							tabCol.minWidth = 90;
+						} else if (index === 5) {
+							tabCol.width = 74;
+							tabCol.minWidth = 70;
+						} else if (index === 6) {
+							tabCol.width = 58;
+							tabCol.minWidth = 55;
+						} else if (index === dtColumns.length - 1) {
+							tabCol.width = 40;
+							tabCol.minWidth = 40;
 						} else {
-							tabCol.width = 90;
+							tabCol.width = 74;
 							tabCol.minWidth = 70;
 						}
 						
@@ -75,24 +169,43 @@
 									var name = data.col1 || "";
 									var paths = (window.Utils && window.Utils.getThumbnailUrl) ? window.Utils.getThumbnailUrl(id, "..") : { glo: "../api/images/common/noimage.png", jap: "../api/images/common/noimage.png" };
 									var noimage = "../api/images/common/noimage.png";
-									return '<img class="slot small" src="' + paths.glo + 
+									var parts = Utils.splitUnitName(name);
+									cell.getElement().title = name;
+									var image = '<img class="slot small" src="' + paths.glo + 
 								       '" onerror="this.onerror=null; this.src=\'' + paths.jap + 
-								       '\'; this.onerror=function(){this.src=\'' + noimage + '\'};" style="width:40px;height:40px;vertical-align:middle;margin-right:8px;border-radius:4px;">' +
-								       name;
+								       '\'; this.onerror=function(){this.src=\'' + noimage + '\'};"';
+									if (classic) return image + ' style="width:40px;height:40px;vertical-align:middle;margin-right:8px;border-radius:4px;">' + name;
+									var width = cell.getColumn().getWidth();
+									var start = '<div class="unit-name">' + image + '><div><div class="unit-name-main"><span>' + parts[0] + '</span>';
+									// The widths next to the column are for thumbnail, padding and "+N".
+									if (!showsCards()) {
+										return start + '</div>' + (parts[1] ? '<div class="unit-name-sub">' + parts[1] + '</div>' : '') +
+											getTagList(id, width - 76) + '</div></div>';
+									}
+									var cost = rumbleView ? data.rumbleCost : data.col4;
+									return start + '<span class="unit-id">' + id + '</span></div>' +
+										'<div class="unit-name-sub"><span>' + (parts[1] || '') + '</span>' + (cost ? '<span class="unit-id">Cost ' + cost + '</span>' : '') + '</div>' +
+										getFactsAndTags(id, data, dtColumns, width - 88) + '</div></div>';
 								} catch (e) {
 									var data = cell.getRow().getData();
 									return '<span>' + (data.col1 || "") + '</span>';
 								}
 							};
-							tabCol.cellClick = function(e, cell) {
-								var id = parseInt(cell.getData().col0, 10);
-								var query = $rootScope.table && $rootScope.table.parameters && $rootScope.table.parameters.query || '';
-								$state.go(".", { query: query }, { notify: false });
-								$state.go("main.search.view", { id: id, previous: [] });
+						}
+						
+						if (index === 0) {
+							// Units that only Global had got IDs far above the others, but none is newer than 2022.
+							// They stay at the end in both directions, so the newest units come first.
+							var isGlobalOnly = function(id) { return id >= 5013 && id <= 5056; };
+							tabCol.sorter = function(a, b, aRow, bRow, column, dir) {
+								a = parseInt(a, 10);
+								b = parseInt(b, 10);
+								if (isGlobalOnly(a) === isGlobalOnly(b)) return a - b;
+								return isGlobalOnly(a) === (dir === 'asc') ? 1 : -1;
 							};
 						}
 						
-						if (index === 9) {
+						if (index === 6) {
 							tabCol.sorter = function(a, b, aRow, bRow, column, dir, sorterParams) {
 								var parseStars = function(v) {
 									if (v === "4+") return 4.5;
@@ -102,50 +215,77 @@
 								};
 								return parseStars(a) - parseStars(b);
 							};
-							tabCol.formatter = function(cell, formatterParams, onRendered) {
-								var stars = cell.getValue();
-								var isPlus = typeof stars === 'string' && stars.indexOf('+') > -1;
-								var starCount = parseInt(stars, 10) || 0;
-								// Plus units show only filled stars plus "+"; base units always show six.
-								var total = isPlus ? starCount : 6;
-                                var html = '';
-                                for (var i = 0; i < total; i++) {
-                                    html += i < starCount ? '<i class="material-icons star-filled">star</i>' : '<i class="material-icons star-empty">star_border</i>';
-                                }
-								if (isPlus) html += '<span class="star-filled">+</span>';
-								return html;
-							};
 						}
 						
 						if (index === 2) {
-							tabCol.formatter = function(cell, formatterParams, onRendered) {
+							tabCol.formatter = function(cell) {
 								var type = cell.getValue();
-								if (type && type.indexOf('/') > -1) {
-									var types = type.split('/');
-									return '<span class="cell-' + types[0] + '">' + types[0] + '</span>/<span class="cell-' + types[1] + '">' + types[1] + '</span>';
-								}
-								if (type && type.indexOf(',') > -1) {
-									var types = type.split(',');
-									return '<span class="cell-' + types[0].trim() + '">' + types[0].trim() + '</span>, <span class="cell-' + types[1].trim() + '">' + types[1].trim() + '</span>';
-								}
-								return type ? '<span class="cell-' + type + '">' + type + '</span>' : '';
+								cell.getElement().title = type ? type.replace(',', ', ') : '';
+								return getTypeLabels(type);
 							};
 						}
 						
 						if (index === 3) {
-							tabCol.formatter = function(cell, formatterParams, onRendered) {
+							tabCol.formatter = function(cell) {
 								var cls = cell.getValue();
-								if (cls && cls.indexOf(',') > -1) {
-									var classes = cls.split(',');
-									var lastTwo = classes.slice(-2);
-									return '<span class="cell-' + lastTwo[0].trim() + '">' + lastTwo[0].trim() + '</span><br><span class="cell-' + lastTwo[1].trim() + '">' + lastTwo[1].trim() + '</span>';
-								}
-								return cls || '';
+								cell.getElement().title = cls ? cls.replace('\n', ', ') : '';
+								return getClassLabels(cls);
 							};
 						}
 						
 						return tabCol;
 					});
+					if (classic) {
+						// HP, ATK and RCV come first among the additional columns and used to be behind the class.
+						columns.splice.apply(columns, [4, 0].concat(columns.splice(7, 3)));
+						return columns;
+					}
+
+					// Hidden columns can still be sorted.
+					columns[5].visible = showsSockets;
+					if (rumbleView) columns.slice(4, 7).forEach(function(col) { col.visible = false; });
+					columns.splice.apply(columns, [-1, 0].concat(CharUtils.rumbleColumns.map(function(col) {
+						return {
+							title: col.title,
+							field: col.field,
+							headerTooltip: 'Rumble ' + col.title,
+							vertAlign: 'middle',
+							width: 58,
+							visible: rumbleView,
+							cssClass: 'icons-only',
+							formatter: col.field === 'style' ? function(cell) { return cell.getValue() ? getStyleIcon(cell.getValue()) : ''; } : 'plaintext'
+						};
+					})));
+
+					if (showsCards()) {
+						// The details have the checkbox of the Character Log as well.
+						columns.forEach(function(col, index) {
+							col.visible = index === 1;
+						});
+					} else if (rumbleView) {
+						columns.splice(-1, 0,
+							getAbilityColumn('Ability', 4, function(id) { return Utils.getAbilityIcons(id, 'rumbleAbility'); }),
+							getAbilityColumn('Special', 4, function(id) { return Utils.getAbilityIcons(id, 'rumbleSpecial'); }),
+							getAbilityColumn('Resistance', 4, function(id) { return Utils.getAbilityIcons(id, 'rumbleResistance'); })
+						);
+					} else {
+						// Additional columns take their room from these two.
+						var iconsPerLine = dtColumns.length > 8 ? 4 : 6;
+						columns.splice(-1, 0,
+							getAbilityColumn('Special', iconsPerLine, function(id) { return Utils.getAbilityIcons(id, 'special'); }),
+							getAbilityColumn('Captain', iconsPerLine, function(id) { return Utils.getAbilityIcons(id, 'captain'); })
+						);
+					}
+					columns.unshift({
+						title: 'To Crew',
+						field: 'crewAdd',
+						width: showsCards() ? 48 : 76,
+						headerSort: false,
+						vertAlign: 'middle',
+						cssClass: 'crew-add',
+						formatter: function() { return '<button type="button" title="Add to crew" aria-label="Add to crew">' + Utils.getIcon('crew-add') + '</button>'; }
+					});
+					return columns;
 				};
 				
 				var transformData = function(data) {
@@ -155,14 +295,16 @@
 						row.forEach(function(val, idx) {
 							newRow["col" + idx] = val;
 						});
-						return newRow;
+						return Object.assign(newRow, CharUtils.getRumbleStats(parseInt(row[0], 10)));
 					});
 				};
 				
+				var displayed = scope.table.data;
 				window.charTable = new Tabulator("#tabulator-table", {
-					data: transformData(scope.table.data),
+					data: transformData(displayed),
 					layout: "fitColumns",
 					maxHeight: "100%",
+					renderVerticalBuffer: 240, // Keep a few extra rows of icons ready while scrolling.
 					persistentLayout: false,
 					persistentSort: true,
 					initialSort: [{ column: "col0", dir: "desc" }],
@@ -186,6 +328,7 @@
 
 						var wrapper = document.createElement('label');
 						wrapper.className = 'checkbox-cl';
+						wrapper.title = 'In Character Log';
 						checkbox = document.createElement('input');
 						checkbox.type = 'checkbox';
 						checkbox.dataset.id = id;
@@ -234,22 +377,54 @@
 					},
 				});
 				
-				scope.table.refresh = function() {
-					$rootScope.$emit("table.refresh");
-					$timeout(function() {
-						window.charTable.setData(transformData(scope.table.data));
+				window.charTable.on('rowClick', function(e, row) {
+					// The last column has the checkbox of the Character Log. Selecting text ends with a click as well.
+					if (row.getCells().pop().getElement().contains(e.target) || String(window.getSelection())) return;
+					var id = parseInt(row.getData().col0, 10);
+					if (e.target.closest('.crew-add')) return $rootScope.$apply(function() { $rootScope.crew.add(id); });
+					var query = $rootScope.table && $rootScope.table.parameters && $rootScope.table.parameters.query || '';
+					$state.go(".", { query: query }, { notify: false });
+					$state.go("main.search.view", { id: id, previous: [] });
+				});
+
+				var rebuildColumns = function() {
+					var sorters = window.charTable.getSorters().map(function(sorter) {
+						return { column: sorter.field, dir: sorter.dir };
 					});
+					window.charTable.setColumns(convertColumns(scope.table.columns));
+					window.charTable.setSort(sorters);
+					// The tags need the final width of their column.
+					window.charTable.redraw(true);
 				};
 
-				scope.$watch('table.data', function(newData, oldData) {
-					if (newData !== oldData && window.charTable) {
-						window.charTable.setData(transformData(newData));
-					}
-				}, true);
+				if (!classic) {
+					[phone, window.matchMedia('(orientation: portrait)')].forEach(function(query) {
+						query.addEventListener('change', rebuildColumns);
+					});
+					// Delegated, the sidebar is loaded after the table.
+					$('#leftContainer').on('show.bs.collapse', '#pve-filters, #rumble-filters', function(e) {
+						// Panels inside of the tabs send this event as well.
+						if (e.target !== this || rumbleView === (this.id === 'rumble-filters')) return;
+						rumbleView = !rumbleView;
+						rebuildColumns();
+					});
+				}
 
-				// Watch characterLog changes and update checkboxes
-				scope.$watch(function() { return $rootScope.characterLog; }, function(newLog) {
-					if (newLog && window.charTable) {
+				// Tabulator initializes asynchronously. A search URL may already have changed the rows.
+				window.charTable.on('tableBuilt', function() {
+					function showRows(rows) {
+						if (rows === displayed) return;
+						displayed = rows;
+						window.charTable.setData(transformData(rows));
+					}
+					showRows(scope.table.data);
+					// Filtering selects existing rows, so a shallow comparison is enough.
+					scope.$watchCollection('table.data', showRows);
+				});
+
+				// The initial character log is already included by rowFormatter.
+				scope.$watch(function() { return $rootScope.characterLog; }, function(newLog, oldLog) {
+					if (newLog && newLog !== oldLog && window.charTable) {
 						scope.characterLog = newLog;
 						window.charTable.redraw();
 					}
@@ -305,7 +480,9 @@
 				if (scope.big) {
 					var bigUrl = Utils.getBigThumbnailUrl(scope.uid, "..");
 					var img = new Image();
-					img.onload = function() { element[0].style.backgroundImage = "url(" + bigUrl + ")"; };
+					img.onload = function() {
+						element[0].style.backgroundImage = "url(" + bigUrl + ")";
+					};
 					img.onerror = function() { element[0].style.backgroundImage = "url(" + noimagePath + ")"; };
 					img.src = bigUrl;
 				} else {
@@ -328,10 +505,73 @@
 		};
 	};
 
+	// Drag the filter sheet down to close it. Only its handle reacts, so the filters in it still scroll.
+	directives.sheetHandle = function ($rootScope) {
+		return {
+			restrict: "A",
+			link: function (scope, element) {
+				var handle = element[0];
+				var sheet = handle.parentNode;
+				var start = null;
+
+				handle.addEventListener("pointerdown", function (e) {
+					start = e.clientY;
+					handle.setPointerCapture(e.pointerId);
+					sheet.style.transition = "none";
+				});
+				handle.addEventListener("pointermove", function (e) {
+					if (start !== null) sheet.style.transform = "translateY(" + Math.max(0, e.clientY - start) + "px)";
+				});
+				var release = function (e) {
+					if (start === null) return;
+					var distance = e.clientY - start;
+					start = null;
+					sheet.style.transition = sheet.style.transform = "";
+					if (e.type === "pointerup" && distance > 60) scope.$apply(function () { $rootScope.filtersOpen = false; });
+				};
+				handle.addEventListener("pointerup", release);
+				handle.addEventListener("pointercancel", release);
+			},
+		};
+	};
+
+	// Letters next to a list, like in the contacts of a phone: a click or a drag over them scrolls the list.
+	directives.letterIndex = function () {
+		return {
+			restrict: "A",
+			link: function (scope, element) {
+				var rail = element[0];
+				var list = rail.nextElementSibling;
+				var jump = function (letter) {
+					var group = list.querySelector('[data-group="' + letter + '"]');
+					list.scrollTop += group.getBoundingClientRect().top - list.getBoundingClientRect().top;
+				};
+				rail.addEventListener("click", function (e) {
+					if (e.target.dataset.letter) jump(e.target.dataset.letter);
+				});
+				// The section is far down in the sidebar, so the opened list would be out of view.
+				if (!scope.$root.classic) $(rail).closest(".collapse, .collapsing").on("shown.bs.collapse", function (e) {
+					if (e.target !== this) return;
+					var phone = window.matchMedia("(max-width: 768px)").matches;
+					$(this).closest(".filter-container")[0].scrollIntoView({ block: phone ? "start" : "nearest" });
+				});
+				rail.addEventListener("pointermove", function (e) {
+					if (!e.buttons) return;
+					// A touch stays with the letter it started on, so look up the one below the finger.
+					var box = rail.getBoundingClientRect();
+					var target = document.elementFromPoint(box.left + box.width / 2, e.clientY);
+					if (target && rail.contains(target) && target.dataset.letter) jump(target.dataset.letter);
+				});
+			},
+		};
+	};
+
 	directives.autoFocus = function ($timeout) {
 		return {
 			restrict: "A",
 			link: function (scope, element, attrs) {
+				// On phones the keyboard would cover the list.
+				if (window.matchMedia("(max-width: 768px)").matches) return;
 				$timeout(function () {
 					element[0].focus();
 				});
@@ -340,7 +580,7 @@
 	};
 
 // Uses Bootstrap's Collapse Component
-directives.animateCollapse = function ($timeout, $document) {
+directives.animateCollapse = function ($timeout, $document, $rootScope) {
 	return {
 		restrict: "E",
 		transclude: true,
@@ -367,6 +607,8 @@ directives.animateCollapse = function ($timeout, $document) {
 						var icon = collapserElement.querySelector("i");
 						if (icon) icon.classList.add("material-icons-chevron-rotated");
 					}
+					// Tabs show one panel at a time. The old design has no tabs.
+					if (!$rootScope.classic) $(e.target).parent(".filter-tab").siblings(".filter-tab").children(".collapse.in").collapse("hide");
 				});
 				$document.isAnimateCollapseHandlerAdded = true;
 			}
@@ -388,6 +630,9 @@ directives.animateCollapse = function ($timeout, $document) {
 			templateUrl: "views/custom-filters.html",
 			scope: { target: "@", filterData: "=", filters: "=" },
 			link: function (scope, element, attrs) {
+				// Some options show only an icon. There are thousands of them, so no binding for the tooltip.
+				element.on("mouseover", ".submatcher-option", function () { this.title = this.textContent.trim(); });
+
 				// turns off all other options in a radio group
 				scope.toggleRadioGroup = function (
 					matcher,
@@ -422,10 +667,11 @@ directives.animateCollapse = function ($timeout, $document) {
 					matcherObj.enabled = !matcherObj.enabled;
 					matcherObj.submatchersOpen = matcherObj.enabled;
 
-					var panel = $event.target.nextElementSibling;
+					var panel = $event.currentTarget.nextElementSibling;
 					if (panel && panel.classList.contains("collapse"))
 						$(panel).collapse(matcherObj.enabled ? "show" : "hide");
 				};
+				scope.filterIcon = Utils.getFilterIcon;
 				// Enabled matchers in one group, for that group's header badge.
 				scope.groupFilterCount = function (group) {
 					var filterGroup = scope.filters.custom[scope.target][group];
@@ -437,6 +683,7 @@ directives.animateCollapse = function ($timeout, $document) {
 				scope.getCssClasses = function (submatcher) {
 					var classes = ["min-width-12"]; //default, may be overridden
 					if (submatcher.cssClasses) classes = submatcher.cssClasses;
+					if (submatcher.type == "option") classes = classes.concat("option-" + submatcher.description.replace(/ /g, "-"));
 					return classes;
 				};
 			},

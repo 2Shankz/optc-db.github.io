@@ -2,14 +2,14 @@
     <!-- Uncategorized -->
     <div class="filter width-12 custom" ng-repeat="(name, filter) in ::filterData[target]['Uncategorized'] track by $index" data-filter-id="{{'custom-' + target + '-Uncategorized-' + name}}" ng-if="::filter.target == target" ng-class="{ active: filters.custom[target]['Uncategorized'].matchers[name].enabled }">
         <div ng-click="toggleMatcher($event, filter)" class="filter-name">
-            {{::filter.name}}
+            <span class="filter-icon"><img class="game-icon" alt="" loading="lazy" ng-if="::filterIcon(filter.group, filter.name)" ng-src="../api/images/common/icons/{{::filterIcon(filter.group, filter.name)}}.png"></span>{{::filter.name}}
         </div>
         <div class="collapse" ng-if="::filter.submatchers">
             <animate-collapse class="filter width-12 custom submatchers-toggler" ng-if="::filters.custom[target]['Uncategorized'].matchers[name].submatchers.length > 5">
             </animate-collapse>
             <div ng-class="::{ collapse: filters.custom[target]['Uncategorized'].matchers[name].submatchers.length > 5 }">
                 <!-- Separate div.collapse from div.submatchers because .collapse needs 0 padding -->
-                <div class="width-12 submatchers">
+                <div class="width-12 submatchers" ng-if="filters.custom[target]['Uncategorized'].matchers[name].enabled">
                     <div ng-repeat="(j, submatcher) in ::filter.submatchers" class="submatcher" ng-class="::getCssClasses(submatcher)">
                         <div ng-if="::submatcher.type == 'number'" class="width-12 submatcher-number">
                             <label>
@@ -35,19 +35,20 @@
         </div>
     </div>
     <!-- Categorized -->
-    <div class="filter-group width-12" ng-repeat="(group, matchers) in ::filterData[target]" ng-if="::group != 'Uncategorized'">
-        <animate-collapse class="filter-group-header filter-header">{{::group}} <span class="filter-section-badge" ng-if="groupFilterCount(group)">{{groupFilterCount(group)}}</span></animate-collapse>
+    <div class="filter-tabs">
+    <div class="filter-group filter-tab width-12" ng-repeat="(group, matchers) in ::filterData[target]" ng-if="::group != 'Uncategorized'">
+        <animate-collapse class="filter-group-header filter-header"><img class="game-icon" alt="" loading="lazy" ng-if="::filterIcon(group)" ng-src="../api/images/common/icons/{{::filterIcon(group)}}.png">{{::group}} <span class="filter-section-badge" ng-if="groupFilterCount(group)">{{groupFilterCount(group)}}</span></animate-collapse>
         <div class="collapse">
             <div class="filter width-12 custom" ng-repeat="(name, filter) in ::matchers track by $index" data-filter-id="{{'custom-' + target + '-' + group + '-' + name}}" ng-if="::filter.target == target" ng-class="{ active: filters.custom[target][group].matchers[name].enabled }">
                 <div ng-click="toggleMatcher($event, filter)" class="filter-name">
-                    {{::filter.name}}
+                    <span class="filter-icon"><img class="game-icon" alt="" loading="lazy" ng-if="::filterIcon(filter.group, filter.name)" ng-src="../api/images/common/icons/{{::filterIcon(filter.group, filter.name)}}.png"></span>{{::filter.name}}
                 </div>
                 <div class="collapse" ng-if="::filter.submatchers">
                     <animate-collapse class="filter width-12 custom submatchers-toggler" ng-if="::filters.custom[target][group].matchers[name].submatchers.length > 5">
                     </animate-collapse>
                     <div ng-class="::{ collapse: filters.custom[target][group].matchers[name].submatchers.length > 5 }">
                         <!-- Separate div.collapse from div.submatchers because .collapse needs 0 padding -->
-                        <div class="width-12 submatchers">
+                        <div class="width-12 submatchers" ng-if="filters.custom[target][group].matchers[name].enabled">
                             <div ng-repeat="(j, submatcher) in ::filter.submatchers" class="submatcher" ng-class="::getCssClasses(submatcher)">
                                 <div ng-if="::submatcher.type == 'number'" class="width-12 submatcher-number">
                                     <label>
@@ -71,5 +72,6 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 </div>

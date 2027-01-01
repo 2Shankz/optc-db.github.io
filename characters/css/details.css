@@ -1,0 +1,629 @@
+/* Character details of the new design, modeled on the Character Details of the game. Not loaded with the old design. */
+
+.char-frame, .ability-cards {
+    --gold: #d8a128;
+    --wood: color-mix(in srgb, #7a4a1c 45%, var(--modal-bg-secondary));
+    --wood-dark: color-mix(in srgb, #4a2a0e 45%, var(--modal-bg-tertiary));
+    --wood-text: #f0c65a;
+}
+
+/* Gold text is too pale on light wood. */
+:root.modal-light .char-frame, :root.modal-light .ability-cards {
+    --wood: color-mix(in srgb, #b8762f 28%, var(--modal-bg-secondary));
+    --wood-dark: color-mix(in srgb, #b8762f 10%, var(--modal-bg-secondary));
+    --wood-text: #6b4310;
+}
+
+/* * * * * Frame: image, name plate and stats look the same in every theme * * * * */
+
+.char-frame {
+    overflow: hidden;
+    max-width: 480px;
+    margin: 0 auto 10px;
+    border: 3px solid var(--gold);
+    border-radius: 10px;
+    background: var(--wood);
+    color: #fff;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.frame-art {
+    position: relative;
+    overflow: hidden;
+    background: #17110c;
+}
+
+.frame-image {
+    container-type: inline-size;
+    cursor: zoom-in;
+}
+
+/* Tall images have a wide transparent margin, a square cuts it off. */
+.frame-image img {
+    display: block;
+    width: 100%;
+    max-height: 100cqi;
+    aspect-ratio: auto 5 / 4;
+    object-fit: cover;
+    transform: scale(1.06);
+}
+
+/* The images have torn, transparent edges: a blurred copy behind them fills the frame. */
+.frame-image .frame-backdrop {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    filter: blur(14px) brightness(0.55);
+    transform: scale(1.35);
+}
+
+.frame-image img:last-child {
+    position: relative;
+}
+
+/* Clicks between the labels open the image. */
+.frame-classes, .frame-marks, .frame-potentials {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+
+.frame-art button, .frame-log {
+    pointer-events: auto;
+}
+
+.frame-classes, .frame-icon small, .frame-log {
+    font-weight: bold;
+    text-shadow: 0 0 2px #000, 1px 1px 1px #000, -1px -1px 1px #000, 1px -1px 1px #000, -1px 1px 1px #000, 0 0 6px #000;
+}
+
+.frame-classes {
+    top: 10px;
+    left: 10px;
+    gap: 8px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.frame-classes .class-label {
+    display: flex;
+    margin-bottom: 3px;
+}
+
+.frame-classes .game-icon {
+    height: 26px;
+}
+
+.frame-marks {
+    top: 10px;
+    right: 10px;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.frame-marks .game-icon {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+/* Wider than the others, like in the game. */
+.frame-marks [scroll-to-section="card-support"] .game-icon {
+    width: 54px;
+    height: 33px;
+}
+
+.frame-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.frame-icon small {
+    min-width: 30px;
+    margin-top: 2px;
+    padding: 2px 3px;
+    border-radius: 3px;
+    background: rgba(15, 10, 6, 0.75);
+    font-size: 12px;
+}
+
+.frame-potentials {
+    right: 10px;
+    bottom: 10px;
+    flex-direction: row;
+    gap: 6px;
+}
+
+.frame-potentials .game-icon {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.frame-no-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: #4a3018;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.frame-log {
+    position: absolute;
+    z-index: 1;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 40%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.1;
+    cursor: pointer;
+}
+
+.frame-log input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+}
+
+.frame-plate {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 62px;
+    padding: 10px 8px 6px 12px;
+    border-block: 2px solid var(--gold);
+    background: #2a2030 linear-gradient(#3a2a3c, #1b1420);
+}
+
+.frame-number {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    padding: 1px 10px;
+    border: 2px solid var(--gold);
+    border-radius: 7px;
+    background: #1b1420;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.2;
+    transform: translateY(-60%);
+}
+
+.frame-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+}
+
+.frame-name small {
+    display: block;
+    color: #e6d9c4;
+    font-size: 13px;
+}
+
+.frame-name strong {
+    font-size: 20px;
+}
+
+.frame-kind {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 96px;
+    padding: 3px 8px 3px 4px;
+    border: 2px solid #ffd76a;
+    border-radius: 18px 4px 4px 18px;
+    background: #b5321a linear-gradient(#d9421f, #8e1c08);
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.frame-kind .game-icon {
+    display: block;
+    height: 28px;
+}
+
+.frame-cost {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: #5b3229;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.frame-cost small {
+    color: #f3e3cf;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.frame-stats {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 3px 8px;
+    align-items: center;
+    padding: 6px 8px;
+    background: linear-gradient(#ffd25c, #e79f22);
+    color: #3b2206;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.frame-stats .slot.small {
+    grid-row: span 3;
+    width: 60px;
+    height: 60px;
+    margin: 0;
+    background-size: cover;
+}
+
+.frame-level {
+    grid-column: 2 / span 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.frame-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.frame-stat b, .frame-level b, .frame-rarity b {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #4a3018;
+    color: #fff;
+    line-height: 1.1;
+}
+
+.frame-stat b {
+    min-width: 54px;
+    text-align: right;
+}
+
+.frame-rarity {
+    grid-row: 1 / span 3;
+    grid-column: 4;
+    text-align: center;
+}
+
+.frame-rarity b {
+    display: block;
+    padding: 3px 2px;
+    color: #ffe27a;
+    font-size: 15px;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.frame-rarity i {
+    color: #ff8a3c;
+    font-style: normal;
+}
+
+.frame-form, .char-frame > .frame-tags {
+    padding: 7px 10px;
+    border-top: 1px solid var(--gold);
+    color: var(--modal-text-primary);
+    font-size: 13px;
+}
+
+.frame-form > :first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 8px;
+}
+
+.frame-form > :first-child > :last-child {
+    margin-left: auto;
+}
+
+.frame-form .class-label {
+    vertical-align: middle;
+}
+
+.frame-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.frame-form .frame-tags {
+    margin-top: 5px;
+}
+
+.frame-tags .badge {
+    font-size: 11px;
+    font-weight: normal;
+    white-space: normal;
+}
+
+/* * * * * Captain and Special on wood * * * * */
+
+.ability-cards {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ability-cards #card-stats {
+    order: 1;
+}
+
+.stats-extra {
+    display: flex;
+    gap: 20px;
+    padding: 8px;
+}
+
+.ability-cards #card-captain, .ability-cards #card-special {
+    border: 2px solid var(--gold) !important;
+    background: var(--wood) !important;
+}
+
+.ability-cards #card-captain > .details-card-header, .ability-cards #card-special > .details-card-header {
+    padding: 5px 12px;
+    border-bottom: none;
+    background: none !important;
+}
+
+#card-captain > .details-card-header .details-card-title, #card-special > .details-card-header .details-card-title,
+.ability-cards .specialName {
+    color: var(--wood-text) !important;
+}
+
+#card-captain > .details-card-header .details-card-title, #card-special > .details-card-header .details-card-title {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ability-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 0 12px 6px;
+}
+
+.ability-bar .ability-icons {
+    flex: 1 1 100%;
+    color: var(--modal-text-primary);
+}
+
+.stage-switch {
+    display: inline-flex;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+}
+
+.stage-switch button {
+    padding: 4px 10px;
+    border: none;
+    background: none;
+    color: var(--modal-text-secondary);
+    font-size: 12px;
+}
+
+.stage-switch button.active {
+    background: linear-gradient(#ffd25c, #e79f22);
+    color: #3b2206;
+    font-weight: bold;
+}
+
+/* Color alone does not tell which of the two is on. */
+.stage-switch button.active::before {
+    content: "\2713" / "";
+    margin-right: 5px;
+}
+
+.ability-turns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--wood-text);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.ability-turns > span {
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #2b1a0c;
+    color: #fff;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.ability-turns > span:last-child {
+    background: #a3360f;
+}
+
+.ability-turns > span small {
+    color: #ffd76a;
+}
+
+.ability-cards .ability-bar ~ .panel {
+    overflow-x: auto;
+    padding: 0 8px 8px;
+    background: none !important;
+}
+
+.modal-body .ability-cards .details-card .ability-bar ~ .panel > .abilities > tbody > tr > td {
+    width: auto !important;
+    border: none;
+    border-radius: 6px;
+    background: var(--wood-dark) !important;
+    line-height: 1.35;
+}
+
+/* One stage at a time, chosen with .stage-switch. The turns are in the bar. */
+.ability-cards .stage-names,
+.ability-cards .cooldown-row,
+.ability-cards.show-llb .stage-base:has(+ .stage-llb),
+.ability-cards:not(.show-llb) .stage-llb {
+    display: none;
+}
+
+/* The gaps between the characters of a dual unit, the markup adds a blank line even where there is no text. */
+.ability-cards .abilities td > div:not([ng-bind-html]) > br {
+    display: none;
+}
+
+.ability-cards .abilities td > div:not([ng-bind-html]) > div {
+    margin-bottom: 7px;
+}
+
+/* * * * * Layout * * * * */
+
+.quick-nav [scroll-to-section="card-stats"],
+.quick-nav [scroll-to-section="card-stats"] ~ :not([scroll-to-section="card-captain"], [scroll-to-section="card-special"]) {
+    order: 1;
+}
+
+@media (min-width: 900px) {
+    .modal-wrapper {
+        width: min(1320px, 100vw - 140px);
+    }
+
+    .custom-modal {
+        width: 100%;
+    }
+
+    .modal-header {
+        padding: 8px;
+    }
+
+    .quick-nav {
+        right: -56px;
+    }
+
+    .modal-body {
+        display: grid;
+        grid-template-columns: clamp(340px, 32%, 410px) minmax(0, 1fr);
+        /* Cards hide their overflow, auto rows would shrink them to the height of the window. */
+        grid-auto-rows: max-content;
+        column-gap: 12px;
+        align-content: start;
+        align-items: start;
+    }
+
+    .modal-body > * {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .modal-body > .char-frame {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    .modal-body > .ability-cards {
+        grid-column: 2;
+    }
+}
+
+@media (min-width: 1200px) {
+    /* Starts next to the title of the card, what does not fit goes to the next line. */
+    .ability-bar {
+        min-height: 34px;
+        margin: -32px 0 0 140px;
+        padding-left: 0;
+        pointer-events: none;
+    }
+
+    /* Otherwise the margin of the bar pulls the whole content over the title. */
+    #card-captain > .details-card-content, #card-special > .details-card-content {
+        display: flow-root;
+    }
+
+    /* Between them, a click still reaches the title below and folds the card. */
+    .ability-bar > * {
+        pointer-events: auto;
+    }
+
+    .ability-bar .ability-icons {
+        flex: 0 1 auto;
+        order: -1;
+    }
+
+    .stage-switch {
+        margin-left: auto;
+    }
+
+    .ability-turns + .stage-switch {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-body {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 359px) {
+    .frame-kind > :last-child {
+        display: none;
+    }
+
+    .frame-stats {
+        gap: 3px 5px;
+        padding-inline: 5px;
+        font-size: 12px;
+    }
+
+    .frame-stats .slot.small {
+        width: 48px;
+        height: 48px;
+    }
+
+    .frame-stat b {
+        min-width: 0;
+        padding-inline: 4px;
+    }
+
+    .frame-rarity b {
+        font-size: 13px;
+        letter-spacing: -2px;
+    }
+}

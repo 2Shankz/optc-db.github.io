@@ -1,0 +1,143 @@
+/* Suggestions of uib-typeahead below the search box. */
+.filter-suggestions {
+    display: block;
+    max-width: calc(100vw - 16px);
+    padding: 4px 0;
+    overflow: hidden;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-tertiary);
+    box-shadow: var(--elevation-2);
+}
+
+.filter-suggestions > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.filter-suggestions > .active {
+    color: var(--filter-option-active-text);
+    background: var(--filter-option-active-bg);
+}
+
+/* Keeps the names lined up when a suggestion has no icon. */
+.filter-suggestions .filter-icon:not(:has(img)) {
+    display: block;
+}
+
+.suggestion-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: bold;
+}
+
+/* The abilities that have this filter, each one can be picked. */
+.suggestion-areas {
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: flex-end;
+    gap: 4px;
+    padding-left: 16px;
+}
+
+.suggestion-area {
+    padding: 2px 9px;
+    border: 1px solid var(--border-tertiary);
+    border-radius: 11px;
+    font-size: 12px;
+}
+
+.suggestion-area:hover, .suggestion-areas:not(:hover) > .suggestion-area:first-child:not(:only-child) {
+    color: var(--filter-active-text);
+    background: var(--filter-active);
+    border-color: transparent;
+}
+
+.suggestion-group {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.filter-suggestions > .active > .suggestion-group {
+    color: inherit;
+}
+
+/* Sits in the middle of the empty table and makes room for the open suggestions. */
+.no-characters {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+#queryContainer:has(.filter-suggestions:not(.ng-hide)) ~ #tableContainer > .no-characters {
+    justify-content: flex-end;
+}
+
+.no-characters img {
+    max-width: 80%;
+    max-height: 22vh;
+    margin-bottom: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .no-characters img {
+        animation: ghosts-float 3s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes ghosts-float {
+    from { transform: translateY(-5px) rotate(-1.5deg); }
+    to { transform: translateY(5px) rotate(1.5deg); }
+}
+
+.no-characters strong {
+    margin-bottom: 4px;
+    font-size: 24px;
+    color: var(--text-primary);
+}
+
+.no-characters button {
+    margin-top: 12px;
+    padding: 9px 18px;
+    color: var(--filter-active-text);
+    background: var(--filter-active);
+    border: 0;
+    border-radius: 20px;
+    font-weight: bold;
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    /* Here the suggestions open above the search box at the bottom. */
+    #queryContainer:has(.filter-suggestions:not(.ng-hide)) ~ #tableContainer > .no-characters {
+        justify-content: flex-start;
+    }
+
+    .filter-suggestions > li {
+        flex-wrap: wrap;
+    }
+
+    /* On a line of their own, below the name. */
+    .suggestion-areas:not(:has(> :only-child)) {
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-left: 38px;
+    }
+
+    .suggestion-area {
+        padding: 5px 12px;
+        border-radius: 16px;
+    }
+}

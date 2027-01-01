@@ -1,0 +1,1053 @@
+/* The new design on top of index.css, not loaded with the old one (see index.html). */
+
+#queryContainer {
+    position: relative;
+    overflow: visible; /* its popups stick out */
+}
+
+#burgerMenu, #burgerMenuState {
+    display: none !important;
+}
+
+@media (min-width: 769px) {
+    .phone-only {
+        display: none !important;
+    }
+}
+
+/* Phones: the list on top, the toolbar at the bottom within reach of the thumb. */
+@media (max-width: 768px) {
+    #mainContainer {
+        display: grid;
+        grid-template:
+            "grid" minmax(0, 1fr)
+            "active" auto
+            "query" auto
+            / minmax(0, 1fr);
+        height: 100%;
+        /* Unlike hidden, clip also keeps scrollIntoView from scrolling to the closed sheet. */
+        overflow: hidden;
+        overflow: clip;
+    }
+
+    #tableContainer, #leftContainer, .sheet-backdrop {
+        grid-area: grid;
+    }
+
+    /* Leaves one row of the list visible, a tap on it closes the sheet. */
+    #leftContainer {
+        /* index.css places it over the whole page, where the toolbar would cover its end. */
+        position: relative;
+        inset: auto;
+        align-self: end;
+        height: calc(100% - 56px);
+        z-index: 3;
+        overscroll-behavior: contain;
+        scroll-padding-top: 32px;
+        border-radius: 14px 14px 0 0;
+        box-shadow: var(--elevation-2);
+        transform: translateY(100%);
+        visibility: hidden;
+        transition: transform 0.25s ease-out, visibility 0s 0.25s;
+    }
+
+    #leftContainer.open {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.25s ease-out;
+    }
+
+    .sheet-handle {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        flex: none;
+        height: 32px;
+        border: none;
+        background: var(--bg-primary);
+        touch-action: none;
+        cursor: grab;
+    }
+
+    .sheet-handle::before {
+        content: "";
+        display: block;
+        width: 44px;
+        height: 5px;
+        margin: auto;
+        border-radius: 3px;
+        background: var(--text-tertiary);
+    }
+
+    .sheet-backdrop {
+        z-index: 2;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .active-filters {
+        z-index: 4;
+        background: var(--bg-primary);
+    }
+
+    /* Above the active filters, its popups cover them. */
+    #queryContainer {
+        grid-area: query;
+        z-index: 5;
+        background: var(--bg-primary);
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 0 8px;
+        padding: 8px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    #queryContainer > button, #queryContainer > a {
+        grid-area: 3 / span 2;
+        min-height: 44px;
+        margin: 0;
+    }
+
+    #queryContainer > #filterToggle {
+        grid-column: span 5;
+        gap: 8px;
+    }
+
+    #queryContainer > #filterToggle[aria-expanded="true"] {
+        color: var(--filter-option-active-text);
+        background: var(--filter-option-active-bg);
+    }
+
+    #queryContainer > #sortButton {
+        grid-area: 3 / span 2;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        color: var(--text-primary);
+        background: var(--bg-secondary);
+    }
+
+    #sortButton > .material-icons:nth-child(2) {
+        font-size: 16px;
+    }
+
+    #sortButton:focus-within {
+        outline: 2px solid var(--accent);
+    }
+
+    #sortSelect {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+    }
+
+    #queryContainer > #crewToggle.tool {
+        grid-area: 3 / 8 / auto / span 3;
+        display: flex;
+        flex-direction: row;
+        height: 44px;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+    }
+
+    @media (max-width: 359px) {
+        #crewToggle > .crew-icon {
+            display: none;
+        }
+    }
+
+    #queryContainer > #toolsToggle {
+        grid-column: 11 / span 2;
+    }
+
+    /* Safari zooms into fields with a font below 16px. */
+    #picker, #sortSelect {
+        font-size: 16px;
+    }
+
+    #picker {
+        grid-area: 4 / 1 / auto / -1;
+        margin-top: 8px;
+    }
+
+    #queryContainer > #clearQuery {
+        grid-area: 4 / 11 / auto / -1;
+        justify-self: end;
+        width: 44px;
+        margin-top: 8px;
+        border: none;
+        background: none;
+    }
+
+    /* Two rows of four. */
+    #queryContainer > .tool {
+        grid-area: auto / span 3;
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: 8px;
+        padding: 4px 0;
+        font-size: 11px;
+        font-weight: normal;
+    }
+
+    #queryContainer > .tool > .phone-only, #queryContainer #theme-toggle > span {
+        font-size: inherit;
+    }
+
+    #queryContainer:not(.tools-open) > .tool {
+        display: none;
+    }
+
+    #queryContainer > .btn-icon.tool {
+        justify-content: flex-end;
+        background-position: center 5px !important;
+        background-size: 20px !important;
+    }
+
+    /* All active filters in one line that scrolls sideways. */
+    .active-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 8px;
+        border-top: 1px solid var(--border-color);
+        scrollbar-width: none;
+    }
+
+    .active-filters > * {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+    }
+
+    #leftContainer .filter-header, #leftContainer .filter.width-12:not(.custom, .tag-list *), #leftContainer .filter-name {
+        padding-block: 10px;
+    }
+
+    #queryContainer > .popover {
+        inset: auto 8px 100% 8px !important;
+        max-width: none;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    #tabulator-table .tabulator-header {
+        display: none;
+    }
+
+    #tabulator-table .tabulator-cell:nth-child(n+5) {
+        min-width: 0 !important;
+    }
+}
+
+@media (min-width: 769px) {
+    #mainContainer {
+        grid-template-columns: 275px minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 1320px) {
+    #mainContainer {
+        grid-template-columns: 380px minmax(0, 1fr);
+    }
+}
+
+.icons-only .cell-labels {
+    flex-direction: row;
+    gap: 5px;
+}
+
+.icons-only .class-name, .icons-only .icon-name, .text-icon .icon-name, .icon-separator {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.text-icon {
+    white-space: nowrap;
+}
+
+/* Tags in ability texts look like those in the table. */
+.text-tag {
+    padding: 1px 7px;
+    border-radius: 9px;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+/* Orbs and types in ability texts: the icon already has the color of the pill. */
+.badge.text-icon {
+    padding: 0;
+    background: none;
+}
+
+.badge.text-icon .game-icon {
+    height: 1.6em;
+    margin: 0 2px 0 0;
+}
+
+/* Search box: icon, hits and "clear" lie on top of the field. */
+.search-icon {
+    flex: none;
+    position: relative;
+    left: 14px;
+    z-index: 1;
+    width: 0;
+    font-size: 20px;
+    color: var(--accent-blue);
+    pointer-events: none;
+}
+
+#picker {
+    min-width: 0;
+    height: 40px;
+    padding: 0 130px 0 44px;
+    border: 1px solid var(--border-tertiary);
+    border-radius: 20px;
+    background: var(--bg-secondary);
+    font-size: 16px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+#picker:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-blue) 30%, transparent);
+}
+
+.search-count {
+    flex: none;
+    width: 82px;
+    margin-right: 14px;
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+#picker + .search-count {
+    margin-left: -96px;
+}
+
+#queryContainer > #clearQuery {
+    margin: 0 4px 0 -128px;
+    border: none;
+    background: none;
+}
+
+#clearQuery > i {
+    color: var(--text-secondary) !important;
+}
+
+#queryContainer > .tool {
+    min-width: 38px;
+    min-height: 38px;
+}
+
+.filter-suggestions {
+    min-width: min(620px, 100vw - 16px);
+    margin-top: 8px;
+    padding: 6px;
+    border-radius: 14px;
+}
+
+.filter-suggestions > li {
+    gap: 12px;
+    min-height: 40px;
+    border-radius: 9px;
+}
+
+.filter-suggestions .game-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.suggestion-name.unit-tag {
+    padding: 2px 9px;
+    border-radius: 12px;
+}
+
+/* The tags look like those in the table. The letters on the left scroll to their group. */
+.tag-browser {
+    display: flex;
+}
+
+.tag-letters {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: 26px;
+    max-height: 350px;
+    padding: 4px 0;
+    touch-action: none;
+    user-select: none;
+}
+
+.tag-letters > button {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    color: var(--accent-blue);
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.tag-letters > button:hover {
+    color: var(--text-primary);
+    transform: scale(1.4);
+}
+
+.tag-list {
+    flex: 1;
+    position: relative;
+    padding: 6px 6px 6px 2px;
+}
+
+.tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 8px;
+}
+
+.tag-letter {
+    width: 16px;
+    color: var(--text-secondary);
+    font-weight: bold;
+    text-align: center;
+}
+
+.tag-browser:not(.by-color) .tag-letters > button {
+    background: none;
+}
+
+/* By color, in two columns as in the game. */
+.by-color .tag-letters {
+    gap: 4px;
+}
+
+.by-color .tag-letters > button {
+    margin-right: 6px;
+    border-radius: 6px;
+}
+
+.by-color .tag-letters > button:hover {
+    transform: none;
+    filter: brightness(1.2);
+}
+
+.by-color .tag-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.by-color .tags > span {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+}
+
+.tag-order {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+}
+
+.tag-order > button {
+    flex: 1;
+    min-height: 32px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+.tag-order > button[aria-pressed="true"] {
+    background: var(--filter-option-active-bg);
+    color: var(--filter-option-active-text);
+}
+
+#leftContainer .tag-list .tags {
+    width: auto;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.tag-list .tags > span {
+    display: block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    line-height: 20px;
+}
+
+.tag-list .tags > span:hover {
+    filter: brightness(1.2);
+}
+
+/* Once something is chosen, the others step back. */
+.tag-list:has(.active) .tags:not(.active) {
+    opacity: 0.7;
+}
+
+.tag-list .tags.active > span {
+    box-shadow: inset 0 0 0 2px #fff;
+}
+
+.tag-list .tags.active > span::before {
+    content: "\2713" / "";
+    margin-right: 5px;
+}
+
+/* Order of the sections: what most searches need comes first, the rest is behind "More filters". */
+#leftContainer > ng-include {
+    display: flex;
+    flex-direction: column;
+}
+
+#leftContainer > ng-include > * {
+    flex: none;
+}
+
+.filter-tabs-2 { order: 1; }
+#tag-filter { order: 2; }
+#tmkc-filter { order: 3; }
+#more-filters { order: 4; }
+.niche { order: 5; }
+#charLog-container { order: 6; }
+
+#leftContainer:not(.more-open) .niche {
+    display: none;
+}
+
+#more-filters {
+    width: 100%;
+    border-width: 1px 0;
+}
+
+#more-filters[aria-expanded="true"] {
+    color: var(--accent);
+}
+
+#class-filter .icon-filters {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+#more-classes .icon-filters {
+    grid-template-columns: 1fr 1fr;
+}
+
+#rarity-filter .icon-filters {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* The number of stars, the star of the game and the plus. */
+#rarity-filter .filter {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.star::after {
+    content: "";
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0 -1px;
+    background: url(../../api/images/common/icons/rarity-star.png) center / contain no-repeat;
+    vertical-align: -0.4em;
+}
+
+#rarity-filter .filter:not(.active) .star-plus {
+    color: #ff8a3c;
+}
+
+#rarity-filter .icon-filters .filter {
+    font-size: 19px;
+}
+
+/* Icon grid for types and classes. */
+.icon-filters {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.icon-filters .filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: 5px;
+}
+
+.icon-filters .game-icon {
+    height: 30px;
+}
+
+/* Tabs: headers sit in a grid, the open panel spans the full width below them. */
+.filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+
+.filter-tabs-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.filter-tab {
+    display: contents;
+}
+
+.filter-tab > .filter-header {
+    order: 1;
+    cursor: pointer;
+    border-right: 1px solid var(--border-color);
+}
+
+.filter-tab > .collapse, .filter-tab > .collapsing {
+    order: 2;
+    grid-column: 1 / -1;
+}
+
+.filter-tab:has(> .in, > .collapsing) > .filter-header {
+    box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.filter-tab > .filter-header .material-icons-chevron-right {
+    display: none;
+}
+
+.filter-tabs-2 > .filter-tab > .filter-header {
+    padding-block: 8px;
+    font-size: 17px;
+}
+
+.filter-tabs-2 > .filter-tab > .filter-header .game-icon {
+    height: 32px;
+    margin-right: 4px;
+}
+
+/* The filters of a group, as many side by side as fit. An active one gets a whole line for its options. */
+.filter-group > .collapse.in,
+.filter-group > .collapsing {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    grid-auto-flow: dense;
+    gap: 3px;
+    padding: 3px 0;
+}
+
+.filter-group > div > .filter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--bg-primary);
+}
+
+.filter-group > div > .filter.active:has(> .collapse) {
+    grid-column: 1 / -1;
+}
+
+/* Ability rows, one open at a time, on wood like the Character Details of the game. */
+.ability-rows {
+    --row-gold: color-mix(in srgb, #d8a128 75%, var(--btn-gold));
+    --row-slot: color-mix(in srgb, #7a4a1c 30%, var(--bg-tertiary));
+    --row-on-gold: #2b1a05;
+    padding: 4px;
+    background: color-mix(in srgb, #b8762f 25%, var(--bg-secondary));
+    border-block: 2px solid var(--row-gold);
+}
+
+/* Gold text is too pale on light wood. */
+.light-mode:not(.frappe) .ability-rows {
+    --row-gold: #6b4310;
+    --row-slot: color-mix(in srgb, #b8762f 12%, var(--bg-primary));
+    --row-on-gold: #fff;
+}
+
+.ability-row {
+    display: block;
+}
+
+.ability-row > .filter-header {
+    padding: 3px 4px;
+    border: none;
+    background: none !important;
+}
+
+.ability-row > .filter-header > .animate-collapse-header,
+.ability-row > .filter-header ng-transclude {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ability-row > .filter-header ng-transclude {
+    flex: 1;
+    min-width: 0;
+}
+
+.ability-row > .filter-header .material-icons-chevron-right {
+    display: inline-block;
+}
+
+.ability-row > .filter-header ng-transclude > .game-icon {
+    width: 26px;
+    object-fit: contain;
+}
+
+.ability-label {
+    flex: 0 0 76px;
+    color: var(--row-gold);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.ability-slot {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    height: 28px;
+    padding: 0 6px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--row-slot);
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.ability-filter {
+    flex: none;
+    white-space: nowrap;
+}
+
+.ability-hint {
+    color: var(--text-secondary);
+    line-height: 1.1;
+    text-align: left;
+}
+
+/* The badge and the chips still show the filters that are active in here. */
+.unavailable > .filter-header {
+    box-shadow: none !important;
+    pointer-events: none;
+}
+
+.unavailable > .collapse,
+.unavailable .ability-filter {
+    display: none;
+}
+
+.unavailable > .filter-header .material-icons-chevron-right {
+    visibility: hidden;
+}
+
+.filter-group > .filter-header {
+    padding: 6px 3px;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.filter-group > .filter-header .game-icon {
+    display: block;
+    height: 26px;
+    margin: 0 auto 3px;
+}
+
+/* Three levels inside of an ability row: the open row in gold, its groups as wooden buttons
+   and the filters of the chosen group as a plain list in a frame that has the color of their group. */
+.ability-row:has(> .in, > .collapsing) > .filter-header {
+    border-radius: 6px 6px 0 0;
+    background: color-mix(in srgb, var(--row-gold) 35%, transparent) !important;
+    box-shadow: none;
+}
+
+.ability-row:has(> .in, > .collapsing) .ability-label {
+    color: var(--text-primary);
+}
+
+.ability-rows .filter-tabs {
+    gap: 4px;
+    padding: 4px 0 6px;
+}
+
+#leftContainer .ability-rows .filter-group > .filter-header {
+    border: 1px solid color-mix(in srgb, var(--row-gold) 55%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, #b8762f 45%, var(--bg-secondary)) !important;
+    color: var(--text-primary) !important;
+}
+
+#leftContainer .ability-rows .filter-group:has(> .in, > .collapsing) > .filter-header {
+    border-color: var(--row-gold);
+    background: var(--row-gold) !important;
+    box-shadow: none;
+    color: var(--row-on-gold) !important;
+}
+
+.ability-rows .filter-group > .collapse.in,
+.ability-rows .filter-group > .collapsing {
+    gap: 0 8px;
+    padding: 4px;
+    border: 2px solid var(--row-gold);
+    border-radius: 6px;
+    background: var(--bg-tertiary);
+}
+
+#leftContainer .ability-rows .filter-group > div > .filter:not(.active) {
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    background: none;
+}
+
+#leftContainer .ability-rows .filter-group > div > .filter:not(.active) > .filter-name:not(:hover) {
+    background: none !important;
+}
+
+/* Filter rows with a fixed icon column, so the names line up. */
+.filter-group .filter-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+}
+
+.filter-icon {
+    flex: 0 0 24px;
+    text-align: center;
+}
+
+.filter-name:not(.filter-group *) > .filter-icon {
+    margin-right: 6px;
+}
+
+.filter-icon:not(:has(img)) {
+    display: none;
+}
+
+.filter-group .filter-icon:not(:has(img)) {
+    display: block;
+}
+
+/* There is no icon for BAL, so keep the labels on one line. */
+#rumble-style-filter .filter {
+    display: grid;
+    align-content: end;
+    justify-items: center;
+}
+
+@media (max-width: 768px) {
+    .search-count {
+        display: none;
+    }
+
+    .search-icon {
+        grid-area: 4 / 1;
+        align-self: center;
+        margin-top: 8px;
+    }
+
+    #picker {
+        height: 44px;
+        padding: 0 48px 0 44px;
+        border-radius: 22px;
+    }
+
+    #queryContainer > #clearQuery {
+        margin: 8px 0 0;
+    }
+
+    .filter-suggestions {
+        margin: 0 0 8px;
+    }
+
+    /* Low enough to fit into the sheet with all letters. */
+    .tag-browser {
+        height: 320px;
+    }
+
+    .tag-letters {
+        width: 36px;
+    }
+
+    .tag-letters > button {
+        font-size: 13px;
+    }
+
+    #leftContainer .tag-list .tags {
+        font-size: 13px;
+    }
+
+    .tag-list .tags > span {
+        padding: 6px 11px;
+        border-radius: 16px;
+    }
+
+    /* Above the search box, the best match next to it. */
+    .filter-suggestions {
+        inset: auto 8px 100% 8px !important;
+        display: flex;
+        flex-direction: column-reverse;
+        max-width: none;
+        max-height: 45dvh; /* leaves room for the keyboard */
+        overflow-y: auto;
+    }
+
+    .filter-suggestions > li {
+        flex: none;
+        gap: 6px 12px;
+        padding-block: 8px;
+        min-height: 44px;
+    }
+}
+
+/* The options of a filter. */
+#leftContainer {
+    .ability-row .filter .submatchers {
+        gap: 4px;
+        padding: 8px;
+        border-radius: 9px;
+    }
+
+    .ability-row .submatcher {
+        flex: none;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .ability-row .submatcher:has(> .submatcher-separator, label) {
+        flex: 1 0 100%;
+    }
+
+    .submatcher > .submatcher-separator {
+        min-height: 0;
+        font-size: 11px;
+        text-align: left;
+    }
+
+    .submatcher input {
+        padding: 4px 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+    }
+
+    .submatcher > .submatcher-option {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: auto;
+        min-width: 38px;
+        min-height: 32px;
+        font-size: 12px;
+    }
+
+    .submatcher:is(.option-STR, .option-DEX, .option-QCK, .option-PSY, .option-INT, .option-Fighter, .option-Shooter, .option-Slasher, .option-Striker, .option-Free-Spirit, .option-Cerebral, .option-Powerhouse, .option-Driven, .option-RCV, .option-TND, .option-SEMLA, .option-BOMB, .option-SUPERBOMB, .option-RAINBOW, .option-WANO, .option-G, .option-EMPTY, .option-BLOCK, .option-SUPERBLOCK, .option-ATK, .option-Base-ATK, .option-Status-ATK, .option-Orb, .option-Color-Affinity, .option-Chain-Lock, .option-Chain-Addition, .option-Chain-Multiplication, .option-Chain-Tap-Timing, .option-Crew-Damage-Reduction-to-ATK, .option-STND-Expansion, .option-Percent-Damage-Reduction, .option-Threshold-Damage-Reduction, .option-Damage-Nullification, .option-Resilience, .option-Increased-Defense, .option-Barrier, .option-Enrage, .option-Increase-Damage-Taken, .option-Defense-Reduction, .option-Delay, .option-Poison, .option-Toxic, .option-Paralysis, .option-Burn, .option-Negative, .option-Bind, .option-Special-Bind, .option-Despair, .option-EOT-Damage, .option-End-of-Turn-Damage, .option-EOT-Healing, .option-End-of-Turn-Heal, .option-End-of-Turn-Healing) > .submatcher-option::before {
+        content: "";
+        flex: none;
+        width: 22px;
+        height: 22px;
+        background: var(--icon) center / contain no-repeat;
+    }
+
+    /* Types, classes and orbs need no name. It stays for screen readers and as a tooltip (addCustomFilters). */
+    .submatcher:is(.option-STR, .option-DEX, .option-QCK, .option-PSY, .option-INT, .option-Fighter, .option-Shooter, .option-Slasher, .option-Striker, .option-Free-Spirit, .option-Cerebral, .option-Powerhouse, .option-Driven, .option-RCV, .option-TND, .option-SEMLA, .option-BOMB, .option-SUPERBOMB, .option-RAINBOW, .option-WANO, .option-G, .option-EMPTY, .option-BLOCK, .option-SUPERBLOCK) > .submatcher-option {
+        gap: 0;
+        min-width: 35px; /* all eight classes fit in a line */
+        padding-inline: 5px;
+        font-size: 0;
+    }
+
+    .option-STR { --icon: url("../../api/images/common/icons/type-STR.png"); }
+    .option-DEX { --icon: url("../../api/images/common/icons/type-DEX.png"); }
+    .option-QCK { --icon: url("../../api/images/common/icons/type-QCK.png"); }
+    .option-PSY { --icon: url("../../api/images/common/icons/type-PSY.png"); }
+    .option-INT { --icon: url("../../api/images/common/icons/type-INT.png"); }
+    .option-Fighter { --icon: url("../../api/images/common/icons/class-Fighter.png"); }
+    .option-Shooter { --icon: url("../../api/images/common/icons/class-Shooter.png"); }
+    .option-Slasher { --icon: url("../../api/images/common/icons/class-Slasher.png"); }
+    .option-Striker { --icon: url("../../api/images/common/icons/class-Striker.png"); }
+    .option-Free-Spirit { --icon: url("../../api/images/common/icons/class-Free_Spirit.png"); }
+    .option-Cerebral { --icon: url("../../api/images/common/icons/class-Cerebral.png"); }
+    .option-Powerhouse { --icon: url("../../api/images/common/icons/class-Powerhouse.png"); }
+    .option-Driven { --icon: url("../../api/images/common/icons/class-Driven.png"); }
+    .option-RCV { --icon: url("../../api/images/common/icons/orb-RCV.png"); }
+    .option-TND { --icon: url("../../api/images/common/icons/orb-TND.png"); }
+    .option-SEMLA { --icon: url("../../api/images/common/icons/orb-SEMLA.png"); }
+    .option-BOMB { --icon: url("../../api/images/common/icons/orb-BOMB.png"); }
+    .option-SUPERBOMB { --icon: url("../../api/images/common/icons/orb-SUPERBOMB.png"); }
+    .option-RAINBOW { --icon: url("../../api/images/common/icons/orb-RAINBOW.png"); }
+    .option-WANO { --icon: url("../../api/images/common/icons/orb-WANO.png"); }
+    .option-G { --icon: url("../../api/images/common/icons/orb-G.png"); }
+    .option-EMPTY { --icon: url("../../api/images/common/icons/orb-EMPTY.png"); }
+    .option-BLOCK { --icon: url("../../api/images/common/icons/orb-BLOCK.png"); }
+    .option-SUPERBLOCK { --icon: url("../../api/images/common/icons/orb-SUPERBLOCK.png"); }
+
+    /* Effects keep their name, as some of them share an icon. */
+    .option-ATK { --icon: url("../../api/images/common/icons/ATK.png"); }
+    .option-Base-ATK { --icon: url("../../api/images/common/icons/ATK.png"); }
+    .option-Status-ATK { --icon: url("../../api/images/common/icons/STS.png"); }
+    .option-Orb { --icon: url("../../api/images/common/icons/ORB.png"); }
+    .option-Color-Affinity { --icon: url("../../api/images/common/icons/AFF.png"); }
+    .option-Chain-Lock { --icon: url("../../api/images/common/icons/effect-chain-limit.png"); }
+    .option-Chain-Addition { --icon: url("../../api/images/common/icons/effect-chain-add.png"); }
+    .option-Chain-Multiplication { --icon: url("../../api/images/common/icons/effect-chain-mult.png"); }
+    .option-Chain-Tap-Timing { --icon: url("../../api/images/common/icons/effect-chain-timing.png"); }
+    .option-Crew-Damage-Reduction-to-ATK { --icon: url("../../api/images/common/icons/effect-damage-to-atk.png"); }
+    .option-STND-Expansion { --icon: url("../../api/images/common/icons/STND.png"); }
+    .option-Percent-Damage-Reduction { --icon: url("../../api/images/common/icons/DRED.png"); }
+    .option-Threshold-Damage-Reduction { --icon: url("../../api/images/common/icons/TDRED.png"); }
+    .option-Damage-Nullification { --icon: url("../../api/images/common/icons/effect-damage-nullification.png"); }
+    .option-Resilience { --icon: url("../../api/images/common/icons/RES.png"); }
+    .option-Increased-Defense { --icon: url("../../api/images/common/icons/DEF.png"); }
+    .option-Barrier { --icon: url("../../api/images/common/icons/effect-barrier.png"); }
+    .option-Enrage { --icon: url("../../api/images/common/icons/ENR.png"); }
+    .option-Increase-Damage-Taken { --icon: url("../../api/images/common/icons/IDT.png"); }
+    .option-Defense-Reduction { --icon: url("../../api/images/common/icons/effect-def-down.png"); }
+    .option-Delay { --icon: url("../../api/images/common/icons/effect-delay.png"); }
+    .option-Poison { --icon: url("../../api/images/common/icons/effect-poison.png"); }
+    .option-Toxic { --icon: url("../../api/images/common/icons/effect-toxic.png"); }
+    .option-Paralysis { --icon: url("../../api/images/common/icons/effect-paralysis.png"); }
+    .option-Burn { --icon: url("../../api/images/common/icons/effect-burn.png"); }
+    .option-Negative { --icon: url("../../api/images/common/icons/NEG.png"); }
+    .option-Bind { --icon: url("../../api/images/common/icons/BND.png"); }
+    .option-Special-Bind { --icon: url("../../api/images/common/icons/effect-special-bind.png"); }
+    .option-Despair { --icon: url("../../api/images/common/icons/DSP.png"); }
+    .option-EOT-Damage { --icon: url("../../api/images/common/icons/DOT.png"); }
+    .option-End-of-Turn-Damage { --icon: url("../../api/images/common/icons/DOT.png"); }
+    .option-EOT-Healing { --icon: url("../../api/images/common/icons/HOT.png"); }
+    .option-End-of-Turn-Heal { --icon: url("../../api/images/common/icons/HOT.png"); }
+    .option-End-of-Turn-Healing { --icon: url("../../api/images/common/icons/HOT.png"); }
+}
+
+@media (pointer: coarse) {
+    #leftContainer .submatcher > .submatcher-option {
+        min-height: 36px;
+    }
+}
+
+/* Stats, not orbs or buffs. */
+#rumble-filters .submatcher:is(.option-ATK, .option-RCV) > .submatcher-option {
+    font-size: 12px !important;
+
+    &::before {
+        display: none;
+    }
+}

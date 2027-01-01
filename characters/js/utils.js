@@ -258,6 +258,7 @@ CharUtils.checkMatcher = function(matcher, id) {
 
     // 
     if (matcher.target == "potential" && window.details[id].potential) {
+        targetString = targetString.slice(); // the details view shows the original list
         if (window.details[id].lastTap) targetString.push(window.details[id].lastTap.description);
         if (window.details[id].superTandem) targetString.push(window.details[id].superTandem.description);
         if (window.details[id].rush) targetString.push(window.details[id].rush.stats);
@@ -324,7 +325,7 @@ CharUtils.checkMatcher = function(matcher, id) {
         // make sure that all code that use the regex with the global flag
         // set the `lastIndex` of the regex object to 0 after all operations.
         var regex = new RegExp(matcher.regex, 'ig');
-        var matchIndex = -1;
+        var match, matchIndex = -1;
         while ((match = regex.exec(targetString)) !== null) {
             matchIndex += 1;
 
@@ -492,6 +493,102 @@ CharUtils.getFilteredUnitIds = function () {
     }
     return [];
 }
+
+/** Whether any filter of `target` finds a unit that has `ability` (a key in `window.details`). */
+CharUtils.hasMatchingUnit = function (ability, target) {
+    var matchers = Object.values(window.matchers[target]).flatMap(function (group) { return Object.values(group); });
+    return Object.keys(window.details).some(function (id) {
+        return window.details[id].hasOwnProperty(ability) &&
+            matchers.some(function (matcher) { return CharUtils.checkMatcher(matcher, Number(id)); });
+    });
+};
+
+/** Columns of the Rumble view, see `getRumbleStats` for their values. */
+CharUtils.rumbleColumns = [
+    { title: 'Style', field: 'style' },
+    { title: 'Cost', field: 'rumbleCost' },
+    { title: 'SPD', field: 'spd' },
+    { title: 'DEF', field: 'def' },
+];
+
+/** VS units have the stats of their first character, like in the cost filter. */
+CharUtils.getRumbleStats = function (id) {
+    var rumble = window.rumble[id] && (window.rumble[id].character1 || window.rumble[id]);
+    if (!rumble || !rumble.festStats) return {};
+    return {
+        style: rumble.festStats.style,
+        rumbleCost: rumble.festCost,
+        spd: rumble.festStats.spd,
+        def: rumble.festStats.def,
+    };
+};
+
+/** Choices of the sort menu on phones, where the table has no header to tap. */
+CharUtils.getSortOptions = function (columns) {
+    var options = [];
+    var icons = { ID: 'schedule', Name: 'sort_by_alpha', Cost: 'monetization_on', Stars: 'star', HP: 'favorite', ATK: 'sports_mma', RCV: 'healing', SPD: 'speed', DEF: 'security' };
+    var addOption = function (title, label, field, dir) { options.push({ label: label, icon: icons[title] || 'sort', field: field, dir: dir }); };
+    columns.forEach(function (column, i) {
+        var add = function (label, dir) { addOption(column.title, label, 'col' + i, dir); };
+        if (column.title === 'ID') {
+            add('Newest first', 'desc');
+            add('Oldest first', 'asc');
+        } else if (column.title === 'Name') {
+            add('Name', 'asc');
+        } else if (!['Type', 'Class', 'CL'].includes(column.title)) {
+            add('Highest ' + column.title, 'desc');
+            add('Lowest ' + column.title, 'asc');
+        }
+    });
+    CharUtils.rumbleColumns.slice(1).forEach(function (column) {
+        addOption(column.title, 'Highest Rumble ' + column.title, column.field, 'desc');
+        addOption(column.title, 'Lowest Rumble ' + column.title, column.field, 'asc');
+    });
+    return options;
+};
+
+/**
+ * EX Super in the game: the Super Special makes at least two types or classes super at once, e.g. "transforms [INT]
+ * characters into Super [INT] characters, and transforms Cerebral characters into Super Cerebral characters".
+ * The data has no field for it.
+ */
+CharUtils.isExSuper = function (id) {
+    var details = window.details[id];
+    if (!details || !details.superSpecial) return false;
+    var names = [ 'STR', 'DEX', 'QCK', 'PSY', 'INT' ].concat(window.availableClasses).join('|');
+    // Not "Super [STR] orbs".
+    var matches = JSON.stringify(details.superSpecial).match(new RegExp('Super \\[?(' + names + ')(?!\\]? orb)', 'g'));
+    return new Set(matches).size > 1;
+};
+
+/**
+ * Sorts by name and groups by first letter.
+ * @param {Object[]} items Objects with a `name`
+ * @returns {Object[]} One {letter, items} per letter
+ */
+CharUtils.groupByLetter = function (items) {
+    var groups = {};
+    items.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); }).forEach(function (item) {
+        var letter = item.name[0].toUpperCase();
+        (groups[letter] = groups[letter] || { letter: letter, items: [] }).items.push(item);
+    });
+    return Object.values(groups);
+};
+
+/**
+ * Groups the tags by color, in the order of the game (`window.tagOrder`).
+ * @returns {Object[]} One {category, items} per color
+ */
+CharUtils.groupByColor = function (tags) {
+    var getPlace = function (tag) { return (window.tagOrder.indexOf(tag.name) + 1) || Infinity; };
+    return [1, 2, 3, 4].map(function (category) {
+        return {
+            category: category,
+            items: tags.filter(function (tag) { return tag.category === category; })
+                .sort(function (a, b) { return getPlace(a) - getPlace(b) || 0; })
+        };
+    });
+};
 
 // Mutates the filters object in place so all scopes keep their reference.
 CharUtils.resetFilters = function (filters) {
