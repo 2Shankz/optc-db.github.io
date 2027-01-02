@@ -90,6 +90,11 @@
     z-index: 50;
 }
 
+/* Loads the logos of other sites only when they are shown. */
+#links-button:not(.active) .btn-icon {
+    background-image: none !important;
+}
+
 #links-button.active .trigger {
     background: var(--bg-secondary);
     color: var(--text-primary);

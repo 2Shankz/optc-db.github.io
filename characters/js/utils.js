@@ -258,6 +258,7 @@ CharUtils.checkMatcher = function(matcher, id) {
 
     // 
     if (matcher.target == "potential" && window.details[id].potential) {
+        targetString = targetString.slice(); // the details view shows the original list
         if (window.details[id].lastTap) targetString.push(window.details[id].lastTap.description);
         if (window.details[id].superTandem) targetString.push(window.details[id].superTandem.description);
         if (window.details[id].rush) targetString.push(window.details[id].rush.stats);
@@ -324,7 +325,7 @@ CharUtils.checkMatcher = function(matcher, id) {
         // make sure that all code that use the regex with the global flag
         // set the `lastIndex` of the regex object to 0 after all operations.
         var regex = new RegExp(matcher.regex, 'ig');
-        var matchIndex = -1;
+        var match, matchIndex = -1;
         while ((match = regex.exec(targetString)) !== null) {
             matchIndex += 1;
 
@@ -357,6 +358,16 @@ CharUtils.checkMatcher = function(matcher, id) {
         CharUtils.saveToRegexCache(name, id);
     }
     return result;
+};
+
+/**
+ * @param {string} value What a group of a number-type submatcher has captured in an ability
+ * @returns {number} Infinity for "completely", "99+" and "MAX"
+ */
+CharUtils.parseCapturedNumber = function(value) {
+    value = value.replace(/\?/g, "0"); // "?x", "0.?x"
+    value = value.replace(/,/g, ""); // for "1,500"
+    return value == "completely" || value == "99+" || value == "MAX" ? Infinity : Number(value);
 };
 
 /**
@@ -424,12 +435,7 @@ CharUtils.checkSubmatcher = function(target, submatcher, matchObj, cacheKey, id)
             var capturedValue = matchObj[groupIndex]; // value in the ability being checked
             if (!capturedValue) // skip empty groups (they can be optional groups)
                 continue;
-            capturedValue = capturedValue.replace(/\?/g, "0"); // "?x", "0.?x"
-            capturedValue = capturedValue.replace(/,/g, ""); // for "1,500"
-            if (capturedValue == "completely" || capturedValue == "99+" || capturedValue == "MAX")
-                capturedValue = Infinity;
-
-            capturedValue = Number(capturedValue);
+            capturedValue = CharUtils.parseCapturedNumber(capturedValue);
             if (isNaN(capturedValue)) { // if the regex group catches a non-numerical string
                 console.error(`${matchObj[groupIndex]} is not a number. \nMatcher Name: ${cacheKey}\nGroup Index: ${groupIndex}`)
                 continue;
@@ -493,6 +499,185 @@ CharUtils.getFilteredUnitIds = function () {
     return [];
 }
 
+/** Whether any filter of `target` finds a unit that has `ability` (a key in `window.details`). */
+CharUtils.hasMatchingUnit = function (ability, target) {
+    var matchers = Object.values(window.matchers[target]).flatMap(function (group) { return Object.values(group); });
+    return Object.keys(window.details).some(function (id) {
+        return window.details[id].hasOwnProperty(ability) &&
+            matchers.some(function (matcher) { return CharUtils.checkMatcher(matcher, Number(id)); });
+    });
+};
+
+// Empty until `loadRumble` and `loadDetails` are done.
+window.rumble = window.rumble || {};
+window.details = window.details || {};
+CharUtils.rumbleStyles = ['ATK', 'DEF', 'RCV', 'SPT', 'DBF', 'BAL'];
+
+/**
+ * For data that the list does not need at the start.
+ * @param {string} name File in common/data. Sets `CharUtils[name + 'Loaded']` and resolves `CharUtils[name + 'Ready']`.
+ * @param {string} label Name of the data in the error message
+ * @param {function} [prepare] Runs before anybody sees the data
+ * @returns {function(boolean=): Promise} Loads the data once, whoever asks for it. Pass `true` if the page has to wait for it.
+ */
+var createLoader = function (name, label, prepare) {
+    var finish, worker;
+    CharUtils[name + 'Ready'] = new Promise(function (resolve) { finish = resolve; });
+    return function (isWaiting) {
+        if (CharUtils[name + 'Loaded']) return CharUtils[name + 'Ready'];
+        if (isWaiting) document.body.classList.add('waits-for-data');
+        if (!worker) {
+            worker = new Worker('js/data-worker.js?' + name);
+            document.body.classList.add('loading-' + name);
+            worker.onmessage = function (e) {
+                if (e.data) {
+                    e.data.forEach(function (entry) { window[name][entry[0]] = entry[1]; });
+                    return;
+                }
+                worker.terminate();
+                if (prepare) prepare();
+                CharUtils[name + 'Loaded'] = true;
+                document.body.classList.remove('waits-for-data', 'loading-' + name);
+                finish();
+            };
+            worker.onerror = function () {
+                worker = null; // The next one who asks tries again.
+                document.body.classList.remove('waits-for-data', 'loading-' + name);
+                noty({ text: 'Could not load the ' + label + '. Please try again.', timeout: 5000, type: 'error', layout: 'topRight', theme: 'relax' });
+            };
+        }
+        return CharUtils[name + 'Ready'];
+    };
+};
+
+/** About 500 KB compressed that most visits do not need. Only the Rumble filters and columns and the details load it. */
+CharUtils.loadRumble = createLoader('rumble', 'Rumble data');
+
+/** The ability texts, about 1 MB compressed. They load right after the list is visible, see `characterTable`. */
+CharUtils.loadDetails = createLoader('details', 'abilities', function () {
+    // Again with the limit breaks and supports.
+    Utils.parseUnits();
+});
+
+/**
+ * Whether `run` reads the ability texts. If it does not, its result is right without them.
+ * @param {function} run Must not be asynchronous.
+ */
+CharUtils.readsDetails = function (run) {
+    var details = window.details, isRead = false;
+    Object.defineProperty(window, 'details', { configurable: true, get: function () { isRead = true; return details; } });
+    try {
+        run();
+    } catch (error) {
+        // Some filters fail without the texts.
+        if (!isRead) throw error;
+    } finally {
+        Object.defineProperty(window, 'details', { configurable: true, enumerable: true, writable: true, value: details });
+    }
+    return isRead;
+};
+
+/** Whether `filters` (the parameters of the table) need the Rumble data. */
+CharUtils.usesRumble = function (filters) {
+    if (!filters) return false;
+    var cost = filters.rumbleCost;
+    return CharUtils.rumbleStyles.some(function (style) { return filters['style' + style]; }) ||
+        !!cost && (cost[0] !== 1 || cost[1] !== 99) ||
+        (filters.custom || []).some(function (matcher) { return /^(rumble|gp)/.test(matcher.target); });
+};
+
+/** Columns of the Rumble view, see `getRumbleStats` for their values. */
+CharUtils.rumbleColumns = [
+    { title: 'Style', field: 'style' },
+    { title: 'Cost', field: 'rumbleCost' },
+    { title: 'SPD', field: 'spd' },
+    { title: 'DEF', field: 'def' },
+];
+
+/** "4529-2" is the second character of a VS unit, 4529 stands for the first one, like in the cost filter. */
+CharUtils.getRumble = function (id) {
+    var rumble = window.rumble[parseInt(id, 10)] || {};
+    return rumble[/-2$/.test(id) ? 'character2' : 'character1'] || rumble;
+};
+
+CharUtils.getRumbleStats = function (id) {
+    var rumble = CharUtils.getRumble(id);
+    if (!rumble.festStats) return {};
+    return {
+        style: rumble.festStats.style,
+        rumbleCost: rumble.festCost,
+        spd: rumble.festStats.spd,
+        def: rumble.festStats.def,
+    };
+};
+
+/** Choices of the sort menu on phones, where the table has no header to tap. */
+CharUtils.getSortOptions = function (columns) {
+    var options = [];
+    var icons = { ID: 'schedule', Name: 'sort_by_alpha', Cost: 'monetization_on', Stars: 'star', HP: 'favorite', ATK: 'sports_mma', RCV: 'healing', SPD: 'speed', DEF: 'security' };
+    var addOption = function (title, label, field, dir) { options.push({ label: label, icon: icons[title] || 'sort', field: field, dir: dir }); };
+    columns.forEach(function (column, i) {
+        var add = function (label, dir) { addOption(column.title, label, 'col' + i, dir); };
+        if (column.title === 'ID') {
+            add('Newest first', 'desc');
+            add('Oldest first', 'asc');
+        } else if (column.title === 'Name') {
+            add('Name', 'asc');
+        } else if (!['Type', 'Class', 'CL'].includes(column.title)) {
+            add('Highest ' + column.title, 'desc');
+            add('Lowest ' + column.title, 'asc');
+        }
+    });
+    CharUtils.rumbleColumns.slice(1).forEach(function (column) {
+        addOption(column.title, 'Highest Rumble ' + column.title, column.field, 'desc');
+        addOption(column.title, 'Lowest Rumble ' + column.title, column.field, 'asc');
+    });
+    return options;
+};
+
+/**
+ * EX Super in the game: the Super Special makes at least two types or classes super at once, e.g. "transforms [INT]
+ * characters into Super [INT] characters, and transforms Cerebral characters into Super Cerebral characters".
+ * The data has no field for it.
+ */
+CharUtils.isExSuper = function (id) {
+    var details = window.details[id];
+    if (!details || !details.superSpecial) return false;
+    var names = [ 'STR', 'DEX', 'QCK', 'PSY', 'INT' ].concat(window.availableClasses).join('|');
+    // Not "Super [STR] orbs".
+    var matches = JSON.stringify(details.superSpecial).match(new RegExp('Super \\[?(' + names + ')(?!\\]? orb)', 'g'));
+    return new Set(matches).size > 1;
+};
+
+/**
+ * Sorts by name and groups by first letter.
+ * @param {Object[]} items Objects with a `name`
+ * @returns {Object[]} One {letter, items} per letter
+ */
+CharUtils.groupByLetter = function (items) {
+    var groups = {};
+    items.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); }).forEach(function (item) {
+        var letter = item.name[0].toUpperCase();
+        (groups[letter] = groups[letter] || { letter: letter, items: [] }).items.push(item);
+    });
+    return Object.values(groups);
+};
+
+/**
+ * Groups the tags by color, in the order of the game (`window.tagOrder`).
+ * @returns {Object[]} One {category, items} per color
+ */
+CharUtils.groupByColor = function (tags) {
+    var getPlace = function (tag) { return (window.tagOrder.indexOf(tag.name) + 1) || Infinity; };
+    return [1, 2, 3, 4].map(function (category) {
+        return {
+            category: category,
+            items: tags.filter(function (tag) { return tag.category === category; })
+                .sort(function (a, b) { return getPlace(a) - getPlace(b) || 0; })
+        };
+    });
+};
+
 // Mutates the filters object in place so all scopes keep their reference.
 CharUtils.resetFilters = function (filters) {
     if (!filters) return;
@@ -505,6 +690,7 @@ CharUtils.resetFilters = function (filters) {
     filters.rumbleCost = [1, 99];
     filters.farmable = {};
     filters.nonFarmable = {};
+    filters.debuffs = null; // from the Debuff Check, {names, min}
     filters.toggle = false;
 
     var labels = window.exclusiveFilterLabels || {};

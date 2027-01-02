@@ -1,0 +1,233 @@
+/* Name: main part first, the rest small below it. */
+.unit-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    line-height: 1.2;
+    white-space: normal;
+}
+
+.unit-name .slot.small {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+}
+
+.unit-name > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.unit-name-main,
+.unit-name-sub {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.unit-name-main:not(:last-child) {
+    -webkit-line-clamp: 1;
+}
+
+.unit-name-sub {
+    font-size: 12px;
+    line-height: 1.15;
+    color: var(--text-secondary);
+}
+
+/* Keeps rows with tags below 66px. */
+.unit-name-sub:not(:last-child) {
+    -webkit-line-clamp: 1;
+}
+
+.unit-tags {
+    display: flex;
+    gap: 3px;
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.unit-tags.expanded {
+    flex-wrap: wrap;
+}
+
+#tableContainer:not(.show-tags) .unit-tags {
+    display: none;
+}
+
+/* "+N", a click shows the rest. */
+.unit-more {
+    position: relative;
+    flex: none;
+    padding: 0 6px;
+    border: none;
+    border-radius: 8px;
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 15px;
+}
+
+/* Larger than it looks, the cell cuts off what is too much. */
+.unit-more::after {
+    content: "";
+    position: absolute;
+    inset: -14px -8px;
+}
+
+/* As wide as an icon, so the row keeps its two lines. */
+.ability-icons .unit-more {
+    align-self: center;
+    min-width: 22px;
+    padding: 0;
+    font-size: 12px;
+}
+
+.unit-tag {
+    overflow: hidden;
+    padding: 0 5px;
+    border-radius: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Room of a column that is switched off. */
+#tabulator-table .no-column {
+    border-right: none !important;
+}
+
+/* Special and Captain: effect icons on two lines at most. */
+.ability-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 3px;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.ability-icons > span {
+    min-width: 22px;
+    text-align: center;
+}
+
+.ability-icons .game-icon {
+    display: block;
+    width: 22px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Keep the space of one line of icons while the ability texts load. */
+.loading-details .ability-ghost {
+    display: block;
+    width: 75px;
+    height: 20px;
+    background: radial-gradient(circle, currentColor 9px, transparent 10px) 0 0 / 25px 20px;
+    opacity: 0.18;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .loading-details .ability-ghost {
+        animation: ability-pulse 1s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes ability-pulse {
+    to { opacity: 0.32; }
+}
+
+.loading-details:not(.waits-for-data) #tableContainer:has(.ability-ghost) > .ability-status {
+    display: block;
+    position: absolute;
+    top: auto;
+    bottom: 12px;
+    padding-left: 64px;
+    white-space: nowrap;
+    background: var(--bg-secondary) url("../../api/images/common/ghosts.png") no-repeat 10px center / 46px auto;
+    color: var(--text-primary);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    body:not(.loading-details) .unit-abilities:has(.ability-ghost) {
+        display: none;
+    }
+
+    #tabulator-table .tabulator-cell {
+        padding: 2px 6px;
+    }
+
+    .unit-name {
+        width: 100%;
+    }
+
+    .unit-name .slot.small {
+        width: 48px;
+        height: 48px;
+    }
+
+    .unit-name .unit-name-main,
+    .unit-name .unit-name-sub {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    .unit-name-main > :first-child,
+    .unit-name-sub > :first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .unit-id, .unit-facts {
+        flex: none;
+        font-size: 12px;
+        color: var(--text-secondary);
+    }
+
+    .unit-line,
+    .unit-facts {
+        display: flex;
+        align-items: center;
+        gap: 2px 6px;
+    }
+
+    .unit-facts {
+        flex-wrap: wrap;
+    }
+
+    .unit-line .unit-tags {
+        min-width: 0;
+        margin-top: 0;
+    }
+
+    /* Special and Captain on wood, or their types and classes look like those of the character above. */
+    .unit-abilities {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 3px;
+        padding: 1px 0;
+        border-radius: 4px;
+        background: var(--row-wood);
+    }
+
+    .unit-abilities > .game-icon {
+        flex: none;
+        box-sizing: content-box;
+        width: 18px;
+        height: 18px;
+        margin: -1px 0;
+        padding: 2px 4px;
+        border-radius: 4px 0 0 4px;
+        background: color-mix(in srgb, var(--row-gold) 45%, transparent);
+        object-fit: contain;
+    }
+}

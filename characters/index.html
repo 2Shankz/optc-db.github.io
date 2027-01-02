@@ -18,15 +18,22 @@
         <meta name="author" content="Solaris, Zeenigami, and Mondfischer">
         <meta name="keywords" content="OPTC, One Piece Treasure Cruise, Database, Calculator, Guides, Help, Walkthroughs, Tutorials">
         <meta name="viewport" content="width=device-width,initial-scale=1"/>
+        <!-- The page has dark themes of its own, Dark Reader would recolor them and hide images. -->
+        <meta name="darkreader-lock">
         <title>One Piece Treasure Cruise Character Table</title>
+
+        <!-- Angular asks for them only after all scripts. -->
+        <link rel="preload" href="views/main.html" as="fetch" crossorigin="anonymous">
+        <link rel="preload" href="views/crew.html" as="fetch" crossorigin="anonymous">
 
         <link href='//fonts.googleapis.com/css?family=PT+Sans' rel='stylesheet' type='text/css'>
         <link rel="search" href="//optc.github.io/characters/opensearch.xml"
             type="application/opensearchdescription+xml" title="OPTC Character Table">
 
         <link rel="stylesheet" type="text/css" href="../common/libs/css/animate.css" />
-        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+        <!-- Only the icons that this page uses. A new one needs its name here, in alphabetical order. -->
+        <link href="https://fonts.googleapis.com/css2?family=Material+Icons&icon_names=add,arrow_back,arrow_downward,arrow_forward,arrow_upward,auto_awesome,autorenew,block,brightness_medium,calculate,cancel,check_circle,check_circle_outline,chevron_right,close,dark_mode,directions_boat,expand_more,favorite,filter_list,handshake,healing,help,home,image_search,light_mode,location_on,menu,menu_book,monetization_on,more_horiz,nightlight_round,open_in_full,remove_circle,schedule,search,security,sell,shuffle,sort,sort_by_alpha,speed,sports_mma,star,swap_horiz,tune,view_column&display=block" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=swords&display=swap" rel="stylesheet">
         <link href="https://unpkg.com/tabulator-tables@6.4.0/dist/css/tabulator.min.css" rel="stylesheet">
 <style>
             .material-icons {
@@ -59,60 +66,78 @@
                 font-size: 1em;
             }
         </style>
-        <link rel="stylesheet" type="text/css" href="../common/libs/css/datatables.min.css" />
+        <link rel="stylesheet" type="text/css" href="../common/libs/css/bootstrap.min.css" />
         <link rel="stylesheet" type="text/css" href="../common/css/links.css" />
         <link rel="stylesheet" type="text/css" href="../common/css/themes.css" />
         <link rel="stylesheet" type="text/css" href="../common/css/orb-colors.css" />
         <link rel="stylesheet" type="text/css" href="../common/libs/css/nouislider.min.css" />
         <link rel="stylesheet" type="text/css" href="css/index.css" />
+        <link rel="stylesheet" type="text/css" href="css/filter-search.css" />
+        <link rel="stylesheet" type="text/css" href="css/new-design.css" class="new-design" />
+        <link rel="stylesheet" type="text/css" href="css/character-table.css" class="new-design" />
+        <link rel="stylesheet" type="text/css" href="css/details.css" class="new-design" />
+        <link rel="stylesheet" type="text/css" href="css/crew-check.css" class="new-design" />
+        <script>
+            // The button "Old design" sets this, see also $rootScope.classic.
+            if (localStorage.getItem('optc-design') === '"classic"') {
+                document.documentElement.classList.add('classic');
+                document.querySelectorAll('link.new-design').forEach(function (link) { link.disabled = true; });
+            }
+        </script>
 
-        <script src="../common/libs/js/jquery.min.js"></script>
-        <script src="../common/libs/js/angular.min.js"></script>
-        <script src="../common/libs/js/angular-ui-router.min.js"></script>
-        <script src="../common/libs/js/jquery.noty.packaged.min.js"></script>
-        <script src="../common/libs/js/ui-bootstrap-tpls.min.js"></script>
+        <script defer src="../common/libs/js/jquery.min.js"></script>
+        <script defer src="../common/libs/js/angular.min.js"></script>
+        <script defer src="../common/libs/js/angular-ui-router.min.js"></script>
+        <script defer src="../common/libs/js/jquery.noty.packaged.min.js"></script>
+        <script defer src="../common/libs/js/ui-bootstrap-tpls.min.js"></script>
 
-        <script src="../common/libs/js/angular-sanitize.min.js"></script>
-        <script src="../common/libs/js/datatables.min.js"></script>
-        <script src="https://unpkg.com/tabulator-tables@6.4.0/dist/js/tabulator.min.js"></script>
-        <script src="../common/libs/js/fuse.min.js"></script>
-        <script src="../common/libs/js/nouislider.min.js"></script>
+        <script defer src="../common/libs/js/angular-sanitize.min.js"></script>
+        <script defer src="../common/libs/js/bootstrap.min.js"></script>
+        <script defer src="https://unpkg.com/tabulator-tables@6.4.0/dist/js/tabulator.min.js"></script>
+        <script defer src="../common/libs/js/fuse.min.js"></script>
+        <script defer src="../common/libs/js/nouislider.min.js"></script>
 
-        <script src="../common/data/units.js"></script>
-        <script src="../common/data/tags.js"></script>
-        <script src="../common/data/cooldowns.js"></script>
-        <script src="../common/data/evolutions.js"></script>
-        <script src="../common/data/flags.js"></script>
-        <script src="../common/data/drops.js"></script>
-        <script src="../common/data/families.js"></script>
-        <script src="../common/data/matchers.js"></script>
-        <script src="../common/data/festival.js"></script>
-        <script src="../common/data/version.js"></script>
-        <script src="../common/data/details.js"></script>
-        <script src="../common/data/rumble.js"></script>
-        <script src="../common/data/availableTags.js"></script>
-        <script src="../common/data/availableClasses.js"></script>
-        <script src="../common/data/filterOptions.js"></script>
-        <script src="../common/data/shops.js"></script>
-        <script src="../common/data/banners.js"></script>
+        <script defer src="../common/data/units.js"></script>
+        <script defer src="../common/data/tags.js"></script>
+        <script defer src="../common/data/cooldowns.js"></script>
+        <script defer src="../common/data/evolutions.js"></script>
+        <script defer src="../common/data/flags.js"></script>
+        <script defer src="../common/data/drops.js"></script>
+        <script defer src="../common/data/families.js"></script>
+        <script defer src="../common/data/matchers.js"></script>
+        <script defer src="../common/data/festival.js"></script>
+        <script defer src="../common/data/version.js"></script>
+        <script defer src="../common/data/availableTags.js"></script>
+        <script defer src="../common/data/availableClasses.js"></script>
+        <script defer src="../common/data/filterOptions.js"></script>
+        <script defer src="../common/data/shops.js"></script>
+        <script defer src="../common/data/banners.js"></script>
 
-        <script src="../common/js/utils.js"></script>
-        <script src="../common/js/unitVariants.js"></script>
-        <script>UnitVariants.augment(); Utils.parseUnits();</script>
+        <script defer src="../common/js/utils.js"></script>
+        <script defer src="../common/js/unitVariants.js"></script>
 
-        <script src="js/index.js"></script>
-        <script src="js/states.js"></script>
-        <script src="js/controllers.js"></script>
-        <script src="js/directives.js"></script>
-        <script src="js/table.js"></script>
-        <script src="js/utils.js"></script>
+        <script defer src="js/index.js"></script>
+        <script defer src="js/states.js"></script>
+        <script defer src="js/controllers.js"></script>
+        <script defer src="js/directives.js"></script>
+        <script defer src="js/filter-search.js"></script>
+        <script defer src="js/image-search.js"></script>
+        <script defer src="js/crew-check.js"></script>
+        <script defer src="js/debuff-check.js"></script>
+        <script defer src="js/crew-swap.js"></script>
+        <script defer src="js/rumble-check.js"></script>
+        <script defer src="js/table.js"></script>
+        <script defer src="js/utils.js"></script>
 
-        <script src="../common/js/directives.js"></script>
-        <script src="../common/js/services.js"></script>
+        <script defer src="../common/js/directives.js"></script>
+        <script defer src="../common/js/services.js"></script>
 
     </head>
 
-    <body>
+    <!-- The note disappears with the first rows of the table. The scripts wait for the end of the page, so that it is visible. -->
+    <body class="is-starting" ng-class="{ 'crew-replacing': $root.crew.isReplacing() }">
+
+        <div class="data-status" role="status">Loading ...</div>
 
         <div class="popup" ui-view="popup" ng-class="{ visible: currentState != 'main.search' }"></div>
 

@@ -4,7 +4,12 @@
      * Table data *
      **************/
 
-    var additionalColumns = $storage.get("charColumns", []);
+    // Sockets has its own column, choosing it only makes that one visible.
+    var additionalColumns = $storage.get("charColumns", []).filter(function (x) { return x !== "Sockets"; });
+    if ($rootScope.classic) {
+      var statColumns = ["HP", "ATK", "RCV"];
+      additionalColumns = statColumns.concat(additionalColumns.filter(function (x) { return !statColumns.includes(x); }));
+    }
 
     var padding =
       Math.floor(Math.log(Object.keys(window.units).length + 2) / Math.log(10)) + 1;
@@ -58,9 +63,6 @@
         { title: "Name", render: addImage },
         { title: "Type" },
         { title: "Class" },
-        { title: "HP" },
-        { title: "ATK" },
-        { title: "RCV" },
         { title: "Cost" },
         { title: "Sockets" },
         { title: "Stars" },
@@ -75,7 +77,6 @@
           .replace(/MAX EXP/, "MAX EXP");
         result.splice(result.length - 1, 0, {
           title: title,
-          type: "num-string",
         });
       });
       return result;
@@ -276,42 +277,9 @@
         if (!anyVariantMatches) return false;
       }
       //filter rumble style
-      if (filters.styleATK) {
-        if (unit.pirateFest.class !== "ATK") {
-          if (unit.pirateFest2 === null) return false;
-          if (unit.pirateFest2.class !== "ATK") return false
-        };
-      };
-      if (filters.styleDEF) {
-        if (unit.pirateFest.class !== "DEF") {
-          if (unit.pirateFest2 === null) return false;
-          if (unit.pirateFest2.class !== "DEF") return false
-        };
-      };
-      if (filters.styleRCV) {
-        if (unit.pirateFest.class !== "RCV") {
-          if (unit.pirateFest2 === null) return false;
-          if (unit.pirateFest2.class !== "RCV") return false
-        };
-      };
-      if (filters.styleSPT) {
-        if (unit.pirateFest.class !== "SPT") {
-          if (unit.pirateFest2 === null) return false;
-          if (unit.pirateFest2.class !== "SPT") return false
-        };
-      };
-      if (filters.styleDBF) {
-        if (unit.pirateFest.class !== "DBF") {
-          if (unit.pirateFest2 === null) return false;
-          if (unit.pirateFest2.class !== "DBF") return false
-        };
-      };
-      if (filters.styleBAL) {
-        if (unit.pirateFest.class !== "BAL") {
-          if (unit.pirateFest2 === null) return false;
-          if (unit.pirateFest2.class !== "BAL") return false
-        };
-      };
+      var rumble = window.rumble[id];
+      var styles = rumble ? [rumble.character1 || rumble, rumble.character2 || {}].map(function (x) { return x.festStats && x.festStats.style; }) : [];
+      if (CharUtils.rumbleStyles.some(function (style) { return filters["style" + style] && !styles.includes(style); })) return false;
 
       if (filters.tags && filters.tags.length) {
         const unitTagSet = window.tags[unit.id];
@@ -349,6 +317,8 @@
         }
       }
 
+      if (filters.debuffs && DebuffCheck.countRemoved(id, filters.debuffs.names) < filters.debuffs.min) return false;
+
       // filter by stars
       if (
         filters.stars &&
@@ -360,7 +330,6 @@
       if (unit.cost < filters.cost[0] || unit.cost > filters.cost[1])
         return false;
       // filter by rumble cost
-      var rumble = window.rumble[id];
       if (rumble) {
         var rumbleCost = rumble.character1 ? rumble.character1.festCost : rumble.festCost;
         if (filters.rumbleCost && filters.rumbleCost.length === 2) {
@@ -792,6 +761,7 @@
             return false;
         } else return false;
       }
+      if (filters.exSuperUnits && !CharUtils.isExSuper(unitNum)) return false;
       if (filters.nodualUnits) {
         if (unit.type.length == 2) return false;
       }
@@ -1330,7 +1300,9 @@
       if (filters.custom.length > 0 && !window.details.hasOwnProperty(id))
         return false;
       for (var i = 0; i < filters.custom.length; ++i) {
-        if (!CharUtils.checkMatcher(filters.custom[i], id)) return false;
+        var matcher = filters.custom[i];
+        if (CharUtils.checkMatcher(matcher, id)) continue;
+        if (!matcher.alternative || !CharUtils.checkMatcher(matcher.alternative, id)) return false;
       }
       // filter by character log
       if (filters.noLog && characterLog.hasOwnProperty(id)) return false;
@@ -1339,27 +1311,12 @@
       return true;
     };
 
-    /*****************
-     * Table sorting *
-     *****************/
-
-    jQuery.fn.dataTable.ext.type.order["num-string-asc"] = function (x, y) {
-      if (x && x.constructor == String) x = x == "Unknown" ? 100 : 101;
-      if (y && y.constructor == String) y = y == "Unknown" ? 100 : 101;
-      return x - y;
-    };
-
-    jQuery.fn.dataTable.ext.type.order["num-string-desc"] = function (x, y) {
-      if (x && x.constructor == String) x = x == "Unknown" ? -100 : -101;
-      if (y && y.constructor == String) y = y == "Unknown" ? -100 : -101;
-      return y - x;
-    };
-
     /***********************
      * Table configuration *
      ***********************/
 
-    var data = Object.values(window.units)
+    var buildRows = function () {
+      return Object.values(window.units)
       .filter(function (x) {
         return x.name && !x.id.includes("-");
       })
@@ -1390,9 +1347,6 @@
           combinedType,
 
           combinedClass && Array.isArray(combinedClass) ? combinedClass.join("\n") : (combinedClass || ""),
-          combinedHp || 0,
-          combinedAtk || 0,
-          combinedRcv || 0,
           x.cost || 0,
           x.sockets || 0,
           x.stars || 0,
@@ -1401,7 +1355,10 @@
         ];
         additionalColumns.forEach(function (c, n) {
           var temp = 0;
-          if (c == "HP/ATK")
+          if (c == "HP") temp = combinedHp || 0;
+          else if (c == "ATK") temp = combinedAtk || 0;
+          else if (c == "RCV") temp = combinedRcv || 0;
+          else if (c == "HP/ATK")
             temp = Math.round((combinedHp / combinedAtk) * 100) / 100;
           else if (c == "HP/RCV")
             temp = Math.round((combinedHp / combinedRcv) * 100) / 100;
@@ -1472,6 +1429,8 @@
         });
         return result;
       });
+    };
+    var data = buildRows();
 
     tableData = {
       columns: getTableColumns(),
@@ -1489,7 +1448,6 @@
     $rootScope.showLogFilters = log.length > 0;
 
     $timeout(function () {
-      jQuery.fn.dataTable.ext.search.push(tableFilter);
       var types = {
         Story: "Story Island",
         Fortnight: "Fortnight",
@@ -1504,15 +1462,10 @@
         Coop: "Co-Op",
       };
       $rootScope.$watch(
-        "table",
-        function (table) {
-          tableData = table;
-          if (
-            table.parameters &&
-            table.parameters.filters &&
-            table.parameters.filters.farmable
-          ) {
-            var filters = table.parameters.filters.farmable;
+        "table.parameters",
+        function (parameters) {
+          if (parameters && parameters.filters && parameters.filters.farmable) {
+            var filters = parameters.filters.farmable;
             farmableLocations = {};
             for (var key in types) {
               if (filters.hasOwnProperty(key) && filters[key] !== null)
@@ -1521,25 +1474,42 @@
             if (Object.keys(farmableLocations).length === 0)
               farmableLocations = null;
           } else farmableLocations = null;
-          if (table.refresh) table.refresh();
+          tableData.refresh();
         },
         true
       );
     });
 
-    $rootScope.$on("table.refresh", function () {
+    // A direct search URL can supply parameters before the table directive is linked.
+    tableData.refresh = function () {
       fused = null;
       if (!tableData || !tableData.parameters) return;
       var allData = $rootScope.tableOriginalData;
       if (!allData || allData.length === 0) return;
-      var filtered = allData.filter(function(row, index) {
-        return tableFilter(null, row, index);
+      var refreshLater = function () { $rootScope.$applyAsync(tableData.refresh); };
+      // Both keep the rows until then instead of showing wrong ones.
+      if (!CharUtils.rumbleLoaded && CharUtils.usesRumble(tableData.parameters.filters)) return CharUtils.loadRumble(true).then(refreshLater);
+      var rows;
+      var filterRows = function () {
+        rows = allData.filter(function (row, index) { return tableFilter(null, row, index); });
+      };
+      var matchers = tableData.parameters.matchers;
+      if (CharUtils.detailsLoaded) filterRows();
+      // `units` has a copy of the supports.
+      else if (matchers && matchers.supports || CharUtils.readsDetails(filterRows)) return CharUtils.loadDetails(true).then(refreshLater);
+      // The same list again spares building the table twice.
+      tableData.data = rows.length === allData.length ? allData : rows;
+    };
+
+    // The columns for limit breaks are in the row data.
+    if (additionalColumns.some(function (x) { return x.includes("Limit Break"); })) {
+      CharUtils.detailsReady.then(function () {
+        $rootScope.$applyAsync(function () {
+          $rootScope.tableOriginalData = tableData.data = buildRows();
+          tableData.refresh();
+        });
       });
-      tableData.data = filtered;
-      if ($rootScope.table === tableData) {
-        $rootScope.table = tableData;
-      }
-    });
+    }
 
     $rootScope.checkLog = function () {
       var temp = [];

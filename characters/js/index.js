@@ -2,6 +2,9 @@
 
 (function() {
 
+UnitVariants.augment();
+Utils.parseUnits();
+
 var app = angular.module('optc', [ 'ui.router', 'ui.bootstrap', 'ngSanitize' ]);
 
 /********************
@@ -10,6 +13,7 @@ var app = angular.module('optc', [ 'ui.router', 'ui.bootstrap', 'ngSanitize' ]);
 
 app
     .run(function($rootScope, $location, $window, $state, $stateParams) {
+        $rootScope.classic = document.documentElement.classList.contains('classic');
         $rootScope.$on('$stateChangeSuccess',function(e) {
             $rootScope.currentState = $state.current.name;
             if (typeof ga === 'function') ga('send', 'pageview', '/characters');
