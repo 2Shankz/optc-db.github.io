@@ -59,7 +59,7 @@ var parseCondition = function(text) {
     return { text: text, isMode: /^During Assault Rumble/i.test(text), groups: groups };
 };
 
-var sections = { Ability: 'festAbility', Special: 'festSpecial', Super: 'festSuperSpecial' };
+var sections = { 'Rumble Ability': 'festAbility', 'Rumble Special': 'festSpecial', 'Super Special': 'festSuperSpecial' };
 var sentences = { };
 
 // All that the Rumble texts of a unit say, as {section, text, condition}.
@@ -152,7 +152,7 @@ var getStatus = function(effect, crew, enemies) {
     if (condition && condition.isMode) return 'inactive';
     var status = condition && condition.groups.length ? RumbleCheck.evaluate(condition, crew, enemies).status : '';
     if (status === 'missing' || status === 'inactive') return status;
-    return effect.section === 'Ability' && !effect.seconds && !effect.target.depends && (!condition || status === 'met') ? 'always' : 'temporary';
+    return effect.section === 'Rumble Ability' && !effect.seconds && !effect.target.depends && (!condition || status === 'met') ? 'always' : 'temporary';
 };
 
 var getSlots = function(crew) { return Object.keys(crew).map(Number).filter(function(slot) { return crew[slot]; }); };
@@ -198,7 +198,7 @@ RumbleCheck.getBoosts = function(crew, enemies) {
                 return boosts.reduce(function(sum, boost) { return boost.section === section ? sum + boost.level : sum; }, 0);
             };
             // A super special replaces the special.
-            var weaker = Math.abs(sum('Super')) > Math.abs(sum('Special')) ? 'Special' : 'Super';
+            var weaker = Math.abs(sum('Super Special')) > Math.abs(sum('Rumble Special')) ? 'Rumble Special' : 'Super Special';
             boosts.forEach(function(boost) {
                 if (boost.section === weaker) return;
                 cell[boost.status === 'always' ? 'level' : boost.level < 0 ? 'down' : 'up'] += boost.level;

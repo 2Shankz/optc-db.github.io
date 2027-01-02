@@ -170,9 +170,15 @@
         e.target.value = ''; // The same file again is a change, too.
       });
       document.addEventListener('paste', function (e) { takeScreenshots(e, e.clipboardData.files); });
-      document.addEventListener('dragover', function (e) { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+      // A portrait dragged within the page, e.g. between crew slots, can carry its picture as a file as well.
+      var isOwnDrag = false;
+      document.addEventListener('dragstart', function () { isOwnDrag = true; }, true);
+      document.addEventListener('dragend', function () { isOwnDrag = false; }, true);
+      document.addEventListener('dragover', function (e) { if (!isOwnDrag && e.dataTransfer.types.includes('Files')) e.preventDefault(); });
       document.addEventListener('drop', function (e) {
-        if (!e.dataTransfer.types.includes('Files')) return;
+        var isOwn = isOwnDrag;
+        isOwnDrag = false; // The crew replaces the dragged portrait, then `dragend` may never come.
+        if (isOwn || !e.dataTransfer.types.includes('Files')) return;
         e.preventDefault();
         takeScreenshots(e, e.dataTransfer.files);
       });

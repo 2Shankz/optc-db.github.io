@@ -353,6 +353,28 @@
     height: 100%;
 }
 
+/* A finger drags the portrait to another slot instead of scrolling or opening the menu of a link. */
+#crewPanel a.crew-pick {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+#crewPanel .drop-slot .crew-pick {
+    border-color: var(--row-gold);
+    box-shadow: 0 0 0 2px var(--row-gold);
+}
+
+.crew-ghost {
+    position: fixed;
+    z-index: 1060;
+    width: 60px;
+    height: 60px;
+    transform: translate(-50%, -50%);
+    opacity: 0.85;
+    pointer-events: none;
+}
+
 #crewPanel .picking-slot .crew-pick, #crewPanel .picking-support {
     border-color: var(--accent-blue);
     box-shadow: 0 0 0 2px var(--accent-blue);
@@ -592,11 +614,16 @@
     background: color-mix(in srgb, var(--status) 12%, transparent);
 }
 
+/* Rumble names its abilities in words, one below the other. */
+#crewPanel:has(.rumble-slots) {
+    --section-width: 58px;
+}
+
 /* As wide as one icon of an ability, so that all texts start at the same place. */
 #crewPanel .crew-why {
     flex: none;
     display: grid;
-    grid-template-columns: 24px 38px;
+    grid-template-columns: 24px var(--section-width, 38px);
     align-items: center;
     justify-items: center;
     gap: 2px 4px;
@@ -608,6 +635,29 @@
 
 .crew-section {
     grid-column: 2;
+    color: #f7ebaa; /* light yellow with a dark line around it, as the game writes these names */
+    text-shadow: 1px 0 #20140c, -1px 0 #20140c, 0 1px #20140c, 0 -1px #20140c, 1px 1px 1px #20140c;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 13px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* A word looks like the buttons next to the abilities in the game. */
+.crew-section:not(:has(.game-icon)) {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 1px 0;
+    padding: 2px 0 3px;
+    border: 1px solid #ebb935;
+    border-radius: 5px;
+    background: linear-gradient(#ff863b, #e13b0b 45%, #a81600);
+    box-shadow: 0 0 0 1px #20140c;
+}
+
+.crew-section:not(:has(.game-icon)):hover {
+    filter: brightness(1.2);
 }
 
 .crew-section .game-icon {
@@ -629,7 +679,7 @@
     cursor: pointer;
 }
 
-#crewPanel .crew-why:hover, #crewPanel .crew-search:hover {
+#crewPanel .crew-why:hover:not(:has([data-tip]:hover)), #crewPanel .crew-search:hover {
     border-color: var(--accent-blue);
 }
 
@@ -710,16 +760,17 @@
         line-height: 16px;
     }
 
-    #crewPanel .crew-why {
+    /* The status lies on the icon. The words of Rumble would not be readable below it. */
+    #crewPanel:not(:has(.rumble-slots)) .crew-why {
         position: relative;
         grid-template-columns: 38px;
     }
 
-    .crew-why > .crew-section {
+    #crewPanel:not(:has(.rumble-slots)) .crew-why > .crew-section {
         grid-column: 1;
     }
 
-    .crew-result .crew-why > .material-icons {
+    #crewPanel:not(:has(.rumble-slots)) .crew-why > .material-icons {
         position: absolute;
         right: -2px;
         bottom: -2px;

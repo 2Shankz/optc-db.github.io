@@ -52,6 +52,11 @@ const FIGHTER = addUnit(80004, {})
 const getCell = (crew, stat, slot, enemies = []) => RumbleCheck.getBoosts(crew, enemies).totals.find(({ name }) => name === stat)?.cells.find(cell => cell.slot === slot)
 
 describe("Rumble check", () => {
+    test("does not call a super special like the Super effect of PvE, which has another icon", () => {
+        const id = addUnit(80050, { superSpecial: ["Applies Lv. 3 ATK up buff to self."] })
+        expect(RumbleCheck.getEffects(id).map(({ section }) => section)).toContain("Super Special")
+    })
+
     test("adds up all levels that a character gets, down counts against up", () => {
         expect(getCell([GIVER, DEX, SLASHER], "ATK", 1)).toMatchObject({ level: 8, up: 4 })
         expect(getCell([GIVER, GIVER, DEX, SLASHER], "ATK", 2)).toMatchObject({ level: 13, up: 8 })
@@ -173,7 +178,7 @@ describe("Rumble check", () => {
             const abilities = [festAbility, festSpecial].map(ability => ability && (ability.llbbase || ability.base))
             const texts = abilities.flatMap(ability => ability ? (ability.descriptions || ability).at(-1) : [])
             const stats = texts.filter(text => /Lv\. [\d.]+ .+ (up buff|down debuff) to /i.test(text))
-            const read = RumbleCheck.getEffects(+id).filter(({ section }) => section !== "Super").map(({ text }) => text)
+            const read = RumbleCheck.getEffects(+id).filter(({ section }) => section !== "Super Special").map(({ text }) => text)
             unread.push(...stats.filter(text => !read.includes(text)))
         }
         expect(unread).toEqual([])

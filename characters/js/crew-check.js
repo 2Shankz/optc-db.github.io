@@ -670,7 +670,8 @@ window.angular.module('optc').run(function($rootScope, $state, $storage, $timeou
         picking: null, // index of the slot that takes the next unit
         picksSupport: false, // ... as its support
         maxCost: RumbleCheck.MAX_COST,
-        sectionIcons: { Captain: 'section-captain', Special: 'SCD', Super: 'filter-super', 'Super Tandem': 'orb-TND', Ability: 'style-ATK' },
+        // The names of the sections without an icon show as text: the ability and the special of Rumble.
+        sectionIcons: { Captain: 'section-captain', Special: 'SCD', Super: 'filter-super', 'Super Tandem': 'orb-TND', 'Super Special': 'section-super-special' },
         sourceIcons: { special: 'SCD', captain: 'section-captain', sailor: 'section-sailor', potential: 'section-potential', support: 'section-support-button' },
         statuses: {
             met: { icon: 'check_circle', label: 'Met' },
@@ -853,7 +854,7 @@ window.angular.module('optc').run(function($rootScope, $state, $storage, $timeou
         var isAlways = function(part) { return part.boost.status === 'always'; };
         var describe = function(part) {
             var boost = part.boost;
-            var when = [ part.isEnemy ? 'enemy' : '', boost.section === 'Ability' ? '' : boost.section.toLowerCase(),
+            var when = [ part.isEnemy ? 'enemy' : '', boost.section === 'Rumble Ability' ? '' : boost.section.toLowerCase(),
                 boost.condition && !isAlways(part) ? boost.condition.text : '', boost.seconds ? boost.seconds + ' seconds' : '' ].filter(Boolean).join(', ');
             return signed(boost.level) + ' ' + getShortName(part.id) + (when ? ' (' + when + ')' : '');
         };
@@ -956,10 +957,16 @@ window.angular.module('optc').run(function($rootScope, $state, $storage, $timeou
                 // Nothing that the player could fix with other characters.
                 if (condition.wrongSlot) condition.status = 'inactive';
                 else if (condition.status === 'missing' && CrewCheck.hasFallback(condition)) condition.status = 'weaker';
-                condition.tip = [ crew.statuses[condition.status].label + '.' ].concat(condition.sections.map(function(section) {
-                    return section.name + ': ' + section.text;
-                })).join('\n\n');
-                condition.sectionNames = Array.from(new Set(condition.sections.map(function(section) { return section.name; })));
+                var describe = function(sections) {
+                    return [ crew.statuses[condition.status].label + '.' ].concat(sections.map(function(section) {
+                        return section.name + ': ' + section.text;
+                    })).join('\n\n');
+                };
+                condition.tip = describe(condition.sections);
+                // Each ability with only its own texts.
+                condition.abilities = Array.from(new Set(condition.sections.map(function(section) { return section.name; }))).map(function(name) {
+                    return { name: name, tip: describe(condition.sections.filter(function(section) { return section.name === name; })) };
+                });
                 if (condition.wrongSlot) {
                     condition.note = 'Only works as captain.';
                     return;
@@ -1314,6 +1321,8 @@ window.angular.module('optc').run(function($rootScope, $state, $storage, $timeou
     $(document).on('pointerover pointerout', '#crewPanel [data-tip]', function(e) {
         // A finger also "hovers", right before its click.
         if (pinned || e.originalEvent.pointerType !== 'mouse') return;
+        // An ability lies in the button that explains all of them.
+        if ($(e.target).closest('[data-tip]')[0] !== this) return;
         if (e.type === 'pointerover') showTip(this);
         else hideTip();
     }).on('click', function(e) {
@@ -1331,8 +1340,21 @@ window.angular.module('optc').run(function($rootScope, $state, $storage, $timeou
     // The rows of the table and the slots are created later.
     var dragged = null;
     var getSlot = function(element) { return parseInt(element.getAttribute('data-crew-slot'), 10); };
+    // A unit from another slot changes places with the one in the target.
+    var drop = function(source, target) {
+        $rootScope.$apply(function() {
+            if (source.slot !== undefined) {
+                crew.slots[source.slot] = crew.slots[target];
+                var support = crew.supports[source.slot];
+                crew.supports[source.slot] = crew.supports[target];
+                crew.supports[target] = support;
+            }
+            crew.put(source.id, target);
+        });
+    };
     $(document).on('dragstart', '#tabulator-table .tabulator-row, [data-crew-slot]', function(e) {
-        if (!crew.open) return;
+        if (touch) e.preventDefault(); // the finger drags already, see below
+        if (!crew.open || touch) return;
         var isSlot = this.hasAttribute('data-crew-slot');
         dragged = isSlot ? { slot: getSlot(this), id: crew.slots[getSlot(this)] } :
             { id: parseInt(window.charTable.getRow(this).getData().col0, 10) };
@@ -1345,18 +1367,44 @@ window.angular.module('optc').run(function($rootScope, $state, $storage, $timeou
     }).on('drop', '[data-crew-slot]', function(e) {
         if (!dragged) return;
         e.preventDefault();
-        var target = getSlot(this), source = dragged;
+        var source = dragged;
         dragged = null;
-        $rootScope.$apply(function() {
-            if (source.slot !== undefined) {
-                crew.slots[source.slot] = crew.slots[target];
-                var support = crew.supports[source.slot];
-                crew.supports[source.slot] = crew.supports[target];
-                crew.supports[target] = support;
-            }
-            crew.put(source.id, target);
+        drop(source, getSlot(this));
+    });
+
+    // Browsers only drag with a mouse reliably, so a finger moves a copy of the portrait from slot to slot.
+    var touch = null; // {pointer, slot, x, y, image, ghost}
+    var markTarget = function(e) {
+        var target = e && $(document.elementFromPoint(e.clientX, e.clientY)).closest('[data-crew-slot]')[0];
+        $('.drop-slot').not(target).removeClass('drop-slot');
+        $(target).addClass('drop-slot');
+        return target;
+    };
+    document.addEventListener('pointerdown', function(e) {
+        var unit = e.pointerType !== 'mouse' && e.isPrimary && e.target.closest('[data-crew-slot] a.crew-pick');
+        touch = unit ? { pointer: e.pointerId, slot: getSlot(unit.closest('[data-crew-slot]')), x: e.clientX, y: e.clientY, image: unit.querySelector('img') } : null;
+    });
+    document.addEventListener('pointermove', function(e) {
+        if (!touch || e.pointerId !== touch.pointer) return;
+        if (!touch.ghost) {
+            if (Math.hypot(e.clientX - touch.x, e.clientY - touch.y) < 10) return; // still a tap
+            touch.ghost = $(touch.image).clone().addClass('crew-ghost').appendTo(document.body);
+        }
+        touch.ghost.css({ left: e.clientX, top: e.clientY });
+        markTarget(e);
+    });
+    [ 'pointerup', 'pointercancel' ].forEach(function(type) {
+        document.addEventListener(type, function(e) {
+            if (!touch || e.pointerId !== touch.pointer) return;
+            var source = touch, target = source.ghost && type === 'pointerup' && markTarget(e);
+            touch = null;
+            markTarget(null);
+            if (source.ghost) source.ghost.remove();
+            if (target && getSlot(target) !== source.slot) drop({ slot: source.slot, id: crew.slots[source.slot] }, getSlot(target));
         });
     });
+    // The menu of a link after a long press would end the drag.
+    document.addEventListener('contextmenu', function(e) { if (touch) e.preventDefault(); });
 }).directive('crewResize', function($storage) {
     // The panel sits at the bottom right, so its handle is at the top left. On phones only the height counts.
     return function(scope, element) {
